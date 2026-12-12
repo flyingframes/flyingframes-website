@@ -39,6 +39,8 @@ SERVICES = [
   steps=['Share project and frequency', 'Site check', 'First visit and viewpoints fixed', 'Visits on schedule', 'Update delivered every visit'],
   faq=[]),
  dict(slug='promotional-videos', name='Promotional Videos', icon='film', price='₹15,000',
+  cintro='Videos for project launches, walkthroughs, advertisements and social media, using aerial and ground footage.',
+  cadv=[('More than aerials', 'Combine drone shots, ground footage and creative editing.', 'play'), ('Made for marketing', 'Videos suited for launches, promotions and advertising.', 'spark'), ('Flexible content', 'Create different videos and formats for multiple platforms.', 'grid')],
   short='Videos for project launches, walkthroughs, advertisements and social media.',
   points=['Single video or multiple video packages', 'Aerial and ground footage for YouTube, Instagram and WhatsApp'],
   intro='Aerial videos that show your project at its best, made for **launches, ads and social media**.',

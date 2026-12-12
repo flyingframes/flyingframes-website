@@ -28,7 +28,7 @@ CIRCLE_CSS = '''<style>
 .bf .lab{color:var(--y)}.bft{display:flex;flex-wrap:wrap;gap:8px}.bft span{padding:6px 14px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:#e6e8eb;font-size:14px}
 .lab{font:700 12px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
 .why2{margin:4px 0 4px;padding:14px 16px;border-radius:12px;background:rgba(255,199,44,.08);border:1px solid rgba(255,199,44,.3)}.why2 .lab{color:var(--y)}.wl2{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:9px}.wl2 li{display:flex;gap:10px;align-items:center;color:#fff;font-weight:600;font-size:15px}.wi2{color:var(--y);display:grid}.wi2 svg{width:20px;height:20px}
-.wl3 li{align-items:flex-start;font-weight:400;color:#d4d7dc;line-height:1.45}.wl3 li b{color:#fff;font-weight:700}.wl3 .wi2{margin-top:1px}
+.wl3 li{align-items:flex-start;font-weight:400;color:#d4d7dc;line-height:1.45}.wl3 li b{color:#fff;font-weight:700}.wl3 .wi2{margin-top:1px;flex:none;width:20px;margin-right:2px}.wl3 .wi2 svg{width:20px;height:20px}
 .why2 p{margin:6px 0 0;color:#e6e8eb;font-size:15px}
 .why2+.row{border-top:0}
 .detail .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
