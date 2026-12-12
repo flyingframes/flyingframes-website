@@ -4,7 +4,7 @@ const WA = '916204722241';
 /* YouTube Data API key (restricted to flyingframes.in). Powers the video grid and live subscriber count. */
 window.FF_YT_KEY = 'AIzaSyDyNHyQyz3AsQ8FMThDeL8lgNMOihDwRaY';
 /* Callback requests are emailed to Flying Frames via FormSubmit (first live submission sends a one-time activation email). */
-const FORM_ENDPOINT = 'https://formsubmit.co/ajax/flyingframeschannel@gmail.com';
+const FORM_ENDPOINT = 'https://formsubmit.co/ajax/1a6d4156d6aa1c7b1f8c5a95147db2c1';
 /* Google Analytics events (only fire when the GA tag is on the page) */
 function track(name, params) { try { if (window.gtag) window.gtag('event', name, params || {}); } catch (e) {} }
 const wa = t => 'https://wa.me/' + WA + '?text=' + encodeURIComponent(t);
