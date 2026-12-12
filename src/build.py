@@ -86,14 +86,18 @@ SERVICES = [
   cintro="Aerial videos that clearly showcase a plot's size, boundaries and surroundings. Includes plot numbers, boundary markings, nearby roads and important landmarks.",
   short='Aerial videos that clearly showcase plots and layouts.',
   points=['Single plots or complete layouts', 'Boundary marking, plot numbers and location views'],
-  intro="Aerial views that show a plot's **size, shape and surroundings** at a glance.",
-  adv=[('Clear markings', 'Boundaries and plot numbers marked on the video', 'pin'), ('Great visuals', 'Sharp aerial shots of the land and its surroundings', 'spark'), ('Active on YouTube and Instagram', 'Your listing can be featured on our channels', 'play')],
+  intro="Aerial videos that clearly show a plot's size, boundaries and surroundings.",
+  adv=[('Clear Markings', 'Plot boundaries and numbers clearly marked in the video.', 'pin'), ('Great Visuals', 'Sharp aerial footage showcasing the land and its surroundings.', 'spark'), ('Wider Reach', 'Opportunities to feature your listing on Flying Frames channels.', 'play')],
+  capture=['Plot size, shape and boundaries.', 'Plot numbers and layout roads.', 'Nearby roads, landmarks and surrounding developments.'],
+  receive=['Professionally edited aerial video.', 'Boundary and plot number markings.', 'Ready-to-share video for WhatsApp and social media.'],
+  hint="Pick an option that suits your requirements. We'll send you a quote.",
+  cta=('Ready to showcase your land?', 'Get in touch with us for a quote.'),
   who=['Landowners', 'Layout developers', 'Agents and brokers'],
   inc_title="How it helps you",
   includes=['Sell faster: buyers see the plot without a site visit', 'Builds trust: the real land, not just a layout map', 'Location made clear: nearby roads and landmarks in view'],
   opt_art={'Single Plot': 'pin', 'Full Layout': 'grid'},
-  options=[('Single Plot', 'One plot, boundary marked.', None),
-           ('Full Layout', 'Every plot numbered and marked.', None)],
+  options=[('Single Plot', 'One plot with boundary markings.', None),
+           ('Full Layout', 'All plots numbered and marked.', None)],
   steps=[], faq=[]),
  dict(slug='stock-aerial-footage', name='Stock Aerial Footage', icon='stock', price='₹199', per='per clip', soon=True,
   cintro="Ready-to-use 4K aerial clips of Hyderabad's skyline, roads, flyovers and more. License individual clips for advertisements, news, films and social media.",
@@ -350,7 +354,7 @@ OPT_CSS = """<style>
 def build_service(s):
     per = (' ' + s['per']) if s.get('per') else ''
     gets = ''.join(f'<li>{TICK}<span>{esc(x)}</span></li>' for x in s['includes'])
-    survey = '<p class="note2">Markings are for illustration only and are not a legal survey.</p>' if s['slug'] == 'land-and-plot-videos' else ''
+    survey = '<p class="note2">Markings are for illustration purposes only and do not represent a legal survey.</p>' if s['slug'] == 'land-and-plot-videos' else ''
     art = s.get('opt_art', {})
     def _art(n):
         c = art.get(n)
