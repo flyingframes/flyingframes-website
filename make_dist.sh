@@ -10,4 +10,7 @@ cp -r assets index.html services.html content.html sponsor.html about.html priva
 sed -i '/<meta name="claude:search"/d' dist/*.html
 # YouTube Data API key, restricted to flyingframes.in in Google Cloud
 sed -i "s|window.FF_YT_KEY = '';|window.FF_YT_KEY = 'AIzaSyDyNHyQyz3AsQ8FMThDeL8lgNMOihDwRaY';|" dist/assets/site.js
+# cache-busting: version CSS/JS links by content hash so browsers fetch new styles after each change
+CSSV=$(md5sum dist/assets/site.css | cut -c1-8); JSV=$(md5sum dist/assets/site.js | cut -c1-8)
+sed -i "s|assets/site.css\"|assets/site.css?v=$CSSV\"|g; s|assets/site.js\"|assets/site.js?v=$JSV\"|g" dist/*.html
 echo "dist ready"
