@@ -129,15 +129,15 @@ document.addEventListener('click', e => {
   d.className = 'qd'; d.setAttribute('aria-labelledby', 'rvt');
   d.innerHTML = `<div class="qbox">
 <button class="qx" type="button" aria-label="Close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-<div id="rvmain"><h2 id="rvt">Request a video</h2><p class="rvsub">Tell us which project or area you'd like us to cover on YouTube.</p>
+<div id="rvmain"><h2 id="rvt">Request a video on YouTube</h2><p class="rvsub">Tell us a project, area or idea you'd like to see in our next video.</p>
 <form class="qf" id="rvform" novalidate>
-<label for="rvname">Name <i class="opt">(optional)</i></label><input id="rvname" autocomplete="name" placeholder="Your name">
-<label for="rvphone">Phone number</label><input id="rvphone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Your mobile number" required>
-<label for="rvproj">Which project or area should we cover?</label><textarea id="rvproj" rows="3" placeholder="e.g. My Home Apas, Kokapet or Neopolis layout"></textarea>
+<label for="rvname">Name</label><input id="rvname" autocomplete="name" placeholder="Your name">
+<label for="rvphone">Mobile number</label><input id="rvphone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Your mobile number" required>
+<label for="rvproj">Which project or area should we cover?</label><textarea id="rvproj" rows="3" placeholder="e.g. My Home Apas, Kokapet or Neopolis"></textarea>
 <p class="err" id="rverr" role="alert"></p>
-<button class="btn b-y" type="submit">Send request</button>
+<button class="btn b-y" type="submit">Submit request</button>
 </form></div>
-<div id="rvok" hidden><h2>Thanks!</h2><p class="rvsub">We've received your request. Keep watching our channel for new videos.</p></div>
+<div id="rvok" hidden><h2>Thanks!</h2><p class="rvsub">We've got your request and will try our best to cover it in upcoming videos.</p></div>
 </div>`;
   document.body.appendChild(d);
   const q = id => d.querySelector('#' + id);
@@ -169,6 +169,6 @@ document.addEventListener('click', e => {
       track('video_request', { project: proj.slice(0, 90) });
     } catch (err) {
       q('rverr').textContent = "Couldn't send. Please try again or WhatsApp us.";
-    } finally { btn.disabled = false; btn.textContent = 'Send request'; }
+    } finally { btn.disabled = false; btn.textContent = 'Submit request'; }
   });
 })();
