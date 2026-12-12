@@ -69,14 +69,18 @@ SERVICES = [
   cintro='Walkthrough videos and 360° virtual tours that showcase a property inside and out. Buyers can explore the layout, features and amenities before visiting in person.',
   short='Showcase homes with a look at both the interiors and surroundings.',
   points=['Walkthrough videos or 360° virtual tours', 'Interior shots, amenities with aerial view'],
-  intro='Show a home **inside and out**, so buyers understand it before they visit.',
-  adv=[('Great visuals', 'Bright, smooth shots that make every room look its best', 'spark'), ('Inside and out', 'Society aerials and every room in one tour', 'home'), ('Easy to share', 'One link that works for buyers anywhere, including NRIs', 'share')],
-  who=['Home owners', 'Brokers and agents', 'Builders'],
+  intro='Showcase a property inside and out, so buyers can explore it before they visit.',
+  adv=[('Professional Presentation', 'Smooth camera movements, carefully framed shots and polished editing.', 'spark'), ('A Complete View', 'Showcase the property, building exteriors, amenities and aerial views together.', 'home'), ('Easy to Explore & Share', 'Give buyers a link they can view from anywhere, including overseas.', 'share')],
+  capture=['Property Interiors — Living areas, bedrooms, kitchens and other spaces.', 'Building & Amenities — Entrance, lobby, clubhouse and common facilities.', 'Exterior Views — Building elevation, landscaping and outdoor spaces.', 'Aerial Views — Society layout, surrounding developments and location.'],
+  receive=['Professionally filmed and edited property walkthrough video.', 'Interactive 360° virtual tour (with the 360° option).', 'Shareable links for WhatsApp and property listings.', 'Videos suitable for social media and online promotions.'],
+  hint="Choose the format that suits your property. We'll send you a quote.",
+  cta=('Ready to showcase your property?', 'Get in touch with us for a quote.'),
+  who=['Homeowners', 'Brokers and agents', 'Builders and developers'],
   inc_title="How it helps you",
   includes=['Fewer wasted visits: buyers know the home before they come', 'Reach NRI buyers: they can see it from anywhere', 'Sell or rent faster: a good tour gets more serious enquiries'],
   opt_art={'Walkthrough Video': 'play', '360° Virtual Tour': '360'},
-  options=[('Walkthrough Video', 'A guided video through the home.', None),
-           ('360° Virtual Tour', 'Look around every room, like being there.', 'Interactive')],
+  options=[('Walkthrough Video', 'A professionally filmed and edited tour showcasing the property.', None),
+           ('360° Virtual Tour', 'An interactive experience that lets buyers look around and explore the property at their own pace.', 'Interactive')],
   steps=[], faq=[]),
  dict(slug='land-and-plot-videos', name='Land & Plot Videos', icon='plot',
   cintro="Aerial videos that clearly showcase a plot's size, boundaries and surroundings. Includes plot numbers, boundary markings, nearby roads and important landmarks.",
@@ -323,7 +327,7 @@ OPT_CSS = """<style>
 .desc1{color:#e6e8eb;font-size:19px;line-height:1.55;padding:16px 0;border-block:1px solid var(--line);max-width:none}.desc1 strong,.detail .desc strong{color:#fff;font-weight:700}
 .blk{margin-top:28px}.blk .lab{display:block;margin-bottom:12px}
 .blk.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.tw{padding:18px 20px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
-.tl2{list-style:none;margin:0;padding:0;display:grid;gap:10px}.tl2 li{display:flex;gap:10px;font-size:15px;line-height:1.45;color:#d4d7dc}.tl2 svg{width:18px;height:18px;color:var(--y);flex:none;margin-top:2px}
+.tl2{list-style:none;margin:0;padding:0;display:grid;gap:10px}.tl2 li{display:flex;gap:10px;font-size:15px;line-height:1.45;color:#d4d7dc}.tl2 li b{color:var(--ink);font-weight:700}.tl2 svg{width:18px;height:18px;color:var(--y);flex:none;margin-top:2px}
 .scta{text-align:center}.scta .wrap{display:block!important;max-width:720px}.scta h2{font-size:clamp(24px,2.6vw,32px);margin:0;padding:0;max-width:none}.scta p{color:var(--mute);margin:10px 0 22px}.sctab{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
 @media(max-width:620px){.blk.two{grid-template-columns:minmax(0,1fr)}}
 .lab{font:700 12px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
@@ -385,7 +389,7 @@ upd();
     tiles = ''.join(_tile(x) for x in s['includes'])
     covcls = 'cov hbs' if any(': ' in x for x in s['includes']) else 'cov'
     if s.get('capture'):
-        _l = lambda xs: ''.join(f'<li>{TICK}<span>{esc(x)}</span></li>' for x in xs)
+        _l = lambda xs: ''.join(f'<li>{TICK}<span>' + (f'<b>{esc(x.split(" — ",1)[0])}</b> — {esc(x.split(" — ",1)[1])}' if ' — ' in x else esc(x)) + '</span></li>' for x in xs)
         incblk = f'<div class="blk two"><div class="tw"><span class="lab">{esc(s.get("cap_title", "What we capture"))}</span><ul class="tl2">{_l(s["capture"])}</ul></div><div class="tw"><span class="lab">What you receive</span><ul class="tl2">{_l(s["receive"])}</ul></div></div>{survey}'
     else:
         incblk = f'<div class="blk"><span class="lab">{esc(s.get("inc_title", "What you get"))}</span><ul class="{covcls}">{tiles}</ul>{survey}</div>'
