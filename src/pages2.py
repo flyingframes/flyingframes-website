@@ -130,6 +130,8 @@ if (box && mod) {
   mod.querySelector('.vx').addEventListener('click', closeV);
   mod.addEventListener('click', e => { if (e.target === mod) closeV(); });
   mod.addEventListener('close', () => vf.replaceChildren());
+  const ys = document.getElementById('ytsubs2');
+  if (ys && KEY) fetch('https://www.googleapis.com/youtube/v3/channels?part=statistics&id=UC' + CH + '&key=' + KEY).then(r => r.json()).then(d => { const n = +d.items[0].statistics.subscriberCount; if (n >= 1000) ys.textContent = (Math.floor(n / 100) / 10).toFixed(1).replace(/[.]0$/, '') + 'K'; }).catch(() => {});
   (async () => {
     try {
       const d = (!KEY && window.FF_SNAP) ? { items: (window.FF_SNAP.UULF || []).slice(0, 3) }
