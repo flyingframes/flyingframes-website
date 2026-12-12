@@ -5,6 +5,8 @@ const WA = '916204722241';
 window.FF_YT_KEY = '';
 /* Callback requests are emailed to Flying Frames via FormSubmit (first live submission sends a one-time activation email). */
 const FORM_ENDPOINT = 'https://formsubmit.co/ajax/flyingframeschannel@gmail.com';
+/* Google Analytics events (only fire when the GA tag is on the page) */
+function track(name, params) { try { if (window.gtag) window.gtag('event', name, params || {}); } catch (e) {} }
 const wa = t => 'https://wa.me/' + WA + '?text=' + encodeURIComponent(t);
 window.ffWa = wa;
 document.querySelectorAll('[data-wa]:not([data-quote])').forEach(a => { a.href = wa(a.dataset.wa); });
@@ -58,6 +60,7 @@ function openQuote(t) {
   $('qmain').hidden = false; $('qok').hidden = true; $('qerr').textContent = '';
   $('qwa').innerHTML = `<a class="btn b-wa qwa" href="${link}" target="_blank" rel="noopener">${WA_SVG}Get Quote on WhatsApp</a>`;
   if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+  track('quote_open', { service: subject });
 }
 document.addEventListener('click', e => {
   const t = e.target.closest('[data-quote]');
@@ -80,8 +83,20 @@ $('qform').addEventListener('submit', async e => {
       if (!r.ok || String(d.success) === 'false') throw new Error('send');
     }
     $('qmain').hidden = true; $('qok').hidden = false; $('qform').reset();
+    track('generate_lead', { method: 'callback', service: subject });
   } catch (err) {
     $('qerr').textContent = "Couldn't send. Please try WhatsApp or call +91 " + WA.slice(2, 7) + ' ' + WA.slice(7) + '.';
   } finally { btn.disabled = false; btn.textContent = 'Request a callback'; }
 });
 }
+
+/* Track contact and social clicks */
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href]'); if (!a) return;
+  const h = a.getAttribute('href') || '';
+  const inQuote = !!a.closest('dialog');
+  if (h.startsWith('https://wa.me/')) track('whatsapp_click', { service: inQuote ? (document.querySelector('#qsub') || {}).textContent || '' : 'general' });
+  else if (h.startsWith('tel:')) track('call_click');
+  else if (h.startsWith('mailto:')) track('email_click');
+  else if (/youtube\.com|instagram\.com|x\.com|whatsapp\.com\/channel/.test(h)) track('social_click', { network: (h.match(/(youtube|instagram|x|whatsapp)\./) || [])[1] || 'other' });
+}, true);
