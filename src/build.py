@@ -37,7 +37,7 @@ SERVICES = [
   steps=['Share project and frequency', 'Site check', 'First visit and viewpoints fixed', 'Visits on schedule', 'Update delivered every visit'],
   faq=[]),
  dict(slug='promotional-videos', name='Promotional Videos', icon='film', price='₹15,000',
-  short='Videos for project launches, property showcases, project walkthroughs, advertisements and social media promotions.',
+  short='Videos for project launches, walkthroughs, ads and social media.',
   points=['Single video or a video package', 'Ready for ads, YouTube, Instagram and WhatsApp'],
   intro='Aerial videos that show your project at its best, made for **launches, ads and social media**.',
   adv=[('Great visuals', 'Cinematic aerial shots that make your project look premium', 'spark'), ('Active on YouTube and Instagram', 'Your video can be featured on our channels too', 'play'), ('A real, targeted audience', 'An active community that follows property and city growth', 'users')],
