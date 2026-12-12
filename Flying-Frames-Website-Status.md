@@ -285,27 +285,23 @@ At launch, the callback form needs connecting (Formspree or Google Apps Script) 
 
 ## 13. What's next
 
-**To finish the site**
+**TODO (updated 13 Dec 2026)**
 
-1. **About Us page.** Needed from you:
-   - Start year
-   - Subscriber and follower counts
-   - Whether to show your name and photo, or Flying Frames only
-2. **Our Content:** send your YouTube video links.
-3. **Privacy Policy page.**
-4. **Full text review**, page by page.
-5. **Sample video** on service pages (for example, a sample construction update). Optional, for later.
-
-**To go live**
-
-6. Hero drone video for the home page.
-7. Connect the callback form to your email.
-8. Hosting on Netlify or Cloudflare, then point flyingframes.in to the new site.
-9. After launch: Google Business Profile and a WhatsApp Business auto-reply.
+1. **360° Views page — TEMPORARY, UNPUBLISHED.**
+   - Hidden test page at https://flyingframes.in/360-views (not in the menu, footer or sitemap; marked noindex).
+   - Currently one test image, titled "Towers rising, from above".
+   - Before publishing: final titles and locations, more 360° images, then add it to the menu and sitemap and remove the noindex tag.
+   - Panoramas are stored as `.pano` files so Hostinger's CDN doesn't shrink them.
+2. **Test both forms** (Request a video and the Book a Shoot callback) and confirm the emails reach Gmail.
+3. **Google Business Profile:** waiting for Google's verification. Then add the description, services and 5–10 aerial photos.
+4. **Share links:** add flyingframes.in to Instagram, YouTube and X, and share flyingframes.in/request-video.
+5. **Hostinger CDN image optimization** shrinks large images to about 1600 px. Consider turning it off in hPanel → Performance → CDN.
+6. **Remove the leftover WordPress database** on Hostinger.
 
 **Later**
 - Stock footage library
-- Real blog posts
+- Regular blog posts
+- Private views/admin page
 - WhatsApp Cloud API
 
 ---
