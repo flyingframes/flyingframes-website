@@ -380,4 +380,4 @@ html[data-theme=light] .qf textarea{border-color:#D3CDBF;background:#fff;color:#
 #rvt{margin-right:44px}
 #rvok{text-align:center;padding:8px 0 4px}
 #rvok .okic{width:64px;height:64px;margin:0 auto 16px;border-radius:50%;display:grid;place-items:center;background:var(--yf,#ffc72c);color:#111;box-shadow:0 0 0 10px rgba(255,199,44,.18)}
-#rvok .okic svg{width:30px;height:30px}#rvok h2{margin:0 0 8px}#rvok .rvsub{margin:0 0 20px}#rvok .btn{width:100%;justify-content:center;border:0;cursor:pointer;min-height:50px}
+#rvok .okic svg{width:30px;height:30px}#rvok h2{margin:0 0 8px}#rvok .rvsub{margin:0 0 8px}#rvok .btn{width:100%;justify-content:center;border:0;cursor:pointer;min-height:50px}
