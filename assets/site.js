@@ -144,6 +144,12 @@ document.addEventListener('click', e => {
   const close = () => d.close ? d.close() : d.removeAttribute('open');
   d.querySelector('.qx').addEventListener('click', close);
   d.addEventListener('click', e => { if (e.target === d) close(); });
+  const openRV = () => {
+    q('rvmain').hidden = false; q('rvok').hidden = true; q('rverr').textContent = '';
+    if (d.showModal) d.showModal(); else d.setAttribute('open', '');
+  };
+  if (location.hash === '#request-video') { openRV(); track('video_request_open', { via: 'link' }); }
+  addEventListener('hashchange', () => { if (location.hash === '#request-video') openRV(); });
   btns.forEach(b => b.addEventListener('click', () => {
     q('rvmain').hidden = false; q('rvok').hidden = true; q('rverr').textContent = '';
     if (d.showModal) d.showModal(); else d.setAttribute('open', '');
