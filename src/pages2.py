@@ -55,6 +55,7 @@ mod.addEventListener('click', e => { if (e.target === mod) closeV(); });
 mod.addEventListener('close', () => vf.replaceChildren());
 const box = document.getElementById('allv'), grid = document.getElementById('vgrid'), pager = document.getElementById('vpager'), prevB = document.getElementById('vprev'), nextB = document.getElementById('vnext'), pgL = document.getElementById('vpage'), top = document.getElementById('vtop');
 let pl = 'UULF', next = '', busy = false, tokens = [''], page = 0;
+const per = () => matchMedia('(max-width:560px)').matches ? 6 : (pl === 'UUSH' ? 10 : 12);
 const fmt = d => new Date(d).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
 const escH = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 function card(it) {
@@ -67,7 +68,7 @@ async function load(p, scroll) {
   if (busy) return; busy = true;
   try {
     const tok = tokens[p] || '';
-    const u = 'https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&maxResults=' + (pl === 'UUSH' ? 10 : 12) + '&playlistId=' + pl + CH + '&key=' + KEY + (tok ? '&pageToken=' + tok : '');
+    const u = 'https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&maxResults=' + per() + '&playlistId=' + pl + CH + '&key=' + KEY + (tok ? '&pageToken=' + tok : '');
     const d = (!KEY && window.FF_SNAP) ? { items: window.FF_SNAP[pl] || [] } : await (await fetch(u)).json();
     if (!d.items) throw new Error('yt');
     const items = d.items.filter(i => i.snippet && i.snippet.resourceId && !/^(Private|Deleted) video$/.test(i.snippet.title));
