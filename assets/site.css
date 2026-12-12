@@ -395,3 +395,23 @@ html[data-theme=light] .cbi{border-color:#121417;color:#121417}html[data-theme=l
 .chooser .gorow .cbi{width:56px}
 @media(max-width:520px){.chooser .gorow .go{font-size:15px;padding-inline:12px;gap:8px}}
 @media(max-width:370px){.chooser .gorow .go{font-size:14px}}
+/* Sponsor page spacing */
+.sp .lead{margin:18px auto 0;max-width:640px}
+.plats{margin-top:28px;gap:12px}
+.why2{margin-top:clamp(56px,7vw,88px)}
+.why2 h2{margin:0 0 26px}
+.bens{gap:20px}.ben{padding:26px 24px;gap:10px}
+.fmt{margin-top:clamp(64px,8vw,104px)!important;gap:24px}
+.fmt legend{margin:0 auto 28px}
+.fc{padding:40px 28px 32px;gap:22px}
+.scr{height:210px}
+.scr .land{width:300px;height:170px;border-radius:14px}
+.scr .pb{width:66px;height:46px;border-radius:12px}.scr .pb svg{width:24px;height:24px}
+.scr .port{width:118px;height:210px;border-radius:20px}
+.scr .igl{width:72px;height:72px;border-radius:20px}.scr .igl svg{width:44px;height:44px}
+.scr .brand{font-size:13px;padding:4px 10px;left:14px;bottom:14px}
+.scr .port .brand{bottom:16px}
+.fc b{font-size:21px}.fc small{font-size:15px}
+.spgo{margin-top:clamp(48px,6vw,72px)}
+.sp{padding-bottom:clamp(24px,4vw,48px)}
+@media(max-width:520px){.scr{height:180px}.scr .land{width:100%;max-width:280px;height:158px}.scr .port{width:100px;height:180px}}
