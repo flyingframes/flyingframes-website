@@ -83,7 +83,7 @@ $('qform').addEventListener('submit', async e => {
   try {
     if (FORM_ENDPOINT) {
       /* FormSubmit can take 15s+ to reply even when the email is sent: wait up to 1s, then treat it as sent. */
-      const send = fetch(FORM_ENDPOINT, { keepalive: true, method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify({ _subject: 'New callback request: ' + subject, _template: 'table', _captcha: 'false', name: name || '(not given)', phone, service: subject, page: location.href, time: new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }) }) })
+      const send = fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify({ _subject: 'New callback request: ' + subject, _template: 'table', _captcha: 'false', name: name || '(not given)', phone, service: subject, page: location.href, time: new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }) }) })
         .then(async r => { const d = await r.json().catch(() => ({})); if (!r.ok || String(d.success) === 'false') throw new Error('send'); return 'ok'; });
       const res = await Promise.race([send, new Promise(ok => setTimeout(() => ok('slow'), 1000))]);
       if (res === 'slow') send.catch(() => {});
@@ -137,12 +137,13 @@ document.addEventListener('click', e => {
 <p class="err" id="rverr" role="alert"></p>
 <button class="btn b-y" type="submit">Submit request</button>
 </form></div>
-<div id="rvok" hidden><h2>Thanks!</h2><p class="rvsub">We've got your request and will try our best to cover it in upcoming videos.</p></div>
+<div id="rvok" hidden><div class="okic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></div><h2>Request received!</h2><p class="rvsub">Thanks for the idea. We'll try our best to cover it in an upcoming video.</p><button class="btn b-y" type="button" id="rvbrowse">Browse our latest videos</button></div>
 </div>`;
   document.body.appendChild(d);
   const q = id => d.querySelector('#' + id);
   const close = () => d.close ? d.close() : d.removeAttribute('open');
   d.querySelector('.qx').addEventListener('click', close);
+  d.addEventListener('click', e => { if (e.target.closest('#rvbrowse')) { close(); const g = document.getElementById('allv'); (g && !g.hidden ? g : document.getElementById('vtop') || document.body).scrollIntoView({ behavior: 'smooth', block: 'start' }); } });
   d.addEventListener('click', e => { if (e.target === d) close(); });
   const openRV = () => {
     q('rvmain').hidden = false; q('rvok').hidden = true; q('rverr').textContent = '';
@@ -161,7 +162,7 @@ document.addEventListener('click', e => {
     if (phone.replace(/\D/g, '').length < 10) { q('rverr').textContent = 'Enter a valid mobile number.'; q('rvphone').focus(); return; }
     const btn = q('rvform').querySelector('button'); btn.disabled = true; btn.textContent = 'Sending…';
     try {
-      const send = fetch(RV_ENDPOINT, { keepalive: true, method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify({ _subject: 'New video request', _template: 'table', _captcha: 'false', name: name || '(not given)', phone, project: proj || '(not given)', page: location.href, time: new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }) }) })
+      const send = fetch(RV_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify({ _subject: 'New video request', _template: 'table', _captcha: 'false', name: name || '(not given)', phone, project: proj || '(not given)', page: location.href, time: new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }) }) })
         .then(async r => { const x = await r.json().catch(() => ({})); if (!r.ok || String(x.success) === 'false') throw new Error('send'); return 'ok'; });
       const res = await Promise.race([send, new Promise(ok => setTimeout(() => ok('slow'), 1000))]);
       if (res === 'slow') send.catch(() => {});
