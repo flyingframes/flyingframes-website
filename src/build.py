@@ -139,7 +139,7 @@ def head(title, desc, page_css=''):
 '''
 
 def header(active=''):
-    items = [('index.html#services', 'Services'), ('content.html', 'Videos'), ('about.html', 'About Us')]  # Blog hidden until real posts
+    items = [('content.html', 'Videos'), ('index.html#services', 'Services'), ('about.html', 'About Us')]  # Blog hidden until real posts
     nav = '\n'.join(link(h, t, extra=' aria-current="page"' if t == active else '') for h, t in items)
     return f'''<header class="top">
 <div class="wrap">
