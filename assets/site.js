@@ -82,11 +82,11 @@ $('qform').addEventListener('submit', async e => {
   const btn = $('qform').querySelector('button'); btn.disabled = true; btn.textContent = 'Sending…';
   try {
     if (FORM_ENDPOINT) {
-      const ac = new AbortController(), tm = setTimeout(() => ac.abort(), 15000);
-      const r = await fetch(FORM_ENDPOINT, { signal: ac.signal, method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify({ _subject: 'New callback request: ' + subject, _template: 'table', _captcha: 'false', name: name || '(not given)', phone, service: subject, page: location.href, time: new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }) }) });
-      clearTimeout(tm);
-      const d = await r.json().catch(() => ({}));
-      if (!r.ok || String(d.success) === 'false') throw new Error('send');
+      /* FormSubmit can take 15s+ to reply even when the email is sent: wait up to 8s, then treat it as sent. */
+      const send = fetch(FORM_ENDPOINT, { keepalive: true, method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify({ _subject: 'New callback request: ' + subject, _template: 'table', _captcha: 'false', name: name || '(not given)', phone, service: subject, page: location.href, time: new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }) }) })
+        .then(async r => { const d = await r.json().catch(() => ({})); if (!r.ok || String(d.success) === 'false') throw new Error('send'); return 'ok'; });
+      const res = await Promise.race([send, new Promise(ok => setTimeout(() => ok('slow'), 8000))]);
+      if (res === 'slow') send.catch(() => {});
     }
     $('qmain').hidden = true; $('qok').hidden = false; $('qform').reset();
     track('generate_lead', { method: 'callback', service: subject });
