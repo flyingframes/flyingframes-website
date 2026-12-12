@@ -337,7 +337,9 @@ html[data-theme=light] .tl2 li{color:#2B2F35}html[data-theme=light] .tw{box-shad
 /* Mobile full-screen menu (Option A) */
 .mm{display:none}
 @media(max-width:760px){
-.top .wrap>.b-y,.top .wrap>.b-sp,.top .wrap>.tsw{display:none!important}
+.top .wrap>.b-y,.top .wrap>.b-sp{display:none!important}
+.top .wrap>.tsw{display:grid!important;margin-left:auto!important;width:44px;height:44px}
+.top .wrap>.tsw~.menu{margin-left:-20px!important}
 .top .menu{display:inline-grid;margin-left:auto!important}
 .nav,.nav.open{display:none!important}
 .mm:not([hidden]){display:flex;flex-direction:column;position:fixed;inset:0;z-index:60;background:var(--bg);overflow-y:auto;padding-bottom:max(22px,env(safe-area-inset-bottom))}
