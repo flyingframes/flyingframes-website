@@ -137,66 +137,97 @@ def build_polls():
     import json
     live = [p for p in POLLS if p['status'] == 'ongoing']
     past = [p for p in POLLS if p['status'] == 'past']
-    def card(p):
-        tag = '<span class="ptag live">Live</span>' if p['status'] == 'ongoing' else '<span class="ptag done">Closed</span>'
-        return f'<article class="pcard" data-poll="{esc(p["id"])}" data-status="{p["status"]}">{tag}<h3>{esc(p["q"])}</h3><div class="popts"></div><p class="pmeta"></p></article>'
-    live_html = ''.join(card(p) for p in live) or '<div class="pempty">No live polls right now. Check back soon.</div>'
-    past_html = ''.join(card(p) for p in past) or '<div class="pempty">Results of closed polls will appear here.</div>'
-    body = f'''<section class="phead" style="padding-block:clamp(32px,5vw,64px)">
+    live_html = ''.join(f'<article class="pcard" data-poll="{esc(p["id"])}"><h3>{esc(p["q"])}</h3><div class="popts">' + ''.join(f'<button type="button" class="popt" data-i="{n}"><span>{esc(o)}</span></button>' for n, o in enumerate(p['options'])) + '</div><p class="pmeta">Tap an option to vote.</p></article>' for p in live) or '<div class="pempty">No active polls right now. Check back soon.</div>'
+    past_html = ''.join(f'<button type="button" class="prow" data-open="{esc(p["id"])}"><span>{esc(p["q"])}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>' for p in past) or '<div class="pempty">Results of closed polls will appear here.</div>'
+    body = f"""<section class="phead" style="padding-block:clamp(32px,5vw,64px)">
 <div class="wrap xwrap">
 <h1>Polls</h1>
-<p class="lead">Vote on what's happening in Hyderabad real estate and see what others think.</p>
+<p class="lead">Vote on what's happening in Hyderabad real estate.</p>
+<div class="seg" role="tablist" aria-label="Polls"><button type="button" role="tab" aria-selected="true" data-ptab="active">Active</button><button type="button" role="tab" aria-selected="false" data-ptab="past">Past</button></div>
 </div>
 </section>
 <section class="band" style="padding-top:clamp(24px,3vw,40px)">
 <div class="wrap xwrap">
-<h2 class="psec">Live polls</h2>
-<div class="plist">{live_html}</div>
-<h2 class="psec" style="margin-top:clamp(40px,6vw,64px)">Past polls</h2>
-<div class="plist">{past_html}</div>
+<div id="pactive"><div class="plist">{live_html}</div></div>
+<div id="ppast" hidden><div class="plist" id="plistpast">{past_html}</div>
+<div id="presult" hidden><button type="button" class="pback" id="pback"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>All past polls</button><article class="pcard"><span class="ptag done">Final results</span><h3 id="prq"></h3><div class="popts" id="pro"></div><p class="pmeta" id="prm"></p></article></div>
+</div>
 </div>
 </section>
-'''
+<div class="pthanks" id="pthanks" hidden><div class="pth"><div class="okic">{TICK_SVG}</div><h2>Thanks for voting!</h2><p>Results will be shared once the poll closes.</p></div></div>
+"""
     data = {p['id']: {'q': p['q'], 'options': p['options'], 'status': p['status']} for p in POLLS}
     (ROOT / 'api').mkdir(exist_ok=True)
     (ROOT / 'api' / 'polls.json').write_text(json.dumps(data, ensure_ascii=False))
-    js = '''<script>
+    js = """<script>
 {
-const POLLS = ''' + json.dumps(data, ensure_ascii=False) + ''';
+const POLLS = """ + json.dumps(data, ensure_ascii=False) + """;
 const API = '/api/poll.php';
 const voted = id => { try { return localStorage.getItem('ffpoll:' + id); } catch (e) { return null; } };
-function render(card, res) {
-  const id = card.dataset.poll, p = POLLS[id], box = card.querySelector('.popts'), meta = card.querySelector('.pmeta');
-  const mine = voted(id), showRes = res && (card.dataset.status === 'past' || mine !== null);
-  box.innerHTML = '';
-  p.options.forEach((o, i) => {
-    const fixed = showRes || card.dataset.status === 'past';
-    const el = document.createElement(fixed ? 'div' : 'button');
-    el.className = 'popt' + (showRes && String(i) === mine ? ' mine' : '');
-    if (!fixed) { el.type = 'button'; el.addEventListener('click', () => vote(card, i)); }
-    const pct = showRes && res.total ? Math.round(res.counts[i] * 100 / res.total) : 0;
-    el.innerHTML = '<i class="bar"></i><span>' + o.replace(/</g, '&lt;') + (showRes && String(i) === mine ? ' ✓' : '') + '</span>' + (showRes ? '<span class="pct">' + pct + '%</span>' : '');
-    box.appendChild(el);
-    if (showRes) requestAnimationFrame(() => requestAnimationFrame(() => { el.querySelector('.bar').style.width = pct + '%'; }));
-  });
-  meta.textContent = showRes ? (res.total + (res.total === 1 ? ' vote' : ' votes')) + (card.dataset.status === 'past' ? ' · Final results' : '') : (res === null ? 'Results unavailable right now. You can still vote.' : 'Tap an option to vote and see results.');
+const tabs = document.querySelectorAll('[data-ptab]');
+function showTab(t) {
+  tabs.forEach(b => b.setAttribute('aria-selected', b.dataset.ptab === t));
+  document.getElementById('pactive').hidden = t !== 'active'; document.getElementById('ppast').hidden = t !== 'past';
+  try { history.replaceState(null, '', t === 'past' ? '#past' : location.pathname); } catch (e) {}
 }
-async function vote(card, i) {
-  const id = card.dataset.poll;
-  card.querySelectorAll('button.popt').forEach(b => b.disabled = true);
-  try {
-    const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ poll: id, option: i }) });
-    const d = await r.json();
-    try { localStorage.setItem('ffpoll:' + id, String(i)); } catch (e) {}
-    render(card, d.result || null);
+tabs.forEach(b => b.addEventListener('click', () => { showTab(b.dataset.ptab); closeResult(); }));
+// Active: mark polls already voted from this browser
+function markVoted(card) {
+  const box = card.querySelector('.popts'); box.innerHTML = '<div class="pdone">✓ You voted: ' + POLLS[card.dataset.poll].options[+voted(card.dataset.poll)].replace(/</g, '&lt;') + '</div>';
+  card.querySelector('.pmeta').textContent = 'Results will be shared once the poll closes.';
+}
+document.querySelectorAll('#pactive [data-poll]').forEach(card => {
+  if (voted(card.dataset.poll) !== null) markVoted(card);
+  card.addEventListener('click', async e => {
+    const b = e.target.closest('button.popt'); if (!b) return;
+    const id = card.dataset.poll, i = +b.dataset.i;
+    card.querySelectorAll('button.popt').forEach(x => x.disabled = true); b.classList.add('mine');
+    let ok = false;
+    try { const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ poll: id, option: i }) }); ok = r.ok || r.status === 429; } catch (x) {}
+    if (!ok) { card.querySelector('.pmeta').textContent = "Couldn't record your vote. Please try again."; card.querySelectorAll('button.popt').forEach(x => x.disabled = false); b.classList.remove('mine'); return; }
+    try { localStorage.setItem('ffpoll:' + id, String(i)); } catch (x) {}
     if (typeof track === 'function') track('poll_vote', { poll: id, option: POLLS[id].options[i] });
-  } catch (e) { card.querySelector('.pmeta').textContent = "Couldn't record your vote. Please try again."; card.querySelectorAll('button.popt').forEach(b => b.disabled = false); }
+    const th = document.getElementById('pthanks'); th.hidden = false;
+    setTimeout(() => { th.hidden = true; markVoted(card); document.getElementById('pactive').scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 1800);
+  });
+});
+// Past: list of titles, tap to open final results
+let results = null;
+const getResults = () => results || (results = fetch(API, { cache: 'no-store' }).then(r => r.json()).catch(() => ({}))); 
+function closeResult() { document.getElementById('presult').hidden = true; document.getElementById('plistpast').hidden = false; }
+document.getElementById('pback').addEventListener('click', closeResult);
+document.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', async () => {
+  const id = b.dataset.open, p = POLLS[id];
+  document.getElementById('plistpast').hidden = true; document.getElementById('presult').hidden = false;
+  document.getElementById('prq').textContent = p.q;
+  const box = document.getElementById('pro'), meta = document.getElementById('prm'); box.innerHTML = ''; meta.textContent = 'Loading results…';
+  const res = (await getResults())[id];
+  const total = res ? res.total : 0, max = res ? Math.max(...res.counts) : 0;
+  // whole-number percentages that always add up to 100
+  const pcts = (() => { if (!total) return p.options.map(() => 0); const raw = res.counts.map(c => c * 100 / total), fl = raw.map(Math.floor); let left = 100 - fl.reduce((a, b) => a + b, 0); raw.map((r, i) => [r - fl[i], i]).sort((a, b) => b[0] - a[0]).forEach(([, i]) => { if (left > 0) { fl[i]++; left--; } }); return fl; })();
+  p.options.forEach((o, i) => {
+    const pct = pcts[i];
+    const el = document.createElement('div'); el.className = 'popt' + (total && res.counts[i] === max ? ' mine' : '');
+    el.innerHTML = '<i class="bar"></i><span>' + o.replace(/</g, '&lt;') + '</span><span class="pct">' + pct + '%</span>';
+    box.appendChild(el); requestAnimationFrame(() => requestAnimationFrame(() => { el.querySelector('.bar').style.width = pct + '%'; }));
+  });
+  meta.textContent = res ? total + (total === 1 ? ' vote' : ' votes') : 'Results unavailable right now.';
+}));
+if (location.hash === '#past') showTab('past');
 }
-const cards = [...document.querySelectorAll('[data-poll]')];
-cards.forEach(c => render(c, undefined));
-fetch(API + '?ids=' + cards.map(c => c.dataset.poll).join(','), { cache: 'no-store' }).then(r => r.json()).then(d => cards.forEach(c => render(c, d[c.dataset.poll] || null))).catch(() => cards.forEach(c => render(c, null)));
-}
-</script>'''
-    page = _noindex(head('Polls | Flying Frames', 'Live and past polls on Hyderabad real estate by Flying Frames, with results in percent.', EXTRA_CSS))
+</script>"""
+    css = EXTRA_CSS.replace('</style>', """.prow{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;min-height:64px;padding:16px 20px;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--ink);font:700 17px/1.35 Inter,sans-serif;text-align:left;cursor:pointer}
+.prow:hover{border-color:var(--y)}.prow svg{width:20px;height:20px;flex:none;color:var(--y)}
+.pback{display:inline-flex;align-items:center;gap:6px;margin:0 0 16px;padding:0;border:0;background:none;color:var(--mute);font:600 15px Inter,sans-serif;cursor:pointer}.pback svg{width:18px;height:18px}.pback:hover{color:var(--y)}
+.pdone{padding:14px 16px;border-radius:12px;background:rgba(255,199,44,.1);border:1px solid rgba(255,199,44,.35);font-weight:600}
+.pthanks{position:fixed;inset:0;z-index:70;display:grid;place-items:center;background:rgba(5,6,8,.55);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.pthanks[hidden]{display:none}
+.pth{width:min(380px,calc(100vw - 32px));padding:30px 26px;border-radius:20px;background:var(--panel);border:1px solid var(--line);text-align:center;animation:pin .25s ease}
+.pth .okic{width:64px;height:64px;margin:0 auto 16px;border-radius:50%;display:grid;place-items:center;background:var(--yf,#ffc72c);color:#111;box-shadow:0 0 0 10px rgba(255,199,44,.18)}.pth .okic svg{width:30px;height:30px}
+.pth h2{margin:0 0 6px;font-size:22px}.pth p{margin:0;color:var(--mute)}
+@keyframes pin{from{transform:scale(.94);opacity:0}to{transform:none;opacity:1}}
+html[data-theme=light] .prow{background:#fff}html[data-theme=light] .pdone{background:#FFF3CC;border-color:#F1D27A}
+</style>""")
+    page = _noindex(head('Polls | Flying Frames', 'Active and past polls on Hyderabad real estate by Flying Frames.', css))
     page += header() + body + footer(js)
     (ROOT / 'polls.html').write_text(page)

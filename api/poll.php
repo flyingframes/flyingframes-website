@@ -1,7 +1,8 @@
 <?php
 // Flying Frames poll counter.
-// GET  /api/poll.php?ids=a,b      -> vote counts for those polls
-// POST /api/poll.php {poll, option} -> records one vote, returns counts
+// GET  /api/poll.php?ids=a,b      -> vote counts for those polls (past polls only)
+// POST /api/poll.php {poll, option} -> records one vote (max 3 per network per poll)
+// Results are only returned for closed (past) polls.
 // Votes are stored OUTSIDE the website folder (so deploys never wipe them), in ../../ff-data/poll-votes.json.
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
@@ -48,21 +49,20 @@ if ($method === 'POST') {
   if (!isset($polls[$id]) || ($polls[$id]['status'] ?? '') !== 'ongoing' || $opt < 0 || $opt >= count($polls[$id]['options'])) {
     flock($fp, LOCK_UN); out(400, ['error' => 'invalid']);
   }
-  // light abuse limit: at most 30 votes per network per poll per day (many phones share one IP)
-  $key = $id . ':' . gmdate('Ymd') . ':' . substr(hash('sha256', ($_SERVER['REMOTE_ADDR'] ?? '') . 'ff-salt-2026'), 0, 16);
-  foreach (array_keys($db['ip']) as $k) if (substr($k, strpos($k, ':') + 1, 8) !== gmdate('Ymd')) unset($db['ip'][$k]);
+  // repeat-vote limit: at most 3 votes per network (IP) per poll, in total
+  $key = $id . ':' . substr(hash('sha256', ($_SERVER['REMOTE_ADDR'] ?? '') . 'ff-salt-2026'), 0, 16);
   $db['ip'][$key] = ($db['ip'][$key] ?? 0) + 1;
-  if ($db['ip'][$key] > 30) { flock($fp, LOCK_UN); out(429, ['error' => 'limit', 'result' => counts($db, $polls, $id)]); }
+  if ($db['ip'][$key] > 3) { flock($fp, LOCK_UN); out(429, ['error' => 'limit']); }
   if (!isset($db['votes'][$id])) $db['votes'][$id] = [];
   $db['votes'][$id][$opt] = ($db['votes'][$id][$opt] ?? 0) + 1;
   ftruncate($fp, 0); rewind($fp); fwrite($fp, json_encode($db)); fflush($fp);
   flock($fp, LOCK_UN);
-  out(200, ['ok' => true, 'result' => counts($db, $polls, $id)]);
+  out(200, ['ok' => true]);
 }
 
 flock($fp, LOCK_UN);
 $ids = array_filter(explode(',', $_GET['ids'] ?? ''));
 if (!$ids) $ids = array_keys($polls);
 $res = [];
-foreach ($ids as $id) if (isset($polls[$id])) $res[$id] = counts($db, $polls, $id);
+foreach ($ids as $id) if (isset($polls[$id]) && ($polls[$id]['status'] ?? '') === 'past') $res[$id] = counts($db, $polls, $id);
 out(200, $res);
