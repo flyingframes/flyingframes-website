@@ -210,7 +210,7 @@ def home_cards():
 <h3>Not sure what you need?</h3>
 <p>Share a few details about your project and we'll recommend the right option.</p>
 <div style="flex:1"></div>
-<div class="foot2"><span style="color:var(--mute);font-size:14px">Connect on WhatsApp</span><a class="btn b-wa" style="min-height:44px" data-quote="Help choosing a service" data-wa="Hello Flying Frames, I need help choosing the right service for my project." href="#">Ask us</a></div>
+<div class="foot2"><span style="color:var(--y);font-size:14px;font-weight:600">Connect on WhatsApp</span><a class="btn b-wa" style="min-height:44px" data-quote="Help choosing a service" data-wa="Hello Flying Frames, I need help choosing the right service for my project." href="#">Ask us</a></div>
 </article>'''
 
 def build_home():
