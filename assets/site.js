@@ -43,7 +43,7 @@ dlg.innerHTML = `<div class="qbox">
 <label for="qphone">Phone number</label><input id="qphone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required aria-required="true">
 <p class="err" id="qerr" role="alert"></p>
 <button class="btn b-y" type="submit">Request a callback</button>
-<p class="qpriv">By requesting a callback you agree to our <a href="privacy.html">Privacy Policy</a>.</p>
+<p class="qpriv">By requesting a callback you agree to our <a href="/privacy">Privacy Policy</a>.</p>
 </form>
 </div>
 <div class="qok" id="qok" hidden><div class="tick"><svg class="i" viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></div><h2 style="margin:0">Thank you</h2><p>We'll call you back shortly.</p></div>
