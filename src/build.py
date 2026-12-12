@@ -8,7 +8,7 @@ import html, pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / 'src'
 PRICE = '₹10,000'
-BUILT = {'360-views.html', 'buy-sell.html', 'polls.html', 'index.html', 'services.html', 'content.html', 'sponsor.html', 'about.html', 'privacy.html', 'blog.html'}  # pages that exist; links to others show "coming next"
+BUILT = {'360-views.html', 'buy-sell.html', 'index.html', 'services.html', 'content.html', 'sponsor.html', 'about.html', 'privacy.html', 'blog.html'}  # pages that exist; links to others show "coming next"
 
 ICON = {
  'crane': '<path d="M4 21V8h4v13M2 21h20M8 6h12l-3 3M8 4v4M17 9v5"/><rect x="15" y="14" width="4" height="3"/>',
@@ -474,7 +474,7 @@ build_about()
 build_privacy()
 build_360()
 build_buysell()
-build_polls()
+# build_polls()  # polls page removed for now (13 Dec 2026); re-enable to bring it back
 build_404()
 for s in SERVICES:
     build_service(s)
