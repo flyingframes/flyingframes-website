@@ -313,5 +313,5 @@ html[data-theme=light] .iglink:hover{color:#121417}
 html[data-theme=light] .qf .err{color:#C62828}
 html[data-theme=light] .hub .core{border-color:var(--yf);box-shadow:0 0 0 10px rgba(255,199,44,.14),0 16px 40px -18px rgba(18,20,23,.3)}
 html[data-theme=light] .hub .core img{filter:brightness(0)}
-#content.band{padding-bottom:clamp(20px,2.5vw,36px)}
+#content.band{padding-top:clamp(12px,1.5vw,24px);padding-bottom:clamp(20px,2.5vw,36px)}
 #content.band+#services.band,#content.band~#services.band{padding-top:clamp(28px,3.5vw,48px)}
