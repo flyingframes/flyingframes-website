@@ -198,3 +198,118 @@ body .b-ig{border:0;background-origin:border-box}
 @media(max-width:1000px){.top .b-sp{min-height:44px;padding:0 14px}}
 @media(max-width:760px){.top .b-sp{display:none}.nav .navsp{display:block;color:var(--y)}}
 .fco{display:flex;flex-direction:column;gap:6px}.fph{display:inline-flex;align-items:center;gap:7px;color:#e6e8eb;font-weight:600;font-size:15px;text-decoration:none}.fph:hover{color:var(--y)}
+/* ===== Light theme (daytime). Applied when <html data-theme="light"> ===== */
+html[data-theme=light]{color-scheme:light;--bg:#FBFAF6;--panel:#FFFFFF;--panel2:#F4F1EA;--line:#E7E2D7;--ink:#121417;--mute:#5E6570;--y:#9C6400;--yf:#FFC72C;--yt2:#FFF3CC}
+/* dark islands keep the original dark palette */
+html[data-theme=light] :is(.spon2,.spon,.endbox,.vmod,.foot){--bg:#0b0d10;--panel:#14171c;--panel2:#1b1f26;--line:#272c34;--ink:#f3f3f1;--mute:#a7acb4;--y:#ffc72c;color:var(--ink)}
+
+/* yellow = fills only, amber = text */
+html[data-theme=light] .b-y{background:var(--yf);color:#111;box-shadow:0 6px 16px -8px rgba(176,112,0,.7)}
+html[data-theme=light] .b-y:hover{background:#FFD24F}
+html[data-theme=light] .more{border-color:#121417;color:#121417}
+html[data-theme=light] .more:hover{background:var(--yf);border-color:var(--yf);color:#111}
+html[data-theme=light] :is(.filters button[aria-pressed=true],.pager button[aria-current=page],.node[aria-pressed=true] .dot,.vtabs button.on){background:var(--yf);border-color:var(--yf);color:#111}
+html[data-theme=light] :is(.taph::before,.spmini .spi,.ch:has(input:checked) .rad::after,.scr .brand){background:var(--yf)}
+html[data-theme=light] .fc:has(input:checked) .chk{background:var(--yf);border-color:var(--yf)}
+html[data-theme=light] :is(.ch:has(input:checked),.fc:has(input:checked)){background:var(--yt2)}
+html[data-theme=light] .ch:has(input:checked) .oart .fr{background:var(--yt2)}
+html[data-theme=light] .tl li:before{border-color:var(--yf)}
+html[data-theme=light] .tl:before{background:linear-gradient(var(--yf),rgba(255,199,44,.2))}
+html[data-theme=light] :is(.kf,.why){border-left-color:var(--yf)}
+html[data-theme=light] .btn:focus-visible,html[data-theme=light] a:focus-visible,html[data-theme=light] button:focus-visible{outline-color:#121417}
+
+/* highlighted heading words: ink with a yellow marker */
+html[data-theme=light] :is(h1,h2) span:not([id]){color:var(--ink)!important;background:linear-gradient(transparent 60%,var(--yf) 60%,var(--yf) 90%,transparent 90%);padding:0 .05em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+
+/* header */
+html[data-theme=light] .top{background:rgba(251,250,246,.86);border-bottom-color:var(--line)}
+html[data-theme=light] .logo img{filter:brightness(0)}
+html[data-theme=light] .nav a{color:#2B2F35}
+html[data-theme=light] .nav a:hover,html[data-theme=light] .nav a[aria-current]{color:#121417;box-shadow:inset 0 -2px 0 var(--yf)}
+html[data-theme=light] .top .b-sp{border-color:#121417;color:#121417}
+html[data-theme=light] .top .b-sp:hover{background:var(--yt2);border-color:#121417}
+html[data-theme=light] .b-o{border-color:#121417}
+html[data-theme=light] .menu{border-color:var(--line)}
+
+/* text colours that were hard-coded for dark */
+html[data-theme=light] .vinfo h3{color:#fff}
+html[data-theme=light] :is(.card li,.steps li,.ticks li,.flowx li,.qr p,.callbtn,.filters button,.pager button){color:#2B2F35}
+html[data-theme=light] :is(.adv,.pv .lead,.spask span,.detail .desc,.detail .row p,.bft span,.why2 p,.detail .for,.desc1,.tags span,.cov li,.pill){color:#2B2F35}
+html[data-theme=light] :is(.way b,.pv b,.kf dd,.wl2 li,.desc1 strong,.detail .desc strong,.wl b,.tl p strong,.st b,.wfc h3,.bsearch input){color:#121417}
+html[data-theme=light] .card.help .foot2 span{color:#121417!important}
+html[data-theme=light] .qf input{border-color:#D3CDBF;background:#fff;color:#121417}
+html[data-theme=light] .callbtn{border-color:#D3CDBF}
+html[data-theme=light] .callbtn:hover{color:#121417}
+html[data-theme=light] :is(.steps li+li::before,.flowx li+li::before){color:#A9AEB6}
+html[data-theme=light] :is(.way:hover,.ch:hover,.node:hover .dot){border-color:#B9B2A3}
+html[data-theme=light] .ch .rad{border-color:#B9B2A3}
+html[data-theme=light] .hub .ring{border-color:#D3CDBF}
+html[data-theme=light] .hub .core{background:radial-gradient(circle at 50% 40%,#FFFFFF,#F4F1EA 70%)}
+
+/* cards & surfaces get a soft shadow instead of glow */
+html[data-theme=light] :is(.card,.bcard,.way,.st,.wt,.ch,.kf,.why,.wfc){box-shadow:0 1px 2px rgba(18,20,23,.04),0 12px 30px -20px rgba(18,20,23,.22)}
+html[data-theme=light] .card .ic,html[data-theme=light] .wi{background:var(--yt2)!important;color:var(--y)!important;border-color:transparent!important}
+
+/* page headers */
+html[data-theme=light] .phead{background:linear-gradient(180deg,#E3EEF9,var(--bg))}
+
+/* home hero: daytime sky */
+html[data-theme=light] .hero{background:var(--bg)}
+html[data-theme=light] #sky stop:nth-child(1){stop-color:#CFE3F6}
+html[data-theme=light] #sky stop:nth-child(2){stop-color:#DEEBF8}
+html[data-theme=light] #sky stop:nth-child(3){stop-color:#EEF4FA}
+html[data-theme=light] #sky stop:nth-child(4){stop-color:#F8F4E8}
+html[data-theme=light] #sky stop:nth-child(5){stop-color:#FBFAF6}
+html[data-theme=light] #sun stop:nth-child(1){stop-color:#FFD25A;stop-opacity:.55}
+html[data-theme=light] #far{fill:#C9D7E5}
+html[data-theme=light] #mid{fill:#AFC1D4}
+html[data-theme=light] #near stop:nth-child(1){stop-color:#93A9BF}
+html[data-theme=light] #near stop:nth-child(2){stop-color:#8197AE}
+html[data-theme=light] #lights{display:none}
+html[data-theme=light] .hero rect[y="860"]{fill:var(--bg)}
+html[data-theme=light] .hero p{color:#3E444C}
+html[data-theme=light] .badge{color:#2B2F35;background:rgba(255,255,255,.8);border-color:#D6DEE6}
+html[data-theme=light] .hsoc{border-left-color:rgba(18,20,23,.15)}
+html[data-theme=light] .soc[style*="#000"]{background:#121417!important;border-color:#121417!important}
+
+/* channel cards, why tiles, sections */
+html[data-theme=light] .sc.yt{background:linear-gradient(135deg,#FDE8E9,#FFFFFF 70%);border-color:#F4C6C9}
+html[data-theme=light] .sc.ig{background:linear-gradient(135deg,#FBE6F1,#FFFFFF 55%,#FFF4E2);border-color:#EBCDE6}
+html[data-theme=light] .sc p{color:#3E444C}
+html[data-theme=light] .ec.yt{background:linear-gradient(135deg,#FDE8E9,#FFFFFF 65%)}
+html[data-theme=light] .ec.sp2{background:linear-gradient(135deg,#FFF3CC,#FFFFFF 65%)}
+html[data-theme=light] .wsec{background:radial-gradient(700px 360px at 12% 30%,rgba(255,199,44,.16),transparent 70%),#F4F1EA}
+html[data-theme=light] .wt{background:#FFFFFF}
+html[data-theme=light] .hs{background:#FFFFFF;border-color:var(--line)}
+html[data-theme=light] .hs.x{color:#121417}
+html[data-theme=light] .hs.x:hover{background:#121417;color:#fff}
+html[data-theme=light] .foot .hs{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.16)}
+html[data-theme=light] .foot .hs.x{color:#fff}
+html[data-theme=light] .fab{box-shadow:0 8px 22px -6px rgba(18,20,23,.35)}
+html[data-theme=light] .qd::backdrop{background:rgba(18,20,23,.45)}
+html[data-theme=light] .media small{color:#fff}
+
+/* theme switch */
+.tsw{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:none;border:1px solid var(--line);color:var(--ink);cursor:pointer;flex:none;transition:background .2s,border-color .2s}
+.tsw:hover{border-color:var(--y)}
+.tsw svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tsw .moon{display:none}
+html[data-theme=light] .tsw .moon{display:block}
+html[data-theme=light] .tsw .sun{display:none}
+.top .tsw{margin-left:-6px}
+@media(max-width:760px){.top .tsw{margin-left:0}}
+@media(max-width:420px){.top .tsw{margin-left:auto}.top .tsw~.menu{margin-left:0}}
+html[data-theme=light] .tsw:hover{background:var(--yt2);border-color:#B9B2A3}
+html[data-theme=light] .nav .navsp{color:#121417;font-weight:600}
+html[data-theme=light] :is(.wt p,.art2 li,.art2 p,.reach2 div,.tl p,.sc p){color:#3E444C}
+html[data-theme=light] :is(.vc h3,.spmini){color:#121417}
+html[data-theme=light] .wt b{color:var(--y)}
+html[data-theme=light] .wi.yt{background:var(--yt)!important;color:#fff!important}
+html[data-theme=light] .wi.ig{background:linear-gradient(45deg,#f9a825,#e1306c 50%,#833ab4)!important;color:#fff!important}
+html[data-theme=light] .oart .fr{background:#F4F1EA}
+html[data-theme=light] .soonb{color:var(--y)}
+html[data-theme=light] :is(.ab .lead,.pv p:not(.kick),.pv li,.iglink){color:#2B2F35}
+html[data-theme=light] .iglink:hover{color:#121417}
+html[data-theme=light] .qf .err{color:#C62828}
+html[data-theme=light] .hub .core{border-color:var(--yf);box-shadow:0 0 0 10px rgba(255,199,44,.14),0 16px 40px -18px rgba(18,20,23,.3)}
+html[data-theme=light] .hub .core img{filter:brightness(0)}

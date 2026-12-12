@@ -100,3 +100,17 @@ document.addEventListener('click', e => {
   else if (h.startsWith('mailto:')) track('email_click');
   else if (/youtube\.com|instagram\.com|x\.com|whatsapp\.com\/channel/.test(h)) track('social_click', { network: (h.match(/(youtube|instagram|x|whatsapp)\./) || [])[1] || 'other' });
 }, true);
+
+/* Light / dark switch */
+(function () {
+  const b = document.getElementById('tsw'); if (!b) return;
+  const root = document.documentElement;
+  b.setAttribute('aria-pressed', root.dataset.theme === 'light');
+  b.addEventListener('click', () => {
+    const t = root.dataset.theme === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-theme', t);
+    b.setAttribute('aria-pressed', t === 'light');
+    try { localStorage.setItem('ff-theme', t); } catch (e) {}
+    track('theme_switch', { theme: t });
+  });
+})();
