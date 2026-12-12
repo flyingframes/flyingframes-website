@@ -82,6 +82,20 @@ RewriteRule ^ https://flyingframes.in%{REQUEST_URI} [L,R=301]
 RewriteRule ^(wp-admin|wp-login\\.php|wp-content|feed|category|tag|author)(/.*)?$ / [L,R=301]
 RewriteRule ^index\\.php$ / [L,R=301]
 
+# Clean URLs: /about.html -> /about and /index.html -> /
+RewriteCond %{THE_REQUEST} \\s/+index\\.html[\\s?] [NC]
+RewriteRule ^ / [L,R=301]
+RewriteCond %{THE_REQUEST} \\s/+([^\\s?]+?)\\.html[\\s?] [NC]
+RewriteRule ^ /%1 [L,R=301]
+# Remove a trailing slash: /about/ -> /about
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.+)/$ /$1 [L,R=301]
+# Serve /about from about.html
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+RewriteRule ^([A-Za-z0-9-]+)$ /$1.html [L]
+
 <IfModule mod_expires.c>
 ExpiresActive On
 ExpiresByType image/png "access plus 30 days"
