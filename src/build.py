@@ -146,7 +146,9 @@ def header(active=''):
 <a class="logo" href="index.html" aria-label="Flying Frames home"><img src="assets/logo-white.png" alt="Flying Frames" width="89" height="44"></a>
 <nav class="nav" id="nav" aria-label="Main">
 {nav}
+<a class="navsp" href="sponsor.html">Sponsor a Video</a>
 </nav>
+<a class="btn b-sp" href="sponsor.html">Sponsor a Video</a>
 <a class="btn b-y" href="#contact" data-quote="Drone shoot" data-wa="Hello Flying Frames, I'd like to discuss a drone shoot.">Book a Shoot</a>
 <button class="menu" id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </div>
