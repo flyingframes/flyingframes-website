@@ -71,7 +71,6 @@ def build_services():
 <div class="dh">{ic(s)}<h2>{esc(s["name"])}</h2></div>
 <p class="desc">{rich(s.get("cintro", s["intro"]))}</p>
 <div class="row bf"><span class="lab">Best for</span><div class="bft">{''.join(f'<span>{esc(w)}</span>' for w in s["who"])}</div></div>
-{why}
 <div class="row bf"><span class="lab">Options</span><div class="ochips bft">{chips}</div></div>
 <div class="acts">{link(s["slug"] + ".html", "View details " + ARROW, "more")}<a class="btn b-wa" style="min-height:44px" data-quote="{esc(s["name"])}" data-wa="{('Hello Flying Frames, please notify me when ' + esc(s['name']) + ' is available.') if s.get('soon') else ("Hello Flying Frames, I'd like a quote for " + esc(s['name']) + '. Please share the details.')}" href="#">{'Get notified' if s.get('soon') else 'Get a quote'}</a></div>
 </article>'''
@@ -79,7 +78,7 @@ def build_services():
 <div class="wrap">
 <a class="back" href="index.html">← Home</a>
 <h1 style="margin-top:12px">Our services</h1>
-<p class="lead">Aerial services for builders, businesses and homeowners.</p>
+<p class="lead">From aerial shoots to property walkthroughs, we cover it all for builders, businesses and homeowners.</p>
 </div>
 </section>
 <section class="band" style="padding-top:clamp(32px,4vw,56px)">
