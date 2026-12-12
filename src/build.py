@@ -8,7 +8,7 @@ import html, pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / 'src'
 PRICE = '₹10,000'
-BUILT = {'index.html', 'services.html', 'content.html', 'sponsor.html', 'about.html', 'privacy.html'}  # pages that exist; links to others show "coming next"
+BUILT = {'index.html', 'services.html', 'content.html', 'sponsor.html', 'about.html', 'privacy.html', 'blog.html'}  # pages that exist; links to others show "coming next"
 
 ICON = {
  'crane': '<path d="M4 21V8h4v13M2 21h20M8 6h12l-3 3M8 4v4M17 9v5"/><rect x="15" y="14" width="4" height="3"/>',
@@ -139,7 +139,7 @@ def head(title, desc, page_css=''):
 '''
 
 def header(active=''):
-    items = [('content.html', 'Videos'), ('index.html#services', 'Services'), ('about.html', 'About Us')]  # Blog hidden until real posts
+    items = [('content.html', 'Videos'), ('index.html#services', 'Services'), ('blog.html', 'Blog'), ('about.html', 'About Us')]
     nav = '\n'.join(link(h, t, extra=' aria-current="page"' if t == active else '') for h, t in items)
     return f'''<header class="top">
 <div class="wrap">
@@ -172,7 +172,7 @@ FOOTER_SOC = '''<a class="hs yt" href="https://www.youtube.com/@flyingframeshyd"
 <a class="hs" style="color:var(--wa)" href="https://whatsapp.com/channel/0029VakyPqkHltYDFI9psZ0o" aria-label="WhatsApp channel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20l1.3-4A8 8 0 1 1 8.2 19z"/></svg></a>'''
 
 def footer(page_js=''):
-    links = ''.join(link(h, t) for h, t in [('index.html#services', 'Services'), ('content.html', 'Videos'), ('about.html', 'About Us'), ('sponsor.html', 'Sponsor a video'), ('stock-aerial-footage.html', 'Stock footage'), ('privacy.html', 'Privacy Policy')])
+    links = ''.join(link(h, t) for h, t in [('index.html#services', 'Services'), ('content.html', 'Videos'), ('blog.html', 'Blog'), ('about.html', 'About Us'), ('sponsor.html', 'Sponsor a video'), ('stock-aerial-footage.html', 'Stock footage'), ('privacy.html', 'Privacy Policy')])
     return f'''<footer class="foot">
 <div class="wrap">
 <div class="fco"><small>© 2026 Flying Frames, Hyderabad</small><a class="fph" href="tel:+916204722241"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>+91 62047 22241</a></div>
@@ -398,7 +398,7 @@ exec((SRC / 'pages2.py').read_text())  # Our Content and Sponsor pages
 exec((SRC / 'blog.py').read_text())  # Blog list and posts
 exec((SRC / 'about.py').read_text())  # About Us
 exec((SRC / 'privacy.py').read_text())  # Privacy Policy
-# blog posts hidden at launch
+BUILT |= {'blog-' + p['slug'] + '.html' for p in POSTS}
 build_home()
 build_services()
 build_content()

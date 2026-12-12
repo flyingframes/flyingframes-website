@@ -1,40 +1,46 @@
 # Blog list page and one page per post. Loaded by build.py (shares its helpers).
 # To add a post: add a dict to POSTS (newest first) and run the build. Remove 'sample' once posts are real.
 
-CATS = ['Areas', 'Projects', 'Infrastructure', 'Drone tips']
+CATS = ['News', 'Real Estate', 'Featured Projects']
 CAT_ICON = {
- 'Areas': '<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
- 'Projects': '<path d="M4 21V9l8-5 8 5v12"/><path d="M9 21v-6h6v6"/>',
- 'Infrastructure': '<path d="M5 21L9 3M19 21L15 3M12 5v2M12 11v2M12 17v2"/>',
- 'Drone tips': '<circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8 8l8 8M16 8l-8 8"/>',
+ 'News': '<path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2"/><path d="M8 9h5M8 13h5M8 16h3"/>',
+ 'Real Estate': '<path d="M4 21V10l8-6 8 6v11"/><path d="M9 21v-6h6v6"/>',
+ 'Featured Projects': '<path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/>',
 }
-CAT_TINT = {'Areas': '#2a2216', 'Projects': '#16222a', 'Infrastructure': '#221a2a', 'Drone tips': '#1a2a1f'}
+CAT_TINT = {'News': '#221a2a', 'Real Estate': '#16222a', 'Featured Projects': '#2a2216'}
 
+# Each post: slug, cat, date, read, title, excerpt, body [(tag, text)], optional video (YouTube ID) and facts [(label, value)].
+# 'sample': True marks placeholder posts used only to preview the design.
 POSTS = [
- dict(slug='why-construction-progress-videos-matter', sample=True, cat='Projects', date='10 Dec 2026', read='3 min',
-  title='Why construction progress videos matter to buyers',
-  excerpt='Regular aerial updates give buyers a clear view of progress without a site visit.',
-  body=[('p', 'Buyers who have booked a home want to see it take shape. Regular aerial videos show progress clearly, without anyone needing to visit the site.'),
-        ('h2', 'Same viewpoints, every visit'),
-        ('p', 'Filming from the same positions each time makes it easy to compare one update with the last. Buyers can see floors rise and work move forward.'),
-        ('h2', 'Easy to share'),
-        ('p', 'A short video and a vertical reel can be shared on WhatsApp and social media, which keeps buyers informed and builds trust in the project.')]),
- dict(slug='planning-a-drone-shoot', sample=True, cat='Drone tips', date='5 Dec 2026', read='2 min',
-  title='Planning a drone shoot: what to share before the day',
-  excerpt='A few details up front help us plan the right shots and give you an accurate quote.',
-  body=[('p', 'A good drone shoot starts with a few simple details. Sharing them early helps us plan the shots and give you an accurate quote.'),
-        ('h2', 'What to share'),
-        ('p', 'The site location, the purpose of the video, the dates that suit you, and where the video will be used, such as social media, a website or an ad.'),
-        ('h2', 'Before the day'),
-        ('p', 'We check whether the location can be flown and pick a time with good light. If the weather is not suitable, we move the shoot to another day.')]),
- dict(slug='property-tour-video-tips', sample=True, cat='Projects', date='1 Dec 2026', read='2 min',
-  title='Getting a home ready for a property tour video',
-  excerpt='Simple steps that make an apartment or villa look its best on camera.',
-  body=[('p', 'A well-prepared home looks better on video and helps buyers or tenants picture themselves living there.'),
-        ('h2', 'Simple preparation'),
-        ('p', 'Open curtains for natural light, switch on all lights, clear counters and put personal items away.'),
-        ('h2', 'Outside the home'),
-        ('p', 'For exterior and amenity shots, check with your society in advance so the drone and common areas can be filmed.')]),
+ dict(slug='apple-kukatpally-first-apple-store-hyderabad', cat='News', date='12 Dec 2026', read='2 min',
+  title='Apple Kukatpally: Hyderabad gets its first Apple Store',
+  excerpt="Apple's seventh store in India is now open at Lake Shore-Y Junction Mall in Kukatpally, its first in Hyderabad.",
+  body=[('p', "Hyderabad now has an official Apple Store. Apple Kukatpally opened to customers on Thursday, 10 December 2026, at 5 pm, inside Lake Shore-Y Junction Mall in Kukatpally."),
+        ('h2', 'Quick facts'),
+        ('ul', ['Name: Apple Kukatpally',
+                'Location: Lake Shore-Y Junction Mall, Kukatpally',
+                'Opened: 10 December 2026, 5 pm',
+                "Apple's 7th store in India and its first in Hyderabad",
+                'Other Apple Stores in India: Mumbai (BKC, Borivali), Delhi NCR (Saket, Noida), Bengaluru (Hebbal) and Pune (Koregaon Park)']),
+        ('h2', 'What you can do there'),
+        ('p', "The store carries Apple's full product range and offers Genius support, free Today at Apple sessions and help for businesses. Before opening, Apple also released Kukatpally-themed wallpapers, stickers and a Hyderabad playlist on Apple Music."),
+        ('h2', 'Why it matters for the area'),
+        ('p', "Until now, people in Hyderabad had to travel to another city to visit an Apple Store. The new store adds another big-brand draw to the Kukatpally and KPHB stretch, which is already one of the busiest retail and residential areas in the west of the city. Hyderabad is also home to Apple's research and development team and its retail customer care operations."),
+        ('src', 'Sources: Apple announcement, as reported by Business Today, Deccan Herald and Digit.')]),
+ dict(slug='my-home-sayuk-tellapur-project-overview', cat='Featured Projects', date='12 Dec 2026', read='2 min',
+  title='My Home Sayuk, Tellapur: project overview',
+  excerpt='12 towers, G+39 floors and 3,780 homes on 25.37 acres along the Gopanpally to Tellapur road.',
+  facts=[('Location', 'Tellapur'), ('Land area', '25.37 acres'), ('Towers', '12'), ('Floors', 'G+39'), ('Units', '3,780'), ('Configurations', '2, 2.5, 3 BHK')],
+  body=[('p', 'My Home Sayuk is one of the largest high-rise communities in Tellapur, built by My Home Group on the road from Gopanpally to Tellapur in west Hyderabad.'),
+        ('h2', 'The project'),
+        ('ul', ['12 towers, each ground plus 39 floors',
+                '3,780 apartments in 2, 2.5 and 3 BHK layouts',
+                'Apartment sizes from about 1,355 to 2,262 sq ft',
+                'A central landscaped courtyard of about 7.5 acres',
+                'A clubhouse of about 1 lakh sq ft']),
+        ('h2', 'Location'),
+        ('p', 'The project sits in the Gopanpally to Tellapur corridor, close to Gachibowli, the Financial District and the ORR. It is part of a larger integrated township in Tellapur that My Home Group is developing with a partner.'),
+        ('src', 'Details are from the developer and public property listings. Please confirm current status, pricing and approvals with the developer before buying.')]),
 ]
 
 BLOG_CSS = '''<style>
@@ -52,9 +58,42 @@ BLOG_CSS = '''<style>
 .feat h2{font-size:clamp(24px,2.8vw,32px);font-weight:800;margin:4px 0 10px}
 .feat p{color:var(--mute);margin:0}
 .feat .cover svg{width:64px;height:64px}
-.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:28px}
+.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px;align-items:start}
+.bcard{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:16px;background:var(--panel);overflow:hidden;transition:border-color .25s,transform .25s}
+.bcard:hover{border-color:rgba(255,199,44,.5);transform:translateY(-2px)}
+.bcard .cover{border:0;border-radius:0}
+.bc{padding:18px 20px 20px}
+.bc .tagc{margin:0 0 8px}
+.bcard h3{font-size:18px;line-height:1.35;margin:0}
+.bcard .ex{margin:10px 0 0;color:var(--mute);font-size:15px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.bcard .meta{margin-top:14px;font-size:13px}
+.cover.img{background:#111}.cover.img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .35s}
+.bcard:hover .cover.img img{transform:scale(1.04)}
+.cover.hero{margin:24px 0 28px;border-radius:16px}
+.pager{display:flex;justify-content:center;gap:8px;margin-top:32px}
+.pager button{min-width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:#d4d7dc;font:600 15px Inter,sans-serif;cursor:pointer}
+.pager button[aria-current=page]{background:var(--y);border-color:var(--y);color:#111}
 .samp{display:inline-block;font-size:12px;color:#7f858e;border:1px solid var(--line);border-radius:99px;padding:2px 8px;margin-left:8px;vertical-align:middle}
 .empty{text-align:center;padding:48px 16px;color:var(--mute)}
+.btools{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:24px}
+.btools .filters{margin-top:0}
+.bsearch{display:flex;align-items:center;gap:8px;min-height:42px;padding:0 14px;border:1px solid var(--line);border-radius:99px;background:var(--panel);color:var(--mute);width:min(280px,100%)}
+.bsearch input{flex:1;min-width:0;border:0;background:none;color:#fff;font:500 15px Inter,sans-serif;outline:none}
+.cover.vid{background:#000;border-color:var(--line)}
+.cover.vid img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .35s}
+.post:hover .cover.vid img{transform:scale(1.04)}
+.pb2{position:relative;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.55);border:1.5px solid rgba(255,255,255,.8);transition:background .2s}
+.pb2 svg{width:22px!important;height:22px!important;fill:#fff;margin-left:3px;opacity:1!important}
+.post:hover .pb2,.vplay:hover .pb2{background:var(--yt);border-color:var(--yt)}
+.pb2.big{width:72px;height:72px}.pb2.big svg{width:30px!important;height:30px!important}
+.vplay{position:absolute;inset:0;border:0;padding:0;background:none;cursor:pointer;display:grid;place-items:center}
+.vplay img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.art-v iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.kf{margin:0 0 28px;padding:20px 22px;border:1px solid var(--line);border-left:3px solid var(--y);border-radius:14px;background:var(--panel)}
+.kf>b{display:block;font:700 13px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--y);margin-bottom:12px}
+.kf dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 20px;margin:0}
+.kf dt{color:var(--mute);font-size:13px}.kf dd{margin:2px 0 0;color:#fff;font-weight:700;font-size:16px}
+@media(max-width:560px){.kf dl{grid-template-columns:repeat(2,minmax(0,1fr))}.bsearch{width:100%}}
 @media(max-width:900px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.feat{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:560px){.pgrid{grid-template-columns:minmax(0,1fr)}}
 .art2{max-width:720px;margin:0 auto}
@@ -62,13 +101,25 @@ BLOG_CSS = '''<style>
 .art2 .cover{margin:24px 0 28px}
 .art2 .cover svg{width:72px;height:72px}
 .art2 p{font-size:17px;line-height:1.75;color:#dcdfe3;margin:0 0 18px}
-.art2 h2{font-size:24px;font-weight:800;margin:30px 0 12px}
+.art2 h2{font-size:24px;font-weight:800;margin:30px 0 12px}\n.art2 ul{margin:0 0 18px;padding-left:22px}.art2 li{font-size:17px;line-height:1.7;color:#dcdfe3;margin:4px 0}.art2 li::marker{color:var(--y)}\n.art2 .src{font-size:14px;color:var(--mute);border-top:1px solid var(--line);padding-top:16px;margin-top:28px}
 .endbox{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin:36px 0 0;padding:22px;border-radius:16px;border:1px solid rgba(255,199,44,.35);background:linear-gradient(120deg,#1f1a0c,#14171c 60%)}
 .endbox b{font-size:18px}
 </style>'''
 
-def cover(p):
-    return f'<div class="cover" style="background:radial-gradient(120% 100% at 70% 100%,{CAT_TINT[p["cat"]]} 0%,#14171c 60%,#0e1115 100%)"><svg class="i" viewBox="0 0 24 24">{CAT_ICON[p["cat"]]}</svg></div>'
+def cover(p, big=False):
+    if p.get('image'):
+        return f'<div class="cover img"><img src="{esc(p["image"])}" alt="" loading="lazy"></div>'
+    if p.get('video'):
+        return f'<div class="cover vid"><img src="https://i.ytimg.com/vi/{p["video"]}/hqdefault.jpg" alt="" loading="lazy"><span class="pb2"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span></div>'
+    return ''
+
+def player(p):
+    v = p['video']
+    return f'<div class="cover vid art-v"><button class="vplay" type="button" aria-label="Play video" data-src="https://www.youtube-nocookie.com/embed/{v}?autoplay=1&rel=0"><img src="https://i.ytimg.com/vi/{v}/maxresdefault.jpg" onerror="this.src=\'https://i.ytimg.com/vi/{v}/hqdefault.jpg\'" alt=""><span class="pb2 big"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span></button></div>'
+
+def facts(p):
+    if not p.get('facts'): return ''
+    return '<div class="kf"><b>Key facts</b><dl>' + ''.join(f'<div><dt>{esc(k)}</dt><dd>{esc(v)}</dd></div>' for k, v in p['facts']) + '</dl></div>'
 
 def samp(p):
     return '<span class="samp">Sample</span>' if p.get('sample') else ''
@@ -76,28 +127,38 @@ def samp(p):
 def build_blog():
     filters = ''.join(f'<button type="button" data-cat="{esc(c)}" aria-pressed="{"true" if c == "All" else "false"}">{esc(c)}</button>' for c in ['All'] + CATS)
     if POSTS:
-        f = POSTS[0]
-        feat = f'''<a class="feat post" href="blog-{f["slug"]}.html" data-cat="{esc(f["cat"])}">{cover(f)}<div><span class="tagc">{esc(f["cat"])}</span>{samp(f)}<h2>{esc(f["title"])}</h2><p>{esc(f["excerpt"])}</p><p class="meta">{f["date"]} · {f["read"]} read</p></div></a>'''
-        cards = ''.join(f'''<a class="post" href="blog-{p["slug"]}.html" data-cat="{esc(p["cat"])}">{cover(p)}<span class="tagc">{esc(p["cat"])}</span>{samp(p)}<h3>{esc(p["title"])}</h3><p class="meta">{p["date"]} · {p["read"]} read</p></a>''' for p in POSTS[1:])
-        listing = f'{feat}<div class="pgrid" id="pgrid">{cards}</div><p class="empty" id="none" hidden>No posts in this category yet.</p>'
+        cards = ''.join(f'''<a class="post bcard{' has-c' if cover(p) else ''}" href="blog-{p["slug"]}.html" data-cat="{esc(p["cat"])}">{cover(p)}<div class="bc"><div><span class="tagc">{esc(p["cat"])}</span>{samp(p)}</div><h3>{esc(p["title"])}</h3><p class="ex">{esc(p["excerpt"])}</p><p class="meta">{p["date"]} · {p["read"]} read</p></div></a>''' for p in POSTS)
+        listing = f'<div class="pgrid" id="pgrid">{cards}</div><p class="empty" id="none" hidden>No posts found.</p><nav class="pager" id="pager" aria-label="Pages"></nav>'
     else:
-        listing = '<div class="empty"><h2 style="color:var(--ink)">First posts coming soon</h2><div class="cta" style="justify-content:center;margin-top:18px"><a class="btn b-o" href="https://www.youtube.com/@flyingframeshyd">Subscribe on YouTube</a><a class="btn b-o" href="https://www.instagram.com/flyingframeshyd">Follow on Instagram</a></div></div>'
+        listing = '<div class="empty"><h2 style="color:var(--ink)">First posts coming soon</h2></div>'
     js = '''<script>
 {
-const btns = [...document.querySelectorAll('.filters button')], items = [...document.querySelectorAll('[data-cat].post')], none = document.getElementById('none');
-btns.forEach(b => b.addEventListener('click', () => {
-  btns.forEach(x => x.setAttribute('aria-pressed', x === b));
-  const c = b.dataset.cat; let n = 0;
-  items.forEach(i => { const show = c === 'All' || i.dataset.cat === c; i.hidden = !show; if (show) n++; });
-  if (none) none.hidden = n > 0;
-}));
+const PER = 9;
+const btns = [...document.querySelectorAll('.filters button')], items = [...document.querySelectorAll('#pgrid .post')], none = document.getElementById('none'), q = document.getElementById('bq'), pager = document.getElementById('pager');
+let cat = 'All', page = 1;
+function apply(reset) {
+  if (reset) page = 1;
+  const s = (q && q.value || '').trim().toLowerCase();
+  const match = items.filter(i => (cat === 'All' || i.dataset.cat === cat) && (!s || i.textContent.toLowerCase().includes(s)));
+  const pages = Math.max(1, Math.ceil(match.length / PER)); page = Math.min(page, pages);
+  items.forEach(i => i.hidden = true);
+  match.slice((page - 1) * PER, page * PER).forEach(i => i.hidden = false);
+  if (none) none.hidden = match.length > 0;
+  if (pager) {
+    pager.innerHTML = pages > 1 ? Array.from({ length: pages }, (_, k) => `<button type="button" data-p="${k + 1}"${k + 1 === page ? ' aria-current="page"' : ''}>${k + 1}</button>`).join('') : '';
+  }
+}
+btns.forEach(b => b.addEventListener('click', () => { btns.forEach(x => x.setAttribute('aria-pressed', x === b)); cat = b.dataset.cat; apply(true); }));
+if (q) q.addEventListener('input', () => apply(true));
+if (pager) pager.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; page = +b.dataset.p; apply(); document.querySelector('.btools').scrollIntoView({ behavior: 'smooth' }); });
+apply();
 }
 </script>'''
     body = f'''<section class="phead" style="padding-block:clamp(28px,4vw,48px)">
 <div class="wrap">
 <h1>Blog</h1>
-<p class="lead">Hyderabad real estate, infrastructure and drone insights.</p>
-<div class="filters" role="group" aria-label="Filter posts">{filters}</div>
+<p class="lead">News, real estate and stories from Hyderabad.</p>
+<div class="btools"><div class="filters" role="group" aria-label="Filter posts">{filters}</div><label class="bsearch"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="bq" type="search" placeholder="Search posts" aria-label="Search posts"></label></div>
 </div>
 </section>
 <section class="band" style="padding-top:0">
@@ -111,8 +172,12 @@ btns.forEach(b => b.addEventListener('click', () => {
     (ROOT / 'blog.html').write_text(page)
     for i, p in enumerate(POSTS):
         rel = [q for q in POSTS if q is not p][:3]
-        relh = ''.join(f'<a class="post" href="blog-{q["slug"]}.html">{cover(q)}<span class="tagc">{esc(q["cat"])}</span><h3>{esc(q["title"])}</h3></a>' for q in rel)
-        content = ''.join(f'<{t}>{esc(x)}</{t}>' for t, x in p['body'])
+        relh = ''.join(f'<a class="post bcard{" has-c" if cover(q) else ""}" href="blog-{q["slug"]}.html">{cover(q)}<div class="bc"><span class="tagc">{esc(q["cat"])}</span><h3>{esc(q["title"])}</h3><p class="meta">{q["date"]}</p></div></a>' for q in rel)
+        def _blk(tg, x):
+            if tg == 'ul': return '<ul>' + ''.join(f'<li>{esc(i)}</li>' for i in x) + '</ul>'
+            if tg == 'src': return f'<p class="src">{esc(x)}</p>'
+            return f'<{tg}>{esc(x)}</{tg}>'
+        content = ''.join(_blk(tg, x) for tg, x in p['body'])
         b = f'''<section class="band" style="padding-top:clamp(28px,4vw,48px)">
 <div class="wrap">
 <article class="art2">
@@ -120,7 +185,8 @@ btns.forEach(b => b.addEventListener('click', () => {
 <div><span class="tagc">{esc(p["cat"])}</span>{samp(p)}</div>
 <h1>{esc(p["title"])}</h1>
 <p class="meta" style="font-size:15px;margin:0">{p["date"]} · {p["read"]} read</p>
-{cover(p)}
+{player(p) if p.get('video') else (f'<div class="cover img hero"><img src="{esc(p["image"])}" alt=""></div>' if p.get('image') else '<div style="height:24px"></div>')}
+{facts(p)}
 {content}
 <div class="endbox"><b>Need aerial shots of your project?</b><a class="btn b-y" href="#contact" data-quote="Drone shoot" data-wa="Hello Flying Frames, I'd like to discuss a drone shoot.">Get a quote</a></div>
 </article>
@@ -129,5 +195,6 @@ btns.forEach(b => b.addEventListener('click', () => {
 </section>
 '''
         pg = head(f'{p["title"]} | Flying Frames', f'A Flying Frames blog post in the {p["cat"]} category: {p["excerpt"]} Includes the article, a get-a-quote box and links to more posts. Dark design with yellow accents.', BLOG_CSS)
-        pg += header('Blog') + b + footer()
+        pjs = '<script>document.querySelectorAll(".vplay").forEach(b=>b.addEventListener("click",()=>{const f=document.createElement("iframe");f.src=b.dataset.src;f.allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share";f.allowFullscreen=true;b.replaceWith(f)}))</script>'
+        pg += header('Blog') + b + footer(pjs)
         (ROOT / f'blog-{p["slug"]}.html').write_text(pg)
