@@ -137,7 +137,7 @@ document.addEventListener('click', e => {
 <p class="err" id="rverr" role="alert"></p>
 <button class="btn b-y" type="submit">Submit request</button>
 </form></div>
-<div id="rvok" hidden><div class="okic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></div><h2>Request received!</h2><p class="rvsub">Thanks for the idea. We'll try our best to cover it in an upcoming video.</p><button class="btn b-y" type="button" id="rvbrowse">Browse our latest videos</button></div>
+<div id="rvok" hidden><div class="okic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></div><h2>Request received!</h2><p class="rvsub">We've got your request and will try our best to cover it in upcoming videos.</p><button class="btn b-y" type="button" id="rvbrowse">Browse our latest videos</button></div>
 </div>`;
   document.body.appendChild(d);
   const q = id => d.querySelector('#' + id);
