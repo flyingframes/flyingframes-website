@@ -332,3 +332,4 @@ html[data-theme=light] .hub .core img{filter:brightness(0)}
 .sgrid>.card>.foot2{align-self:end}
 .sgrid>.card>p{align-self:stretch}
 }
+html[data-theme=light] .wl3 li{color:#3E444C}html[data-theme=light] .wl3 li b{color:#121417}
