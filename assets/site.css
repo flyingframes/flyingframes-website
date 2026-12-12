@@ -381,3 +381,17 @@ html[data-theme=light] .qf textarea{border-color:#D3CDBF;background:#fff;color:#
 #rvok{text-align:center;padding:8px 0 4px}
 #rvok .okic{width:64px;height:64px;margin:0 auto 16px;border-radius:50%;display:grid;place-items:center;background:var(--yf,#ffc72c);color:#111;box-shadow:0 0 0 10px rgba(255,199,44,.18)}
 #rvok .okic svg{width:30px;height:30px}#rvok h2{margin:0 0 8px}#rvok .rvsub{margin:0 0 8px}#rvok .btn{width:100%;justify-content:center;border:0;cursor:pointer;min-height:50px}
+.scta{text-align:center}.scta .wrap{display:block!important;max-width:720px}.scta h2{font-size:clamp(24px,2.6vw,32px);margin:0;padding:0;max-width:none}.scta p{color:var(--mute);margin:10px 0 22px}.sctab{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+/* Call icon button beside the main action */
+.gorow{display:flex;gap:10px;align-items:stretch}.gorow>.btn{flex:1;margin:0!important;justify-content:center}
+.cbi{flex:none;width:54px;min-height:50px;display:grid;place-items:center;border-radius:12px;border:1.5px solid var(--line);color:var(--y);background:transparent;transition:border-color .2s,background .2s}
+.cbi:hover{border-color:var(--y);background:rgba(255,199,44,.08)}.cbi svg{width:20px;height:20px}
+.sctab .cbi{min-height:48px}
+html[data-theme=light] .cbi{border-color:#121417;color:#121417}html[data-theme=light] .cbi:hover{background:#FFF3CC}
+.chooser .gorow{margin-top:18px}
+.gorow>.btn{white-space:nowrap;padding-inline:14px}
+@media(max-width:420px){.gorow>.btn{font-size:15px;gap:8px}}
+.chooser .gorow .go{width:auto;margin:0;white-space:nowrap;min-height:54px}
+.chooser .gorow .cbi{width:56px}
+@media(max-width:520px){.chooser .gorow .go{font-size:15px;padding-inline:12px;gap:8px}}
+@media(max-width:370px){.chooser .gorow .go{font-size:14px}}
