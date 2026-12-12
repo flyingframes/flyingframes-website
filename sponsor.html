@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sponsor a Video | Flying Frames</title>
+<meta name="description" content="Feature your brand in Flying Frames aerial videos of Hyderabad: YouTube long-form videos from ₹5,000 and Instagram Reels from ₹2,500.">
+<link rel="canonical" href="https://flyingframes.in/sponsor.html">
+<meta name="theme-color" content="#0b0d10">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Flying Frames">
+<meta property="og:title" content="Sponsor a Video | Flying Frames">
+<meta property="og:description" content="Feature your brand in Flying Frames aerial videos of Hyderabad: YouTube long-form videos from ₹5,000 and Instagram Reels from ₹2,500.">
+<meta property="og:url" content="https://flyingframes.in/sponsor.html">
+<meta property="og:image" content="https://flyingframes.in/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="assets/favicon.png">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.sp{max-width:980px;margin:0 auto;text-align:center}
+.sp h1{font-size:clamp(34px,5vw,58px);font-weight:800}
+.sp h1 span{color:var(--y)}
+.sp .lead{margin:14px auto 0}
+.plats{display:flex;justify-content:center;gap:10px;margin-top:22px}
+.plat{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:var(--panel);font-size:14px;font-weight:600}
+.plat i{width:24px;height:24px;border-radius:7px;display:grid;place-items:center}
+.fmt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:40px 0 0;border:0;padding:0}
+.fmt legend{font:800 clamp(20px,2.2vw,26px) Montserrat,sans-serif;color:var(--ink);margin:0 auto 16px}
+.fc{position:relative;display:flex;flex-direction:column;align-items:center;gap:16px;padding:28px 20px 24px;border:2px solid var(--line);border-radius:20px;background:var(--panel);cursor:pointer;transition:border-color .2s,background .2s,transform .2s}
+.fc:hover{border-color:#4a505a;transform:translateY(-2px)}
+.fc input{position:absolute;opacity:0;pointer-events:none}
+.fc:has(input:checked){border-color:var(--y);background:#1a1810}
+.fc:has(input:focus-visible){outline:3px solid var(--y);outline-offset:3px}
+.fc .chk{position:absolute;top:14px;right:14px;width:26px;height:26px;border-radius:50%;border:2px solid #4a505a;display:grid;place-items:center}
+.fc:has(input:checked) .chk{background:var(--y);border-color:var(--y)}
+.fc:has(input:checked) .chk::after{content:"";width:10px;height:6px;border-left:2px solid #111;border-bottom:2px solid #111;transform:rotate(-45deg) translate(1px,-1px)}
+.scr{height:150px;display:grid;place-items:center}
+.scr .land{width:200px;height:112px;border-radius:10px;background:linear-gradient(135deg,#1f242b,#12151a);border:2px solid #3a4048;display:grid;place-items:center;position:relative}
+.scr .port{width:84px;height:150px;border-radius:14px;background:linear-gradient(160deg,#2b1430,#12151a);border:2px solid #3a4048;display:grid;place-items:center;position:relative}
+.scr .pb{width:46px;height:32px;border-radius:9px;background:var(--yt);display:grid;place-items:center}
+.scr .pb svg{width:18px;height:18px;fill:#fff;margin-left:2px}
+.scr .brand{position:absolute;left:10px;bottom:10px;font:700 11px Inter,sans-serif;color:#111;background:var(--y);padding:3px 8px;border-radius:6px}
+.scr .port.ig{background:linear-gradient(160deg,#833ab4 0%,#e1306c 50%,#f9a825 100%);border-color:transparent}
+.scr .igl{display:grid;place-items:center;width:54px;height:54px;border-radius:16px;background:rgba(0,0,0,.18)}
+.scr .port .brand{left:50%;transform:translateX(-50%);bottom:12px;white-space:nowrap}
+.fc b{font:800 19px/1.25 Montserrat,sans-serif}
+.fc small{color:var(--mute);font-size:14px}
+.spgo{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:28px}
+.spgo .price{font-size:15px;color:var(--mute)}.spgo .price b{color:var(--y);font:800 22px Montserrat,sans-serif;margin-left:6px}
+.spgo .btn{min-width:280px;min-height:54px;font-size:17px}
+.spgo .alt{color:var(--mute);font-size:15px;text-decoration:none}.spgo .alt:hover{color:var(--y)}
+.why2{margin-top:44px}
+.why2 h2{font-size:clamp(20px,2.2vw,26px);font-weight:800;margin:0 0 16px}
+.bens{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;text-align:left}
+.ben{display:flex;flex-direction:column;gap:8px;padding:20px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
+.ben b{font:800 17px Montserrat,sans-serif;margin-top:4px}.ben span:last-child{color:var(--mute);font-size:15px}
+.fmt{margin-top:48px!important}
+@media(max-width:760px){.bens{grid-template-columns:minmax(0,1fr)}}
+.reach2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:56px;text-align:left}
+.reach2 div{display:flex;gap:12px;align-items:center;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--panel);font-size:15px;color:#dcdfe3}
+.reach2 h2{grid-column:1/-1;font-size:20px;font-weight:800;margin:0 0 2px;text-align:center}
+@media(max-width:720px){.reach2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.fmt{grid-template-columns:minmax(0,1fr)}.spgo .btn{min-width:0;width:100%}}
+</style>
+</head>
+<body>
+<header class="top">
+<div class="wrap">
+<a class="logo" href="index.html" aria-label="Flying Frames home"><img src="assets/logo-white.png" alt="Flying Frames" width="89" height="44"></a>
+<nav class="nav" id="nav" aria-label="Main">
+<a href="index.html#services">Services</a>
+<a href="content.html">Videos</a>
+<a href="about.html">About Us</a>
+</nav>
+<a class="btn b-y" href="#contact" data-quote="Drone shoot" data-wa="Hello Flying Frames, I'd like to discuss a drone shoot.">Book a Shoot</a>
+<button class="menu" id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div>
+</header>
+<section class="phead" style="padding-block:clamp(32px,5vw,64px)">
+<div class="wrap sp">
+<h1>Sponsor a <span>video</span></h1>
+<p class="lead">Feature your brand in our Hyderabad aerial videos and reels, seen by people who follow the city's growth and real estate.</p>
+<div class="plats"><span class="plat"><i style="background:var(--yt)"><svg viewBox="0 0 24 24" width="14" height="14" fill="#fff"><path d="M9 7v10l8-5z"/></svg></i>YouTube</span><span class="plat"><i style="background:linear-gradient(45deg,#f9a825,#e1306c 50%,#833ab4)"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#fff" stroke-width="2.4"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.5"/></svg></i>Instagram</span></div>
+<div class="why2"><h2>Why sponsor with Flying Frames</h2><div class="bens"><div class="ben"><span class="ic"><svg class="i" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 4.5a3 3 0 0 1 0 6M18 14.5c1.8.8 3 2.6 3 5.5"/></svg></span><b>The right audience</b><span>People following Hyderabad&#x27;s real estate, infrastructure and growth.</span></div><div class="ben"><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><b>Trusted content</b><span>Your brand appears in factual, no-hype videos viewers rely on.</span></div><div class="ben"><span class="ic"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><b>Lasting visibility</b><span>Videos stay on our channels and keep getting views over time.</span></div></div></div>
+<form onsubmit="return false">
+<fieldset class="fmt">
+<legend>Choose where your brand appears</legend>
+<label class="fc"><input type="radio" name="opt" value="YouTube long-form video" data-price="₹5,000" checked><span class="chk"></span><span class="scr"><span class="land"><span class="pb"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="brand">Your brand</span></span></span><b>YouTube long-form video</b><small>Brand mention inside a full video</small></label>
+<label class="fc"><input type="radio" name="opt" value="Instagram Reel" data-price="₹2,500"><span class="chk"></span><span class="scr"><span class="port ig"><span class="igl"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="#fff" stroke-width="2"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="#fff" stroke="none"/></svg></span><span class="brand">Your brand</span></span></span><b>Instagram Reel</b><small>Brand mention in a reel</small></label>
+</fieldset>
+</form>
+<div class="spgo">
+<div class="price">Starting from<b id="spprice">₹5,000</b></div>
+<a class="btn b-wa" id="go" href="#contact" data-quote="Sponsorship"><svg class="i" viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8.2 19z"/><path d="M9 9.5c.4 2 1.9 3.8 4 4.5l1.2-1.2 2 1-.4 1.6c-3.4.4-7.4-3.3-7.1-6.8L10.4 8l1 2z"/></svg>Get Quote</a>
+<a class="callbtn" href="tel:+916204722241" aria-label="Call +91 62047 22241"><svg class="i" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Call us</a>
+</div>
+</div>
+</section>
+<section class="reach" id="contact" aria-labelledby="reachh">
+<h2 id="reachh">Have a question? <span>Let&#x27;s talk.</span></h2>
+<div class="wrap">
+<span class="rcw"><a class="rc wa" data-wa="Hello Flying Frames, I have a question about sponsorship." href="#" aria-label="WhatsApp us" title="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.3-4A8 8 0 1 1 8.2 19z"/><path d="M9 9.5c.4 2 1.9 3.8 4 4.5l1.2-1.2 2 1-.4 1.6c-3.4.4-7.4-3.3-7.1-6.8L10.4 8l1 2z"/></svg></a><small>WhatsApp</small></span>
+<span class="rcw"><a class="rc call" href="tel:+916204722241" aria-label="Call +91 62047 22241" title="Call +91 62047 22241"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a><small>Call</small></span>
+<span class="rcw"><a class="rc mail" href="mailto:flyingframeschannel@gmail.com" aria-label="Email flyingframeschannel@gmail.com" title="flyingframeschannel@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></a><small>Email</small></span>
+</div>
+</section>
+<footer class="foot">
+<div class="wrap">
+<small>© 2026 Flying Frames, Hyderabad</small>
+<nav class="flinks" aria-label="Footer"><a href="index.html#services">Services</a><a href="content.html">Videos</a><a href="about.html">About Us</a><a href="sponsor.html">Sponsor a video</a><a href="stock-aerial-footage.html">Stock footage</a><a href="privacy.html">Privacy Policy</a></nav>
+<div class="fsoc">
+<a class="hs yt" href="https://www.youtube.com/@flyingframeshyd" aria-label="YouTube"><svg viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="currentColor"/><path d="M10 9v6l5-3z" fill="#0b0d10"/></svg></a>
+<a class="hs ig" href="https://www.instagram.com/flyingframeshyd" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg></a>
+<a class="hs x" href="https://x.com/flyingframeshyd" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 3h3.1l-6.8 7.8L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg></a>
+<a class="hs" style="color:var(--wa)" href="https://whatsapp.com/channel/0029VakyPqkHltYDFI9psZ0o" aria-label="WhatsApp channel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20l1.3-4A8 8 0 1 1 8.2 19z"/></svg></a>
+</div>
+</div>
+</footer>
+<a class="fab" data-wa="Hello Flying Frames, I have an enquiry." href="#" aria-label="Chat on WhatsApp"><svg class="i" viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8.2 19z"/><path d="M9 9.5c.4 2 1.9 3.8 4 4.5l1.2-1.2 2 1-.4 1.6c-3.4.4-7.4-3.3-7.1-6.8L10.4 8l1 2z"/></svg></a>
+<div class="toast" id="toast" role="status">This page is coming next.</div>
+<script src="assets/site.js"></script>
+<script>
+{
+const go = document.getElementById('go');
+function upd() {
+  const r = document.querySelector('input[name=opt]:checked'), v = r.value;
+  document.getElementById('spprice').textContent = r.dataset.price;
+  go.dataset.wa = "Hello Flying Frames, I'm interested in a brand mention in your " + v + ". Please share the details and pricing.";
+  go.dataset.quote = 'Brand mention: ' + v;
+}
+document.querySelectorAll('input[name=opt]').forEach(r => r.addEventListener('change', upd));
+upd();
+}
+</script>
+</body>
+</html>

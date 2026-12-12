@@ -1,0 +1,24 @@
+# Flying Frames static site (replaces the old WordPress rules)
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+Options -Indexes
+# Hide repository files
+RedirectMatch 404 /\.git
+RedirectMatch 404 /README\.md$
+
+RewriteEngine On
+# Always use https and the bare domain
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteRule ^ https://flyingframes.in%{REQUEST_URI} [L,R=301]
+
+# Old WordPress addresses go to the home page
+RewriteRule ^(wp-admin|wp-login\.php|wp-content|feed|category|tag|author)(/.*)?$ / [L,R=301]
+RewriteRule ^index\.php$ / [L,R=301]
+
+<IfModule mod_expires.c>
+ExpiresActive On
+ExpiresByType image/png "access plus 30 days"
+ExpiresByType text/css "access plus 7 days"
+ExpiresByType application/javascript "access plus 7 days"
+</IfModule>

@@ -1,0 +1,87 @@
+/* Flying Frames shared script: contact details live here. */
+{
+const WA = '916204722241';
+/* YouTube Data API key (restricted to flyingframes.in). Powers the video grid and live subscriber count. */
+window.FF_YT_KEY = 'AIzaSyDyNHyQyz3AsQ8FMThDeL8lgNMOihDwRaY';
+/* Callback requests are emailed to Flying Frames via FormSubmit (first live submission sends a one-time activation email). */
+const FORM_ENDPOINT = 'https://formsubmit.co/ajax/flyingframeschannel@gmail.com';
+const wa = t => 'https://wa.me/' + WA + '?text=' + encodeURIComponent(t);
+window.ffWa = wa;
+document.querySelectorAll('[data-wa]:not([data-quote])').forEach(a => { a.href = wa(a.dataset.wa); });
+document.querySelectorAll('.wanum').forEach(s => { s.textContent = '+91 ' + WA.slice(2, 7) + ' ' + WA.slice(7); });
+const toast = document.getElementById('toast'); let tt;
+document.addEventListener('click', e => {
+  const a = e.target.closest('[data-soon]');
+  if (!a || !toast) return;
+  e.preventDefault();
+  toast.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('on'), 2200);
+});
+const fab = document.querySelector('.fab'), seen = new Set();
+if (fab && 'IntersectionObserver' in window) {
+  const fio = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)); fab.classList.toggle('off', seen.size > 0); });
+  [document.getElementById('contact'), document.querySelector('.foot')].forEach(el => el && fio.observe(el));
+}
+const menu = document.getElementById('menu'), nav = document.getElementById('nav');
+if (menu && nav) {
+  menu.addEventListener('click', () => { const o = nav.classList.toggle('open'); menu.setAttribute('aria-expanded', o); });
+  nav.addEventListener('click', e => { if (e.target.closest('a')) { nav.classList.remove('open'); menu.setAttribute('aria-expanded', false); } });
+}
+
+/* Quote panel: Get Quote on WhatsApp, or a two-field callback request */
+const WA_SVG = '<svg class="i" viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8.2 19z"/><path d="M9 9.5c.4 2 1.9 3.8 4 4.5l1.2-1.2 2 1-.4 1.6c-3.4.4-7.4-3.3-7.1-6.8L10.4 8l1 2z"/></svg>';
+const dlg = document.createElement('dialog');
+dlg.className = 'qd';
+dlg.setAttribute('aria-labelledby', 'qt');
+dlg.innerHTML = `<div class="qbox">
+<button class="qx" type="button" aria-label="Close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+<h2 id="qt">Get a quote</h2><p class="qs" id="qsub"></p>
+<div id="qmain">
+<div id="qwa"></div>
+<div class="qor">or</div>
+<form class="qf" id="qform" novalidate>
+<label for="qname">Your name</label><input id="qname" name="name" autocomplete="name">
+<label for="qphone">Phone number</label><input id="qphone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required aria-required="true">
+<p class="err" id="qerr" role="alert"></p>
+<button class="btn b-y" type="submit">Request a callback</button>
+<p class="qpriv">By requesting a callback you agree to our <a href="privacy.html">Privacy Policy</a>.</p>
+</form>
+</div>
+<div class="qok" id="qok" hidden><div class="tick"><svg class="i" viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></div><h2 style="margin:0">Thank you</h2><p>We'll call you back shortly.</p></div>
+</div>`;
+document.body.appendChild(dlg);
+const $ = id => dlg.querySelector('#' + id);
+let subject = '', link = '';
+function openQuote(t) {
+  subject = t.dataset.quote || 'Drone shoot';
+  link = wa(t.dataset.wa || ('Hello Flying Frames, I\'d like a quote for ' + subject + '. Please share the details.'));
+  $('qsub').textContent = subject;
+  $('qmain').hidden = false; $('qok').hidden = true; $('qerr').textContent = '';
+  $('qwa').innerHTML = `<a class="btn b-wa qwa" href="${link}" target="_blank" rel="noopener">${WA_SVG}Get Quote on WhatsApp</a>`;
+  if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+}
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-quote]');
+  if (!t) return;
+  e.preventDefault(); openQuote(t);
+});
+dlg.querySelector('.qx').addEventListener('click', () => dlg.close());
+dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+['qname', 'qphone'].forEach(id => $(id).addEventListener('input', () => { $('qerr').textContent = ''; }));
+$('qform').addEventListener('submit', async e => {
+  e.preventDefault();
+  const name = $('qname').value.trim(), phone = $('qphone').value.replace(/[^\d+]/g, '');
+  const digits = phone.replace(/\D/g, '');
+  if (digits.length < 10) { $('qerr').textContent = 'Enter a valid phone number.'; $('qphone').focus(); return; }
+  const btn = $('qform').querySelector('button'); btn.disabled = true; btn.textContent = 'Sending…';
+  try {
+    if (FORM_ENDPOINT) {
+      const r = await fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify({ _subject: 'New callback request: ' + subject, _template: 'table', _captcha: 'false', name: name || '(not given)', phone, service: subject, page: location.href, time: new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }) }) });
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok || String(d.success) === 'false') throw new Error('send');
+    }
+    $('qmain').hidden = true; $('qok').hidden = false; $('qform').reset();
+  } catch (err) {
+    $('qerr').textContent = "Couldn't send. Please try WhatsApp or call +91 " + WA.slice(2, 7) + ' ' + WA.slice(7) + '.';
+  } finally { btn.disabled = false; btn.textContent = 'Request a callback'; }
+});
+}
