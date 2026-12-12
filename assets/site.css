@@ -197,3 +197,4 @@ body .b-ig{border:0;background-origin:border-box}
 .nav .navsp{display:none}
 @media(max-width:1000px){.top .b-sp{min-height:44px;padding:0 14px}}
 @media(max-width:760px){.top .b-sp{display:none}.nav .navsp{display:block;color:var(--y)}}
+.fco{display:flex;flex-direction:column;gap:6px}.fph{display:inline-flex;align-items:center;gap:7px;color:#e6e8eb;font-weight:600;font-size:15px;text-decoration:none}.fph:hover{color:var(--y)}
