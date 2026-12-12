@@ -175,7 +175,7 @@ def footer(page_js=''):
     links = ''.join(link(h, t) for h, t in [('index.html#services', 'Services'), ('content.html', 'Videos'), ('about.html', 'About Us'), ('sponsor.html', 'Sponsor a video'), ('stock-aerial-footage.html', 'Stock footage'), ('privacy.html', 'Privacy Policy')])
     return f'''<footer class="foot">
 <div class="wrap">
-<small>© 2026 Flying Frames, Hyderabad</small>
+<div class="fco"><small>© 2026 Flying Frames, Hyderabad</small><a class="fph" href="tel:+916204722241"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>+91 62047 22241</a></div>
 <nav class="flinks" aria-label="Footer">{links}</nav>
 <div class="fsoc">
 {FOOTER_SOC}
