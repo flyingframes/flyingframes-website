@@ -19,7 +19,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 .top{position:sticky;top:0;z-index:20;background:rgba(11,13,16,.85);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.06)}
 .top .wrap{display:flex;align-items:center;gap:28px;min-height:72px}
-.logo img{height:44px;width:auto}
+.logo img{height:36px;width:auto}
 .nav{display:flex;gap:28px;margin-left:auto;font-size:15px}
 .nav a{text-decoration:none;color:#d4d7dc;padding:8px 0}.nav a:hover{color:var(--y)}
 .menu{display:none;background:none;border:1px solid var(--line);color:var(--ink);border-radius:10px;width:48px;height:48px;cursor:pointer;place-items:center}
