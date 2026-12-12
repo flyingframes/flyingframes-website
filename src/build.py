@@ -47,14 +47,19 @@ SERVICES = [
   cadv=[('More than aerials', 'Combine drone shots, ground footage and creative editing.', 'play'), ('Made for marketing', 'Videos suited for launches, promotions and advertising.', 'spark'), ('Flexible content', 'Create different videos and formats for multiple platforms.', 'grid')],
   short='Videos for project launches, walkthroughs, advertisements and social media.',
   points=['Single video or multiple video packages', 'Aerial and ground footage for YouTube, Instagram and WhatsApp'],
-  intro='Aerial videos that show your project at its best, made for **launches, ads and social media**.',
-  adv=[('Great visuals', 'Cinematic aerial shots that make your project look premium', 'spark'), ('Active on YouTube and Instagram', 'Your video can be featured on our channels too', 'play'), ('A real, targeted audience', 'An active community that follows property and city growth', 'users')],
+  intro='Videos that showcase your project, property or business at its best, made for launches, promotions, advertisements and social media.',
+  adv=[('Great Visuals', 'Cinematic aerial and ground footage, professionally edited to create engaging videos.', 'spark'), ('Social Media Reach', "Opportunities to feature your video on Flying Frames' YouTube and Instagram channels.", 'play'), ('Relevant Audience', 'Reach an audience interested in Hyderabad real estate, projects and businesses.', 'users')],
+  cap_title='What we cover',
+  capture=['Project launches and promotional videos.', 'Residential and commercial property showcases.', 'Location, connectivity and surrounding developments.', 'Business promotions, brand videos and advertisements.'],
+  receive=['Professionally edited promotional video.', 'Aerial and ground footage, depending on the project.', 'Video formatted for your intended platforms.', 'Content ready to share across YouTube, Instagram and WhatsApp.'],
+  hint="Choose the option that suits your requirements. We'll send you a quote.",
+  cta=('Ready to showcase your project?', 'Get in touch with us for a quote.'),
   who=['Builders and developers', 'Channel partners (CPs)', 'Businesses and brands'],
   inc_title="How it helps you",
   includes=['More enquiries: a premium video makes people call', 'The full picture: project, location and surroundings in one view', 'Use it everywhere: ads, YouTube, Instagram and WhatsApp'],
   opt_art={'Single Video': 1, 'Video Package': 3},
-  options=[('Single Video', 'One shoot, one video.', 'One-time'),
-           ('Video Package', 'More projects or more videos. Better price, more reach.', 'Best value')],
+  options=[('Single Video', 'One-time shoot and one professionally edited video.', 'One-time'),
+           ('Video Package', 'Multiple videos or projects at a better package price.', 'Best value')],
   steps=['Share project details', 'Plan the shots', 'Shoot day', 'Edit and review', 'Delivery'],
   faq=[("What's the difference between a single video and a package?", 'A single video covers one project once. A package bundles several videos, across projects or months, planned together and priced lower per video.'),
        ('Can you add our logo, project details and contact number?', 'Yes. Titles, logo and details can be added to the edit.'),
@@ -381,7 +386,7 @@ upd();
     covcls = 'cov hbs' if any(': ' in x for x in s['includes']) else 'cov'
     if s.get('capture'):
         _l = lambda xs: ''.join(f'<li>{TICK}<span>{esc(x)}</span></li>' for x in xs)
-        incblk = f'<div class="blk two"><div class="tw"><span class="lab">What we capture</span><ul class="tl2">{_l(s["capture"])}</ul></div><div class="tw"><span class="lab">What you receive</span><ul class="tl2">{_l(s["receive"])}</ul></div></div>{survey}'
+        incblk = f'<div class="blk two"><div class="tw"><span class="lab">{esc(s.get("cap_title", "What we capture"))}</span><ul class="tl2">{_l(s["capture"])}</ul></div><div class="tw"><span class="lab">What you receive</span><ul class="tl2">{_l(s["receive"])}</ul></div></div>{survey}'
     else:
         incblk = f'<div class="blk"><span class="lab">{esc(s.get("inc_title", "What you get"))}</span><ul class="{covcls}">{tiles}</ul>{survey}</div>'
     why = (f'<div class="why"><span class="lab">Why with us</span><ul class="wl">' + ''.join(f'<li><span class="wi">{why_svg(k)}</span><span><b>{esc(h)}</b>{f"<small>{esc(d)}</small>" if d else ""}</span></li>' for h, d, k in why_items(s['adv'])) + '</ul></div>') if s.get('adv') else ''
