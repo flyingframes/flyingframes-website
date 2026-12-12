@@ -192,3 +192,8 @@ body .spon2 b{font-size:15px}
 body .spon2 span{display:none}
 }
 body .b-ig{border:0;background-origin:border-box}
+/* header: Sponsor a Video button */
+.top .b-sp{border-color:rgba(255,199,44,.7);color:var(--y);background:transparent;margin-right:-8px}.top .b-sp:hover{background:rgba(255,199,44,.1);border-color:var(--y)}
+.nav .navsp{display:none}
+@media(max-width:1000px){.top .b-sp{min-height:44px;padding:0 14px}}
+@media(max-width:760px){.top .b-sp{display:none}.nav .navsp{display:block;color:var(--y)}}
