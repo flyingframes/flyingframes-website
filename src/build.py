@@ -27,9 +27,13 @@ SERVICES = [
   cintro="Regular aerial updates that capture your project's progress at every stage. Share them with buyers, investors and your team, and get your project featured on our channels.",
   short='Regular aerial updates of your project\'s real progress.',
   points=['Monthly, quarterly or half-yearly', 'Shared on our channels for wider reach'],
-  intro='Regular aerial updates that show your project\'s **real progress**, straight from the sky.',
+  intro="Regular aerial updates that capture your project's progress at every stage, straight from the sky.",
   cadv=[('Wider reach', 'Get your project featured on our channels.', 'play'), ('Great visuals', 'Clear, cinematic aerial views of your project.', 'spark'), ('Targeted audience', 'Reach people interested in Hyderabad real estate.', 'users')],
-  adv=[('Wider reach', 'Your updates go out on our channels, not just yours', 'play'), ('Great visuals', 'Clear, cinematic aerial shots in every update', 'spark'), ('A real, targeted audience', 'An active community of buyers and investors', 'users')],
+  adv=[('Wider Reach', 'Your project updates get featured on Flying Frames channels, reaching an audience beyond your own.', 'play'), ('Great Visuals', 'Cinematic aerial footage, professionally edited into polished progress updates.', 'spark'), ('Relevant Audience', 'Reach an audience interested in Hyderabad real estate and new developments.', 'users')],
+  capture=['Overall construction progress and site development.', 'Tower-wise construction status.', 'Building structures, amenities and project infrastructure.'],
+  receive=['Professionally edited construction progress videos.', 'Aerial footage showcasing key project developments.', 'Ready-to-share videos for WhatsApp and social media.'],
+  hint="Pick a schedule that works for your project. We'll send you a quote.",
+  cta=("Ready to showcase your project's progress?", 'Get in touch with us for a quote.'),
   who=['Builders and developers'],
   inc_title="How it helps you",
   includes=['Buyer trust: buyers see real progress, not renders', 'New buyers: reach people beyond your own followers', 'Easy to share: send to buyers and channel partners on WhatsApp'],
@@ -313,6 +317,10 @@ OPT_CSS = """<style>
 .soonb{font:700 12px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:6px 12px;border-radius:99px;background:rgba(255,199,44,.12);color:var(--y);border:1px solid rgba(255,199,44,.4)}
 .desc1{color:#e6e8eb;font-size:19px;line-height:1.55;padding:16px 0;border-block:1px solid var(--line);max-width:none}.desc1 strong,.detail .desc strong{color:#fff;font-weight:700}
 .blk{margin-top:28px}.blk .lab{display:block;margin-bottom:12px}
+.blk.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.tw{padding:18px 20px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.tl2{list-style:none;margin:0;padding:0;display:grid;gap:10px}.tl2 li{display:flex;gap:10px;font-size:15px;line-height:1.45;color:#d4d7dc}.tl2 svg{width:18px;height:18px;color:var(--y);flex:none;margin-top:2px}
+.scta{text-align:center}.scta .wrap{display:block!important;max-width:720px}.scta h2{font-size:clamp(24px,2.6vw,32px);margin:0;padding:0;max-width:none}.scta p{color:var(--mute);margin:10px 0 22px}.sctab{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+@media(max-width:620px){.blk.two{grid-template-columns:minmax(0,1fr)}}
 .lab{font:700 12px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
 .tags{display:flex;flex-wrap:wrap;gap:8px}.tags span{padding:7px 14px;border-radius:99px;border:1px solid var(--line);background:var(--panel);font-size:14px;color:#e6e8eb}.bf .lab{color:var(--y)}
 .why{display:flex;gap:14px;margin-top:28px;padding:18px 20px;border-radius:14px;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--y)}
@@ -371,6 +379,11 @@ upd();
         return f'<li>{TICK}<span>{esc(x)}</span></li>'
     tiles = ''.join(_tile(x) for x in s['includes'])
     covcls = 'cov hbs' if any(': ' in x for x in s['includes']) else 'cov'
+    if s.get('capture'):
+        _l = lambda xs: ''.join(f'<li>{TICK}<span>{esc(x)}</span></li>' for x in xs)
+        incblk = f'<div class="blk two"><div class="tw"><span class="lab">What we capture</span><ul class="tl2">{_l(s["capture"])}</ul></div><div class="tw"><span class="lab">What you receive</span><ul class="tl2">{_l(s["receive"])}</ul></div></div>{survey}'
+    else:
+        incblk = f'<div class="blk"><span class="lab">{esc(s.get("inc_title", "What you get"))}</span><ul class="{covcls}">{tiles}</ul>{survey}</div>'
     why = (f'<div class="why"><span class="lab">Why with us</span><ul class="wl">' + ''.join(f'<li><span class="wi">{why_svg(k)}</span><span><b>{esc(h)}</b>{f"<small>{esc(d)}</small>" if d else ""}</span></li>' for h, d, k in why_items(s['adv'])) + '</ul></div>') if s.get('adv') else ''
     body = f'''<section class="phead" style="padding-block:clamp(28px,4vw,56px)">
 <div class="wrap">
@@ -381,13 +394,13 @@ upd();
 <p class="lead desc1">{rich(s["intro"])}</p>
 <div class="blk bf"><span class="lab">Best for</span><div class="tags">{tags}</div></div>
 {why}
-<div class="blk"><span class="lab">{esc(s.get("inc_title", "What you get"))}</span><ul class="{covcls}">{tiles}</ul>{survey}</div>
+{incblk}
 </div>
 <form class="chooser" onsubmit="return false">
 <div class="pr"><span>Starting from</span><b>{s.get("price", PRICE)}</b>{f'<small>{esc(per.strip())}</small>' if per else ''}</div>
 <fieldset>
 <legend>Choose an option</legend>
-<p class="hint">{"Launching soon. Pick one and we'll let you know." if s.get("soon") else "Pick one and we'll send a quote for it."}</p>
+<p class="hint">{esc(s["hint"]) if s.get("hint") else ("Launching soon. Pick one and we'll let you know." if s.get("soon") else "Pick one and we'll send a quote for it.")}</p>
 {opts}
 </fieldset>
 <a class="btn b-wa go" id="go" href="#contact" data-quote="{name}">{WA_ICON}<span id="goLabel">Get a quote for {esc(first)}</span></a>
@@ -399,7 +412,8 @@ upd();
 '''
     desc = f"Flying Frames {s['name']} service page: {plain(s['intro'])} Lists what you get and lets the visitor pick an option, then ask for a quote for it on WhatsApp, or call or email. Simple dark design with yellow accents."
     page = head(f"{s['name']} | Flying Frames", desc, OPT_CSS)
-    page += header('Services') + body + contact(f"Hi Flying Frames, I visited your website and have a query.", q="Have a question?", a="Let's talk.") + footer(js)
+    endcta = (f'''<section class="reach scta" id="contact"><div class="wrap"><h2>{esc(s["cta"][0])}</h2><p>{esc(s["cta"][1])}</p><div class="sctab"><a class="btn b-y" href="#" data-quote="{name}" data-wa="Hi Flying Frames, I visited your website and would like a quote for {name}.">Get a Quote</a><a class="btn b-o" href="tel:+916204722241"><svg class="i" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Call Us</a></div></div></section>''') if s.get("cta") else contact(f"Hi Flying Frames, I visited your website and have a query.", q="Have a question?", a="Let's talk.")
+    page += header('Services') + body + endcta + footer(js)
     (ROOT / f"{s['slug']}.html").write_text(page)
 
 BUILT |= {s['slug'] + '.html' for s in SERVICES}
