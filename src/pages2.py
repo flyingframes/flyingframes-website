@@ -277,7 +277,7 @@ SP_CSS = """<style>
 .sp h1 span{color:var(--y)}
 .sp .lead{margin:14px auto 0}
 .plats{display:flex;justify-content:center;gap:10px;margin-top:22px}
-.plat{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:var(--panel);font-size:14px;font-weight:600}
+.plat{display:inline-flex;align-items:center;gap:8px;padding:8px 16px 8px 10px;border-radius:99px;border:1px solid var(--line);background:var(--panel);font-size:14px;font-weight:500;color:var(--ink);text-decoration:none;transition:border-color .2s}.plat:hover{border-color:var(--y)}.plat b{font-weight:800;color:var(--y)}.plats{flex-wrap:wrap}
 .plat i{width:24px;height:24px;border-radius:7px;display:grid;place-items:center}
 .fmt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:40px 0 0;border:0;padding:0}
 .fmt legend{font:800 clamp(20px,2.2vw,26px) Montserrat,sans-serif;color:var(--ink);margin:0 auto 16px}
@@ -328,12 +328,14 @@ def build_sponsor():
 const go = document.getElementById('go');
 function upd() {
   const r = document.querySelector('input[name=opt]:checked'), v = r.value;
-  document.getElementById('spprice').textContent = r.dataset.price;
   go.dataset.wa = "Hello Flying Frames, I'm interested in a brand mention in your " + v + ". Please share the details and pricing.";
   go.dataset.quote = 'Brand mention: ' + v;
 }
 document.querySelectorAll('input[name=opt]').forEach(r => r.addEventListener('change', upd));
 upd();
+const YK = window.FF_YT_KEY || '';
+if (YK) fetch('https://www.googleapis.com/youtube/v3/channels?part=statistics&id=""" + YT_CHANNEL + """&key=' + YK)
+  .then(r => r.json()).then(d => { const n = +d.items[0].statistics.subscriberCount; if (n >= 1000) document.getElementById('ytsubs3').textContent = (Math.floor(n / 100) / 10).toFixed(1).replace(/[.]0$/, '') + 'K'; }).catch(() => {});
 }
 </script>"""
     reach = ''.join(f'<div><span class="ic"><svg class="i" viewBox="0 0 24 24">{ic_}</svg></span>{esc(t)}</div>' for ic_, t in [
@@ -341,32 +343,31 @@ upd();
         ('<path d="M4 21V9l8-5 8 5v12"/><path d="M9 21v-6h6v6"/>', 'Real estate and infrastructure viewers'),
         ('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>', 'Across Hyderabad and beyond')])
     ben = ''.join(f'<div class="ben"><span class="ic"><svg class="i" viewBox="0 0 24 24">{ic_}</svg></span><b>{esc(t)}</b><span>{esc(d)}</span></div>' for ic_, t, d in [
-        ('<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 4.5a3 3 0 0 1 0 6M18 14.5c1.8.8 3 2.6 3 5.5"/>', 'The right audience', "People following Hyderabad's real estate, infrastructure and growth."),
-        ('<path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/>', 'Trusted content', 'Your brand appears in factual, no-hype videos viewers rely on.'),
-        ('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', 'Lasting visibility', 'Videos stay on our channels and keep getting views over time.')])
+        ('<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 4.5a3 3 0 0 1 0 6M18 14.5c1.8.8 3 2.6 3 5.5"/>', 'The right audience', "People who follow Hyderabad's real estate."),
+        ('<path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/>', 'Trusted content', 'Your brand appears in factual videos viewers trust.'),
+        ('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', 'Lasting visibility', 'Videos stay live and keep getting views over time.')])
     steps = ''.join(f'<li><span>{esc(x)}</span></li>' for x in ['Pick a format', 'Share brand details', 'We feature your brand', 'Goes live'])
     why = f'<div class="why2"><h2>Why sponsor with Flying Frames</h2><div class="bens">{ben}</div></div>'
     body = f"""<section class="phead" style="padding-block:clamp(32px,5vw,64px)">
 <div class="wrap sp">
 <h1>Sponsor a <span>video</span></h1>
 <p class="lead">Feature your brand in our Hyderabad aerial videos and reels, seen by people who follow the city's growth and real estate.</p>
-<div class="plats"><span class="plat"><i style="background:var(--yt)">{YT}</i>YouTube</span><span class="plat"><i style="background:linear-gradient(45deg,#f9a825,#e1306c 50%,#833ab4)">{IG}</i>Instagram</span></div>
+<div class="plats"><a class="plat" href="https://www.youtube.com/@flyingframeshyd" target="_blank" rel="noopener"><i style="background:var(--yt)">{YT}</i><b><span id="ytsubs3">17K</span>+</b> YouTube subscribers</a><a class="plat" href="https://www.instagram.com/flyingframeshyd" target="_blank" rel="noopener"><i style="background:linear-gradient(45deg,#f9a825,#e1306c 50%,#833ab4)">{IG}</i><b>26K+</b> Instagram followers</a></div>
 {why}
 <form onsubmit="return false">
 <fieldset class="fmt">
 <legend>Choose where your brand appears</legend>
-<label class="fc"><input type="radio" name="opt" value="YouTube long-form video" data-price="₹5,000" checked><span class="chk"></span><span class="scr"><span class="land">{play}<span class="brand">Your brand</span></span></span><b>YouTube long-form video</b><small>Brand mention inside a full video</small></label>
-<label class="fc"><input type="radio" name="opt" value="Instagram Reel" data-price="₹2,500"><span class="chk"></span><span class="scr"><span class="port ig"><span class="igl">{IGBIG}</span><span class="brand">Your brand</span></span></span><b>Instagram Reel</b><small>Brand mention in a reel</small></label>
+<label class="fc"><input type="radio" name="opt" value="YouTube long-form video" data-price="₹5,000" checked><span class="chk"></span><span class="scr"><span class="land">{play}<span class="brand">Your brand</span></span></span><b>YouTube long-form video</b><small>Mention plus on-screen logo in a full video</small></label>
+<label class="fc"><input type="radio" name="opt" value="Instagram Reel" data-price="₹2,500"><span class="chk"></span><span class="scr"><span class="port ig"><span class="igl">{IGBIG}</span><span class="brand">Your brand</span></span></span><b>Instagram Reel</b><small>Mention in a reel, plus a tag in the caption</small></label>
 </fieldset>
 </form>
 <div class="spgo">
-<div class="price">Starting from<b id="spprice">₹5,000</b></div>
-<a class="btn b-wa" id="go" href="#contact" data-quote="Sponsorship">{WA_ICON}Get Quote</a>
-<a class="callbtn" href="tel:+916204722241" aria-label="Call +91 62047 22241"><svg class="i" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Call us</a>
+<div class="gorow"><a class="btn b-wa" id="go" href="#contact" data-quote="Sponsorship">{WA_ICON}Get a Quote</a><a class="cbi" href="tel:+916204722241" aria-label="Call +91 62047 22241" title="Call +91 62047 22241"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a></div>
 </div>
 </div>
 </section>
 """
     page = head('Sponsor a video | Flying Frames', 'Page for brands, builders and channel partners who want to sponsor a Flying Frames video. Visitors pick a format, a brand mention in a YouTube long-form video or in an Instagram Reel, shown as two illustrated cards, see a starting price and get a quote on WhatsApp. It explains why to sponsor before the options. Dark design with yellow accents.', SP_CSS)
-    page += header() + body + contact("Hi Flying Frames, I visited your website and have a query.about sponsorship.", q="Have a question?", a="Let's talk.") + footer(js)
+    endcta = ''
+    page += header() + body + endcta + footer(js)
     (ROOT / 'sponsor.html').write_text(page)

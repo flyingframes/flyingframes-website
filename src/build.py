@@ -389,12 +389,13 @@ def build_service(s):
 const go = document.getElementById('go'), label = document.getElementById('goLabel');
 function upd() {{
   const v = document.querySelector('input[name=opt]:checked').value;
-  label.textContent = {json.dumps('Get notified: ' if s.get('soon') else 'Get a quote for ')} + v;
+  label.textContent = innerWidth <= 420 ? {json.dumps('Get notified' if s.get('soon') else 'Get a quote')} : {json.dumps('Get notified: ' if s.get('soon') else 'Get a quote for ')} + v;
   go.dataset.wa = {jsname} + " (" + v + "). Please share the details.";
   go.dataset.quote = {json.dumps(s['name'])} + ' (' + v + ')';
 }}
 document.querySelectorAll('input[name=opt]').forEach(r => r.addEventListener('change', upd));
 upd();
+addEventListener('resize', upd);
 }}
 </script>'''
     tags = ''.join(f'<span>{esc(w)}</span>' for w in s['who'])
@@ -428,8 +429,7 @@ upd();
 <p class="hint">{esc(s["hint"]) if s.get("hint") else ("Launching soon. Pick one and we'll let you know." if s.get("soon") else "Pick one and we'll send a quote for it.")}</p>
 {opts}
 </fieldset>
-<a class="btn b-wa go" id="go" href="#contact" data-quote="{name}">{WA_ICON}<span id="goLabel">Get a quote for {esc(first)}</span></a>
-<div style="text-align:center;margin-top:12px"><a class="callbtn" href="tel:+916204722241" aria-label="Call +91 62047 22241"><svg class="i" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Call us</a></div>
+<div class="gorow"><a class="btn b-wa go" id="go" href="#contact" data-quote="{name}">{WA_ICON}<span id="goLabel">Get a quote for {esc(first)}</span></a><a class="cbi" href="tel:+916204722241" aria-label="Call +91 62047 22241" title="Call +91 62047 22241"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a></div>
 </form>'''
     body = f'''<section class="phead" style="padding-block:clamp(28px,4vw,56px)">
 <div class="wrap">
@@ -450,9 +450,9 @@ upd();
     desc = f"Flying Frames {s['name']} service page: {plain(s['intro'])} Lists what you get and lets the visitor pick an option, then ask for a quote for it on WhatsApp, or call or email. Simple dark design with yellow accents."
     page = head(f"{s['name']} | Flying Frames", desc, OPT_CSS)
     if s.get('soon_cta'):
-        endcta = f'''<section class="reach scta" id="contact"><div class="wrap"><h2>{esc(s["soon_cta"][0])}</h2><p>{esc(s["soon_cta"][1])}</p><div class="sctab"><a class="btn b-y" href="#" data-wa="Hi Flying Frames, please notify me when {name} is available.">Get Notified</a><a class="btn b-o" href="tel:+916204722241"><svg class="i" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Call Us</a></div></div></section>'''
+        endcta = f'''<section class="reach scta" id="contact"><div class="wrap"><h2>{esc(s["soon_cta"][0])}</h2><p>{esc(s["soon_cta"][1])}</p><div class="sctab"><a class="btn b-y" href="#" data-wa="Hi Flying Frames, please notify me when {name} is available.">Get Notified</a><a class="cbi" href="tel:+916204722241" aria-label="Call +91 62047 22241" title="Call +91 62047 22241"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a></div></div></section>'''
     else:
-     endcta = (f'''<section class="reach scta" id="contact"><div class="wrap"><h2>{esc(s["cta"][0])}</h2><p>{esc(s["cta"][1])}</p><div class="sctab"><a class="btn b-y" href="#" data-quote="{name}" data-wa="Hi Flying Frames, I visited your website and would like a quote for {name}.">Get a Quote</a><a class="btn b-o" href="tel:+916204722241"><svg class="i" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Call Us</a></div></div></section>''') if s.get("cta") else contact(f"Hi Flying Frames, I visited your website and have a query.", q="Have a question?", a="Let's talk.")
+     endcta = (f'''<section class="reach scta" id="contact"><div class="wrap"><h2>{esc(s["cta"][0])}</h2><p>{esc(s["cta"][1])}</p><div class="sctab"><a class="btn b-y" href="#" data-quote="{name}" data-wa="Hi Flying Frames, I visited your website and would like a quote for {name}.">Get a Quote</a><a class="cbi" href="tel:+916204722241" aria-label="Call +91 62047 22241" title="Call +91 62047 22241"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a></div></div></section>''') if s.get("cta") else contact(f"Hi Flying Frames, I visited your website and have a query.", q="Have a question?", a="Let's talk.")
     page += header('Services') + body + endcta + footer('' if s.get('soon_box') else js)
     (ROOT / f"{s['slug']}.html").write_text(page)
 
