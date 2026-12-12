@@ -8,7 +8,7 @@ import html, pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / 'src'
 PRICE = '₹10,000'
-BUILT = {'index.html', 'services.html', 'content.html', 'sponsor.html', 'about.html', 'privacy.html', 'blog.html'}  # pages that exist; links to others show "coming next"
+BUILT = {'360-views.html', 'index.html', 'services.html', 'content.html', 'sponsor.html', 'about.html', 'privacy.html', 'blog.html'}  # pages that exist; links to others show "coming next"
 
 ICON = {
  'crane': '<path d="M4 21V8h4v13M2 21h20M8 6h12l-3 3M8 4v4M17 9v5"/><rect x="15" y="14" width="4" height="3"/>',
@@ -462,6 +462,7 @@ exec((SRC / 'pages2.py').read_text())  # Our Content and Sponsor pages
 exec((SRC / 'blog.py').read_text())  # Blog list and posts
 exec((SRC / 'about.py').read_text())  # About Us
 exec((SRC / 'privacy.py').read_text())  # Privacy Policy
+exec((SRC / 'views360.py').read_text())  # 360° Views page
 BUILT |= {'blog-' + p['slug'] + '.html' for p in POSTS}
 build_home()
 build_services()
@@ -470,6 +471,7 @@ build_sponsor()
 build_blog()
 build_about()
 build_privacy()
+build_360()
 build_404()
 for s in SERVICES:
     build_service(s)
