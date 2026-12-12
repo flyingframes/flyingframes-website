@@ -168,6 +168,7 @@ def head(title, desc, page_css=''):
 def header(active=''):
     items = [('content.html', 'Videos'), ('index.html#services', 'Services'), ('blog.html', 'Blog'), ('about.html', 'About Us')]
     nav = '\n'.join(link(h, t, extra=' aria-current="page"' if t == active else '') for h, t in items)
+    mmlinks = '\n'.join(link(h, t + '<span aria-hidden="true">›</span>', extra=' aria-current="page"' if t == active else '') for h, t in items)
     return f'''<header class="top">
 <div class="wrap">
 <a class="logo" href="index.html" aria-label="Flying Frames home"><img src="assets/logo-white.png" alt="Flying Frames" width="89" height="44"></a>
@@ -178,9 +179,18 @@ def header(active=''):
 <a class="btn b-sp" href="sponsor.html">Sponsor a Video</a>
 <a class="btn b-y" href="#contact" data-quote="Drone shoot" data-wa="Hi Flying Frames, I visited your website and have a query.">Book a Shoot</a>
 <button class="tsw" id="tsw" type="button" aria-label="Switch light or dark mode" title="Light / dark mode"><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
-<button class="menu" id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<button class="menu" id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="mm"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </div>
 </header>
+<div class="mm" id="mm" hidden>
+<div class="mmh"><a class="logo" href="index.html" aria-label="Flying Frames home"><img src="assets/logo-white.png" alt="Flying Frames" width="89" height="44"></a><button class="mmx" id="mmx" type="button" aria-label="Close menu"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<nav class="mml" aria-label="Mobile">
+{mmlinks}
+</nav>
+<div class="mmb"><a class="btn b-y" href="#contact" data-quote="Drone shoot" data-wa="Hi Flying Frames, I visited your website and have a query.">Book a Shoot</a><a class="btn mmsp" href="sponsor.html">Sponsor a Video</a></div>
+<div class="mmf"><div class="mms">{FOOTER_SOC}</div><div class="mmt" role="group" aria-label="Theme"><button type="button" data-theme-set="light" aria-label="Light mode"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><button type="button" data-theme-set="dark" aria-label="Dark mode"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button></div></div>
+</div>
+
 '''
 
 def contact(msg="Hi Flying Frames, I visited your website and have a query.", title='', show_steps=False, q="Can't decide?", a="Let's plan your shoot."):
