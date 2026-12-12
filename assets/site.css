@@ -315,3 +315,8 @@ html[data-theme=light] .hub .core{border-color:var(--yf);box-shadow:0 0 0 10px r
 html[data-theme=light] .hub .core img{filter:brightness(0)}
 #content.band{padding-top:clamp(12px,1.5vw,24px);padding-bottom:clamp(20px,2.5vw,36px)}
 #content.band+#services.band,#content.band~#services.band{padding-top:clamp(28px,3.5vw,48px)}
+.fsoc{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.fsoc .fph{margin-left:8px;padding-left:16px;border-left:1px solid rgba(255,255,255,.16);min-height:40px;white-space:nowrap}
+.foot .fsoc{margin-left:auto;justify-content:flex-end}
+@media(max-width:860px){.foot .fsoc{margin-left:0;justify-content:flex-start}}
+@media(max-width:520px){.fsoc .fph{flex-basis:100%;margin-left:0;padding-left:0;border-left:0;min-height:0;margin-top:6px}}
