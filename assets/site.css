@@ -320,3 +320,5 @@ html[data-theme=light] .hub .core img{filter:brightness(0)}
 .foot .fsoc{margin-left:auto;justify-content:flex-end}
 @media(max-width:860px){.foot .fsoc{margin-left:0;justify-content:flex-start}}
 @media(max-width:520px){.fsoc .fph{flex-basis:100%;margin-left:0;padding-left:0;border-left:0;min-height:0;margin-top:6px}}
+.hero .wrap p{max-width:68ch}
+@media(max-width:520px){.hero .badge{font-size:12.5px;gap:6px;padding:5px 12px 5px 7px;white-space:nowrap;max-width:100%}.hero .badge svg{width:16px;height:16px}}
