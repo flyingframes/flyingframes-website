@@ -15,7 +15,7 @@ h1{{position:absolute;left:80px;right:120px;top:170px;margin:0;font:800 64px/1.1
 img{{position:absolute;left:80px;bottom:64px;width:190px}}
 .u{{position:absolute;right:80px;bottom:76px;font-size:24px;color:#a7acb4}}</style></head>
 <body><svg class="p" viewBox="0 0 1200 675"><path d="M-20 600 C 260 520, 420 300, 700 330 S 1050 560, 1230 200" fill="none" stroke="rgba(255,199,44,.35)" stroke-width="3" stroke-dasharray="3 14" stroke-linecap="round"/></svg>
-<span class="c">{html.escape(cat)}</span><h1>{html.escape(title)}</h1>
+<h1>{html.escape(title)}</h1>
 <img src="file://{R}/assets/logo-white.png"><span class="u">flyingframes.in</span></body></html>'''
 tmp = pathlib.Path('/tmp/cover.html'); tmp.write_text(page)
 with sync_playwright() as p:

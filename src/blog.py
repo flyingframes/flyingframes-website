@@ -63,7 +63,7 @@ BLOG_CSS = '''<style>
 .bcard:hover{border-color:rgba(255,199,44,.5);transform:translateY(-2px)}
 .bcard .cover{border:0;border-radius:0}
 .bc{padding:18px 20px 20px}
-.bc .tagc{margin:0}
+.bc .tagc{margin:0}.bc .ct{margin:8px 0 0}.bc .ct+.ex{margin-top:8px}
 .bcard h3{font-size:18px;line-height:1.35;margin:0}
 .bcard .ex{margin:10px 0 0;color:var(--mute);font-size:15px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .bcard .meta{margin-top:14px;font-size:13px}
@@ -108,7 +108,7 @@ BLOG_CSS = '''<style>
 
 def cover(p, big=False):
     if p.get('image'):
-        return f'<div class="cover img"><img src="{esc(p["image"])}" alt="" loading="lazy"></div>'
+        return f'<div class="cover img"><img src="{esc(imgv(p))}" alt="" loading="lazy"></div>'
     if p.get('video'):
         return f'<div class="cover vid"><img src="https://i.ytimg.com/vi/{p["video"]}/hqdefault.jpg" alt="" loading="lazy"><span class="pb2"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span></div>'
     return ''
@@ -121,13 +121,19 @@ def facts(p):
     if not p.get('facts'): return ''
     return '<div class="kf"><b>Key facts</b><dl>' + ''.join(f'<div><dt>{esc(k)}</dt><dd>{esc(v)}</dd></div>' for k, v in p['facts']) + '</dl></div>'
 
+def imgv(p):
+    import hashlib, os
+    f = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', p['image'])
+    try: return p['image'] + '?v=' + hashlib.md5(open(f, 'rb').read()).hexdigest()[:8]
+    except OSError: return p['image']
+
 def samp(p):
     return '<span class="samp">Sample</span>' if p.get('sample') else ''
 
 def build_blog():
     filters = ''.join(f'<button type="button" data-cat="{esc(c)}" aria-pressed="{"true" if c == "All" else "false"}">{esc(c)}</button>' for c in ['All'] + CATS)
     if POSTS:
-        cards = ''.join(f'''<a class="post bcard{' has-c' if cover(p) else ''}" href="blog-{p["slug"]}.html" data-cat="{esc(p["cat"])}">{cover(p)}<div class="bc"><h3>{esc(p["title"])}</h3><p class="ex">{esc(p["excerpt"])}</p><p class="meta"><span class="tagc">{esc(p["cat"])}</span>{samp(p)} · {p["date"]} · {p["read"]} read</p></div></a>''' for p in POSTS)
+        cards = ''.join(f'''<a class="post bcard{' has-c' if cover(p) else ''}" href="blog-{p["slug"]}.html" data-cat="{esc(p["cat"])}">{cover(p)}<div class="bc"><h3>{esc(p["title"])}</h3><div class="ct"><span class="tagc">{esc(p["cat"])}</span>{samp(p)}</div><p class="ex">{esc(p["excerpt"])}</p><p class="meta">{p["date"]} · {p["read"]} read</p></div></a>''' for p in POSTS)
         listing = f'<div class="pgrid" id="pgrid">{cards}</div><p class="empty" id="none" hidden>No posts found.</p><nav class="pager" id="pager" aria-label="Pages"></nav>'
     else:
         listing = '<div class="empty"><h2 style="color:var(--ink)">First posts coming soon</h2></div>'
@@ -172,7 +178,7 @@ apply();
     (ROOT / 'blog.html').write_text(page)
     for i, p in enumerate(POSTS):
         rel = [q for q in POSTS if q is not p][:3]
-        relh = ''.join(f'<a class="post bcard{" has-c" if cover(q) else ""}" href="blog-{q["slug"]}.html">{cover(q)}<div class="bc"><h3>{esc(q["title"])}</h3><p class="meta"><span class="tagc">{esc(q["cat"])}</span> · {q["date"]}</p></div></a>' for q in rel)
+        relh = ''.join(f'<a class="post bcard{" has-c" if cover(q) else ""}" href="blog-{q["slug"]}.html">{cover(q)}<div class="bc"><h3>{esc(q["title"])}</h3><div class="ct"><span class="tagc">{esc(q["cat"])}</span></div><p class="meta">{q["date"]}</p></div></a>' for q in rel)
         def _blk(tg, x):
             if tg == 'ul': return '<ul>' + ''.join(f'<li>{esc(i)}</li>' for i in x) + '</ul>'
             if tg == 'src': return f'<p class="src">{esc(x)}</p>'
@@ -185,7 +191,7 @@ apply();
 <div><span class="tagc">{esc(p["cat"])}</span>{samp(p)}</div>
 <h1>{esc(p["title"])}</h1>
 <p class="meta" style="font-size:15px;margin:0">{p["date"]} · {p["read"]} read</p>
-{player(p) if p.get('video') else (f'<div class="cover img hero"><img src="{esc(p["image"])}" alt=""></div>' if p.get('image') else '<div style="height:24px"></div>')}
+{player(p) if p.get('video') else (f'<div class="cover img hero"><img src="{esc(imgv(p))}" alt=""></div>' if p.get('image') else '<div style="height:24px"></div>')}
 {facts(p)}
 {content}
 <div class="endbox"><b>Need aerial shots of your project?</b><a class="btn b-y" href="#contact" data-quote="Drone shoot" data-wa="Hello Flying Frames, I'd like to discuss a drone shoot.">Get a quote</a></div>
