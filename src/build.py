@@ -229,7 +229,7 @@ def build_home():
 '''
     page = head('Flying Frames home', "Homepage for Flying Frames, a Hyderabad drone videography studio. Visitors see five aerial video services with starting prices, why to choose the studio and links to its YouTube, Instagram and X, then reach the studio by WhatsApp, phone or email. Dark cinematic design with a dusk skyline hero and yellow accents. A business website or landing page.")
     page = page.replace('</head>', VID_CSS + '\n</head>', 1)
-    page += header() + hero + '\n' + services + why + '\n' + content + '\n' + MODAL_HTML + '\n' + contact() + footer(f'<script>\n{{\n{sky}\n}}\n</script>' + HOME_VJS.replace('__CH__', UPLOADS[2:]))
+    page += header() + hero + '\n' + content + '\n' + services + why + '\n' + MODAL_HTML + '\n' + contact() + footer(f'<script>\n{{\n{sky}\n}}\n</script>' + HOME_VJS.replace('__CH__', UPLOADS[2:]))
     (ROOT / 'index.html').write_text(page)
 
 def build_services():
