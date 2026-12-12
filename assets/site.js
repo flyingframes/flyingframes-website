@@ -23,10 +23,14 @@ if (fab && 'IntersectionObserver' in window) {
   const fio = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)); fab.classList.toggle('off', seen.size > 0); });
   [document.getElementById('contact'), document.querySelector('.foot')].forEach(el => el && fio.observe(el));
 }
-const menu = document.getElementById('menu'), nav = document.getElementById('nav');
-if (menu && nav) {
-  menu.addEventListener('click', () => { const o = nav.classList.toggle('open'); menu.setAttribute('aria-expanded', o); });
-  nav.addEventListener('click', e => { if (e.target.closest('a')) { nav.classList.remove('open'); menu.setAttribute('aria-expanded', false); } });
+const menu = document.getElementById('menu'), mm = document.getElementById('mm');
+if (menu && mm) {
+  const setMM = o => { mm.hidden = !o; menu.setAttribute('aria-expanded', o); document.documentElement.classList.toggle('mmopen', o); if (o) { const x = document.getElementById('mmx'); x && x.focus(); } else menu.focus({ preventScroll: true }); };
+  menu.addEventListener('click', () => setMM(mm.hidden));
+  document.getElementById('mmx').addEventListener('click', () => setMM(false));
+  mm.addEventListener('click', e => { if (e.target.closest('a')) setMM(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !mm.hidden) setMM(false); });
+  addEventListener('resize', () => { if (innerWidth > 760 && !mm.hidden) setMM(false); });
 }
 
 /* Quote panel: Get Quote on WhatsApp, or a two-field callback request */
@@ -101,16 +105,16 @@ document.addEventListener('click', e => {
   else if (/youtube\.com|instagram\.com|x\.com|whatsapp\.com\/channel/.test(h)) track('social_click', { network: (h.match(/(youtube|instagram|x|whatsapp)\./) || [])[1] || 'other' });
 }, true);
 
-/* Light / dark switch */
+/* Light / dark switch (header button + mobile menu toggle) */
 (function () {
-  const b = document.getElementById('tsw'); if (!b) return;
-  const root = document.documentElement;
-  b.setAttribute('aria-pressed', root.dataset.theme === 'light');
-  b.addEventListener('click', () => {
-    const t = root.dataset.theme === 'light' ? 'dark' : 'light';
+  const root = document.documentElement, b = document.getElementById('tsw');
+  const set = t => {
     root.setAttribute('data-theme', t);
-    b.setAttribute('aria-pressed', t === 'light');
+    if (b) b.setAttribute('aria-pressed', t === 'light');
+    document.querySelectorAll('[data-theme-set]').forEach(x => x.setAttribute('aria-pressed', x.dataset.themeSet === t));
     try { localStorage.setItem('ff-theme', t); } catch (e) {}
     track('theme_switch', { theme: t });
-  });
+  };
+  if (b) { b.setAttribute('aria-pressed', root.dataset.theme === 'light'); b.addEventListener('click', () => set(root.dataset.theme === 'light' ? 'dark' : 'light')); }
+  document.querySelectorAll('[data-theme-set]').forEach(x => { x.setAttribute('aria-pressed', x.dataset.themeSet === root.dataset.theme); x.addEventListener('click', () => set(x.dataset.themeSet)); });
 })();
