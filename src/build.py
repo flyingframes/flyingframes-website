@@ -103,9 +103,10 @@ SERVICES = [
   cintro="Ready-to-use 4K aerial clips of Hyderabad's skyline, roads, flyovers and more. License individual clips for advertisements, news, films and social media.",
   short='Ready-to-use 4K aerial clips of Hyderabad.',
   points=['Skyline, roads, flyovers and more', 'Individual clips available for licensing'],
-  intro="Ready-to-use **4K aerial clips** of Hyderabad's skyline, roads and lakes.",
-  adv=[('Great visuals', 'Sharp 4K aerial shots, ready to use', 'spark'), ('Fresh footage', 'New areas added as the city grows', 'clock'), ('Simple licence', 'Pay per clip and use it the way you need', 'check')],
-  who=['Agencies and brands', 'News and media', 'Creators'],
+  intro="Explore a collection of ready-to-use 4K aerial clips featuring Hyderabad's skyline, roads, flyovers, lakes and more.",
+  adv=[('Quality Footage', 'Professionally captured 4K aerial videos.', 'spark'), ('Hyderabad Focus', 'Footage from key locations and growing areas across the city.', 'pin'), ('Affordable Licensing', 'Get the clips you need, starting at ₹199.', 'check')],
+  soon_box=('Coming soon', 'Our aerial footage library is launching soon. Stay tuned for updates.'),
+  who=['Agencies and brands', 'News and media', 'Content creators'],
   inc_title="How it helps you",
   includes=['Skip the shoot: no drone, no permissions, no waiting', 'Ready in minutes: download and use straight away', 'Affordable: clips from ₹199'],
   opt_art={'Ready Clip': 'play', 'Custom Shot': 'pin'},
@@ -323,6 +324,7 @@ OPT_CSS = """<style>
 .chooser .alt{display:block;text-align:center;margin-top:12px;color:var(--mute);font-size:15px;text-decoration:none}.chooser .alt:hover{color:var(--y)}
 .chooser{position:sticky;top:96px}
 .chooser .pr{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;padding-bottom:18px;margin-bottom:18px;border-bottom:1px solid var(--line);color:var(--mute);font-size:14px}
+.soonbox .sbh{font:800 22px Montserrat,sans-serif;margin:0 0 6px}.soonbox .go{margin-top:18px}
 .chooser .pr b{color:var(--y);font:800 28px Montserrat,sans-serif}.chooser .pr small{font-size:14px}
 .sh{display:flex;align-items:center;gap:16px}.sh .ic{width:56px;height:56px;border-radius:14px}.sh .ic svg{width:28px;height:28px}.sh h1{margin:0;font-size:clamp(28px,3vw,38px);line-height:1.1}
 .svc .lead{margin:0}
@@ -395,9 +397,29 @@ upd();
     if s.get('capture'):
         _l = lambda xs: ''.join(f'<li>{TICK}<span>' + (f'<b>{esc(x.split(" — ",1)[0])}</b> — {esc(x.split(" — ",1)[1])}' if ' — ' in x else esc(x)) + '</span></li>' for x in xs)
         incblk = f'<div class="blk two"><div class="tw"><span class="lab">{esc(s.get("cap_title", "What we capture"))}</span><ul class="tl2">{_l(s["capture"])}</ul></div><div class="tw"><span class="lab">What you receive</span><ul class="tl2">{_l(s["receive"])}</ul></div></div>{survey}'
+    elif s.get('soon_box'):
+        incblk = ''
     else:
         incblk = f'<div class="blk"><span class="lab">{esc(s.get("inc_title", "What you get"))}</span><ul class="{covcls}">{tiles}</ul>{survey}</div>'
     why = (f'<div class="why"><span class="lab">Why with us</span><ul class="wl">' + ''.join(f'<li><span class="wi">{why_svg(k)}</span><span><b>{esc(h)}</b>{f"<small>{esc(d)}</small>" if d else ""}</span></li>' for h, d, k in why_items(s['adv'])) + '</ul></div>') if s.get('adv') else ''
+    if s.get('soon_box'):
+        chooser = f'''<div class="chooser soonbox">
+<div class="pr"><span>Starting from</span><b>{s.get("price", PRICE)}</b>{f'<small>{esc(per.strip())}</small>' if per else ''}</div>
+<h3 class="sbh">{esc(s["soon_box"][0])}</h3>
+<p class="hint">{esc(s["soon_box"][1])}</p>
+<a class="btn b-wa go" href="#" data-wa="Hi Flying Frames, please notify me when {name} is available.">{WA_ICON}<span>Get Notified</span></a>
+</div>'''
+    else:
+        chooser = f'''<form class="chooser" onsubmit="return false">
+<div class="pr"><span>Starting from</span><b>{s.get("price", PRICE)}</b>{f'<small>{esc(per.strip())}</small>' if per else ''}</div>
+<fieldset>
+<legend>Choose an option</legend>
+<p class="hint">{esc(s["hint"]) if s.get("hint") else ("Launching soon. Pick one and we'll let you know." if s.get("soon") else "Pick one and we'll send a quote for it.")}</p>
+{opts}
+</fieldset>
+<a class="btn b-wa go" id="go" href="#contact" data-quote="{name}">{WA_ICON}<span id="goLabel">Get a quote for {esc(first)}</span></a>
+<div style="text-align:center;margin-top:12px"><a class="callbtn" href="tel:+916204722241" aria-label="Call +91 62047 22241"><svg class="i" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Call us</a></div>
+</form>'''
     body = f'''<section class="phead" style="padding-block:clamp(28px,4vw,56px)">
 <div class="wrap">
 <a class="back" href="services.html">← All services</a>
@@ -409,16 +431,7 @@ upd();
 {why}
 {incblk}
 </div>
-<form class="chooser" onsubmit="return false">
-<div class="pr"><span>Starting from</span><b>{s.get("price", PRICE)}</b>{f'<small>{esc(per.strip())}</small>' if per else ''}</div>
-<fieldset>
-<legend>Choose an option</legend>
-<p class="hint">{esc(s["hint"]) if s.get("hint") else ("Launching soon. Pick one and we'll let you know." if s.get("soon") else "Pick one and we'll send a quote for it.")}</p>
-{opts}
-</fieldset>
-<a class="btn b-wa go" id="go" href="#contact" data-quote="{name}">{WA_ICON}<span id="goLabel">Get a quote for {esc(first)}</span></a>
-<div style="text-align:center;margin-top:12px"><a class="callbtn" href="tel:+916204722241" aria-label="Call +91 62047 22241"><svg class="i" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Call us</a></div>
-</form>
+{chooser}
 </div>
 </div>
 </section>
@@ -426,7 +439,7 @@ upd();
     desc = f"Flying Frames {s['name']} service page: {plain(s['intro'])} Lists what you get and lets the visitor pick an option, then ask for a quote for it on WhatsApp, or call or email. Simple dark design with yellow accents."
     page = head(f"{s['name']} | Flying Frames", desc, OPT_CSS)
     endcta = (f'''<section class="reach scta" id="contact"><div class="wrap"><h2>{esc(s["cta"][0])}</h2><p>{esc(s["cta"][1])}</p><div class="sctab"><a class="btn b-y" href="#" data-quote="{name}" data-wa="Hi Flying Frames, I visited your website and would like a quote for {name}.">Get a Quote</a><a class="btn b-o" href="tel:+916204722241"><svg class="i" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Call Us</a></div></div></section>''') if s.get("cta") else contact(f"Hi Flying Frames, I visited your website and have a query.", q="Have a question?", a="Let's talk.")
-    page += header('Services') + body + endcta + footer(js)
+    page += header('Services') + body + endcta + footer('' if s.get('soon_box') else js)
     (ROOT / f"{s['slug']}.html").write_text(page)
 
 BUILT |= {s['slug'] + '.html' for s in SERVICES}
