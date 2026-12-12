@@ -15,6 +15,8 @@ RewriteRule ^ https://flyingframes.in%{REQUEST_URI} [L,R=301]
 # Old WordPress addresses go to the home page
 RewriteRule ^(wp-admin|wp-login\.php|wp-content|feed|category|tag|author)(/.*)?$ / [L,R=301]
 RewriteRule ^index\.php$ / [L,R=301]
+# Short link that opens the Request a video form
+RewriteRule ^request-video$ /content#request-video [NE,L,R=302]
 
 # Clean URLs: /about.html -> /about and /index.html -> /
 RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
