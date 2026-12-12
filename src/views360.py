@@ -2,7 +2,7 @@
 
 VIEWS = [
     dict(slug='view-1', title='Towers rising, from above', place='Hyderabad',
-         image='assets/360/view-1.jpg', image_small='assets/360/view-1-4k.jpg', thumb='assets/360/view-1-thumb.jpg'),
+         image='assets/360/view-1.jpg?v=2', image_small='assets/360/view-1-4k.jpg', thumb='assets/360/view-1-thumb.jpg'),
 ]
 
 V360_CSS = '''<style>
@@ -61,7 +61,7 @@ async function open(slug, push) {
   if (push) try { history.replaceState(null, '', '#' + slug); } catch (e) {}
   await loadLib();
   if (viewer) { viewer.destroy(); viewer = null; }
-  viewer = pannellum.viewer('v3pano', { type: 'equirectangular', panorama: (MAXTEX >= 8192 && v.image_small) || !v.image_small ? v.image : v.image_small, autoLoad: true, autoRotate: -2, autoRotateInactivityDelay: 4000, hfov: innerWidth < innerHeight ? 65 : 100, pitch: -8, showZoomCtrl: true, showFullscreenCtrl: false, compass: false, keyboardZoom: true, mouseZoom: true });
+  viewer = pannellum.viewer('v3pano', { type: 'equirectangular', panorama: (MAXTEX >= 8192 && v.image_small) || !v.image_small ? v.image : v.image_small, autoLoad: true, autoRotate: -2, autoRotateInactivityDelay: 4000, hfov: innerWidth < innerHeight ? 65 : 110, minHfov: 60, maxHfov: 120, pitch: -8, showZoomCtrl: true, showFullscreenCtrl: false, compass: false, keyboardZoom: true, mouseZoom: true });
   if (typeof track === 'function') track('view_360', { view: slug });
 }
 function close() {
