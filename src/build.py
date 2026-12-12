@@ -150,14 +150,14 @@ def header(active=''):
 <a class="navsp" href="sponsor.html">Sponsor a Video</a>
 </nav>
 <a class="btn b-sp" href="sponsor.html">Sponsor a Video</a>
-<a class="btn b-y" href="#contact" data-quote="Drone shoot" data-wa="Hello Flying Frames, I'd like to discuss a drone shoot.">Book a Shoot</a>
+<a class="btn b-y" href="#contact" data-quote="Drone shoot" data-wa="Hi Flying Frames, I visited your website and have a query.">Book a Shoot</a>
 <button class="tsw" id="tsw" type="button" aria-label="Switch light or dark mode" title="Light / dark mode"><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
 <button class="menu" id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </div>
 </header>
 '''
 
-def contact(msg="Hello Flying Frames, I'd like to discuss a drone shoot.", title='', show_steps=False, q="Can't decide?", a="Let's plan your shoot."):
+def contact(msg="Hi Flying Frames, I visited your website and have a query.", title='', show_steps=False, q="Can't decide?", a="Let's plan your shoot."):
     return f'''<section class="reach" id="contact" aria-labelledby="reachh">
 <h2 id="reachh">{esc(q)} <span>{esc(a)}</span></h2>
 <div class="wrap">
@@ -185,7 +185,7 @@ def footer(page_js=''):
 </div>
 </div>
 </footer>
-<a class="fab" data-wa="Hello Flying Frames, I have an enquiry." href="#" aria-label="Chat on WhatsApp">{WA_ICON}</a>
+<a class="fab" data-wa="Hi Flying Frames, I visited your website and have a query." href="#" aria-label="Chat on WhatsApp">{WA_ICON}</a>
 <div class="toast" id="toast" role="status">This page is coming next.</div>
 <script src="assets/site.js"></script>
 {page_js}
@@ -213,7 +213,7 @@ def home_cards():
 <h3>Not sure what you need?</h3>
 <p>Share a few details about your project and we'll recommend the right option.</p>
 <div style="flex:1"></div>
-<div class="foot2"><span style="color:#fff;font-size:14px;font-weight:700">Connect on WhatsApp</span><a class="btn b-wa" style="min-height:44px" data-quote="Help choosing a service" data-wa="Hello Flying Frames, I need help choosing the right service for my project." href="#">Ask us</a></div>
+<div class="foot2"><span style="color:#fff;font-size:14px;font-weight:700">Connect on WhatsApp</span><a class="btn b-wa" style="min-height:44px" data-quote="Help choosing a service" data-wa="Hi Flying Frames, I visited your website and have a query." href="#">Ask us</a></div>
 </article>'''
 
 def build_home():
@@ -264,7 +264,7 @@ def build_services():
 <section class="band">
 <div class="wrap">
 {rows}
-<div class="helper2 box" style="margin-top:16px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;border-style:dashed;background:transparent"><div><h2 style="margin:0 0 4px">Need something else?</h2><p style="margin:0;color:var(--mute)">Events, campuses, hotels and more. Tell us what you have in mind.</p></div><a class="btn b-wa" data-wa="Hello Flying Frames, I'd like to discuss a drone shoot." href="#">Ask on WhatsApp</a></div>
+<div class="helper2 box" style="margin-top:16px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;border-style:dashed;background:transparent"><div><h2 style="margin:0 0 4px">Need something else?</h2><p style="margin:0;color:var(--mute)">Events, campuses, hotels and more. Tell us what you have in mind.</p></div><a class="btn b-wa" data-wa="Hi Flying Frames, I visited your website and have a query." href="#">Ask on WhatsApp</a></div>
 </div>
 </section>
 '''
@@ -392,7 +392,7 @@ upd();
 '''
     desc = f"Flying Frames {s['name']} service page: {plain(s['intro'])} Lists what you get and lets the visitor pick an option, then ask for a quote for it on WhatsApp, or call or email. Simple dark design with yellow accents."
     page = head(f"{s['name']} | Flying Frames", desc, OPT_CSS)
-    page += header('Services') + body + contact(f"Hello Flying Frames, I have a question about {s['name']}.", q="Have a question?", a="Let's talk.") + footer(js)
+    page += header('Services') + body + contact(f"Hi Flying Frames, I visited your website and have a query.", q="Have a question?", a="Let's talk.") + footer(js)
     (ROOT / f"{s['slug']}.html").write_text(page)
 
 BUILT |= {s['slug'] + '.html' for s in SERVICES}

@@ -89,5 +89,5 @@ if (YT_KEY) {{
 </section>
 """
     page = head('About Us | Flying Frames', "About Flying Frames, a Hyderabad drone videography and aerial content platform started in 2023 by an IT professional and DGCA-licensed drone pilot.", AB_CSS)
-    page += header('About Us') + body + contact("Hello Flying Frames, I'd like to get in touch.", q="Reach out", a="to us.") + footer(js)
+    page += header('About Us') + body + contact("Hi Flying Frames, I visited your website and have a query.", q="Reach out", a="to us.") + footer(js)
     (ROOT / 'about.html').write_text(page)

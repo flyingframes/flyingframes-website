@@ -194,7 +194,7 @@ apply();
 {player(p) if p.get('video') else (f'<div class="cover img hero"><img src="{esc(imgv(p))}" alt=""></div>' if p.get('image') else '<div style="height:24px"></div>')}
 {facts(p)}
 {content}
-<div class="endbox"><b>Need aerial shots of your project?</b><a class="btn b-y" href="#contact" data-quote="Drone shoot" data-wa="Hello Flying Frames, I'd like to discuss a drone shoot.">Get a quote</a></div>
+<div class="endbox"><b>Need aerial shots of your project?</b><a class="btn b-y" href="#contact" data-quote="Drone shoot" data-wa="Hi Flying Frames, I visited your website and have a query.">Get a quote</a></div>
 </article>
 {f'<h2 class="h2" style="font-size:24px;margin-top:56px">More posts</h2><div class="pgrid">{relh}</div>' if rel else ''}
 </div>

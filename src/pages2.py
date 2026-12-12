@@ -268,7 +268,7 @@ def build_content():
 </dialog>
 '''
     page = head('Videos | Flying Frames', 'The Flying Frames content page: a grid of the channel\'s YouTube videos and Shorts that open in a pop-up player, a sponsor strip and YouTube and Instagram cards. Dark design with yellow accents.', VID_CSS + SOC_CSS + SPON_CSS)
-    page += header('Videos') + body + contact("Hello Flying Frames, I have a question.", q="Have a question?", a="Let's talk.") + footer(GRID_JS.replace('__CH__', UPLOADS[2:]))
+    page += header('Videos') + body + contact("Hi Flying Frames, I visited your website and have a query.", q="Have a question?", a="Let's talk.") + footer(GRID_JS.replace('__CH__', UPLOADS[2:]))
     (ROOT / 'content.html').write_text(page)
 
 SP_CSS = """<style>
@@ -368,5 +368,5 @@ upd();
 </section>
 """
     page = head('Sponsor a video | Flying Frames', 'Page for brands, builders and channel partners who want to sponsor a Flying Frames video. Visitors pick a format, a brand mention in a YouTube long-form video or in an Instagram Reel, shown as two illustrated cards, see a starting price and get a quote on WhatsApp. It explains why to sponsor before the options. Dark design with yellow accents.', SP_CSS)
-    page += header() + body + contact("Hello Flying Frames, I have a question about sponsorship.", q="Have a question?", a="Let's talk.") + footer(js)
+    page += header() + body + contact("Hi Flying Frames, I visited your website and have a query.about sponsorship.", q="Have a question?", a="Let's talk.") + footer(js)
     (ROOT / 'sponsor.html').write_text(page)
