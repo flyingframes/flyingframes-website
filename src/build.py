@@ -106,6 +106,7 @@ SERVICES = [
   intro="Explore a collection of ready-to-use 4K aerial clips featuring Hyderabad's skyline, roads, flyovers, lakes and more.",
   adv=[('Quality Footage', 'Professionally captured 4K aerial videos.', 'spark'), ('Hyderabad Focus', 'Footage from key locations and growing areas across the city.', 'pin'), ('Affordable Licensing', 'Get the clips you need, starting at ₹199.', 'check')],
   soon_box=('Coming soon', 'Our aerial footage library is launching soon. Stay tuned for updates.'),
+  soon_cta=('Our footage library is coming soon', 'Get notified as soon as the clips are available.'),
   who=['Agencies and brands', 'News and media', 'Content creators'],
   inc_title="How it helps you",
   includes=['Skip the shoot: no drone, no permissions, no waiting', 'Ready in minutes: download and use straight away', 'Affordable: clips from ₹199'],
@@ -438,7 +439,10 @@ upd();
 '''
     desc = f"Flying Frames {s['name']} service page: {plain(s['intro'])} Lists what you get and lets the visitor pick an option, then ask for a quote for it on WhatsApp, or call or email. Simple dark design with yellow accents."
     page = head(f"{s['name']} | Flying Frames", desc, OPT_CSS)
-    endcta = (f'''<section class="reach scta" id="contact"><div class="wrap"><h2>{esc(s["cta"][0])}</h2><p>{esc(s["cta"][1])}</p><div class="sctab"><a class="btn b-y" href="#" data-quote="{name}" data-wa="Hi Flying Frames, I visited your website and would like a quote for {name}.">Get a Quote</a><a class="btn b-o" href="tel:+916204722241"><svg class="i" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Call Us</a></div></div></section>''') if s.get("cta") else contact(f"Hi Flying Frames, I visited your website and have a query.", q="Have a question?", a="Let's talk.")
+    if s.get('soon_cta'):
+        endcta = f'''<section class="reach scta" id="contact"><div class="wrap"><h2>{esc(s["soon_cta"][0])}</h2><p>{esc(s["soon_cta"][1])}</p><div class="sctab"><a class="btn b-y" href="#" data-wa="Hi Flying Frames, please notify me when {name} is available.">Get Notified</a><a class="btn b-o" href="tel:+916204722241"><svg class="i" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Call Us</a></div></div></section>'''
+    else:
+     endcta = (f'''<section class="reach scta" id="contact"><div class="wrap"><h2>{esc(s["cta"][0])}</h2><p>{esc(s["cta"][1])}</p><div class="sctab"><a class="btn b-y" href="#" data-quote="{name}" data-wa="Hi Flying Frames, I visited your website and would like a quote for {name}.">Get a Quote</a><a class="btn b-o" href="tel:+916204722241"><svg class="i" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Call Us</a></div></div></section>''') if s.get("cta") else contact(f"Hi Flying Frames, I visited your website and have a query.", q="Have a question?", a="Let's talk.")
     page += header('Services') + body + endcta + footer('' if s.get('soon_box') else js)
     (ROOT / f"{s['slug']}.html").write_text(page)
 
