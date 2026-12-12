@@ -179,7 +179,7 @@ VID_CSS = """<style>
 .vinfo a{flex:none;color:var(--y);font-weight:600;font-size:14px;text-decoration:none;white-space:nowrap}
 .vx{position:absolute;top:-48px;right:0;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:#fff;display:grid;place-items:center;cursor:pointer}
 @media(max-width:700px){.endc{grid-template-columns:minmax(0,1fr)}.vinfo{flex-direction:column;gap:6px}}
-.vhead{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:0 0 22px}
+.vhead{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:0 0 22px}.vhl{display:flex;align-items:center;gap:16px;flex-wrap:wrap}.rvbtn{min-height:42px;padding:0 16px;font-size:15px;gap:8px;border:0;cursor:pointer}
 .vtabs{display:inline-flex;padding:4px;border:1px solid var(--line);border-radius:99px;background:var(--panel)}
 .vtabs button{border:0;background:none;color:var(--mute);font:600 14px Inter,sans-serif;padding:8px 18px;border-radius:99px;cursor:pointer}
 .vtabs button.on{background:var(--y);color:#111}
@@ -230,7 +230,7 @@ PLAY = '<span class="pb"><svg viewBox="0 0 24 24"><path d="M7 5v14l12-7z"/></svg
 def build_content():
     main = f'''<div class="player"><button class="facade" type="button" data-title="Latest Flying Frames videos" data-yt="https://www.youtube.com/@flyingframeshyd/videos" data-src="https://www.youtube-nocookie.com/embed/videoseries?list={UPLOADS}&autoplay=1&rel=0">{PLAY}<span class="t">Watch our latest videos</span></button></div>'''
     grid = '''<div id="allv" hidden>
-<div class="vhead"><h2 class="h2" style="font-size:clamp(22px,2.4vw,28px);margin:0">Latest videos</h2><div class="vtabs" id="vtabs" role="tablist"><button type="button" class="on" data-pl="UULF">Videos</button><button type="button" data-pl="UUSH">Shorts</button></div></div>
+<div class="vhead"><div class="vhl"><h2 class="h2" style="font-size:clamp(22px,2.4vw,28px);margin:0">Latest videos</h2><button type="button" class="btn b-y rvbtn" data-rv><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M12 9v6M9 12h6"/></svg>Request a video</button></div><div class="vtabs" id="vtabs" role="tablist"><button type="button" class="on" data-pl="UULF">Videos</button><button type="button" data-pl="UUSH">Shorts</button></div></div>
 <div class="vgrid2" id="vgrid"></div>
 <div class="vpager" id="vpager" hidden><button type="button" class="more" id="vprev">← Previous</button><span id="vpage">Page 1</span><button type="button" class="more" id="vnext">Next →</button></div>
 </div>'''

@@ -120,3 +120,49 @@ document.addEventListener('click', e => {
   if (b) { b.setAttribute('aria-pressed', root.dataset.theme === 'light'); b.addEventListener('click', () => set(root.dataset.theme === 'light' ? 'dark' : 'light')); }
   document.querySelectorAll('[data-theme-set]').forEach(x => { x.setAttribute('aria-pressed', x.dataset.themeSet === root.dataset.theme); x.addEventListener('click', () => set(x.dataset.themeSet)); });
 })();
+
+/* Request a video (Videos page): viewers suggest a project or area to cover on YouTube */
+(function () {
+  const btns = document.querySelectorAll('[data-rv]'); if (!btns.length) return;
+  const RV_ENDPOINT = 'https://formsubmit.co/ajax/1a6d4156d6aa1c7b1f8c5a95147db2c1';
+  const d = document.createElement('dialog');
+  d.className = 'qd'; d.setAttribute('aria-labelledby', 'rvt');
+  d.innerHTML = `<div class="qbox">
+<button class="qx" type="button" aria-label="Close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+<div id="rvmain"><h2 id="rvt">Request a video</h2><p class="rvsub">Tell us which project or area you'd like us to cover on YouTube.</p>
+<form class="qf" id="rvform" novalidate>
+<label for="rvname">Name <i class="opt">(optional)</i></label><input id="rvname" autocomplete="name" placeholder="Your name">
+<label for="rvphone">Phone number</label><input id="rvphone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Your mobile number" required>
+<label for="rvproj">Which project or area should we cover?</label><textarea id="rvproj" rows="3" placeholder="e.g. My Home Apas, Kokapet or Neopolis layout"></textarea>
+<p class="err" id="rverr" role="alert"></p>
+<button class="btn b-y" type="submit">Send request</button>
+</form></div>
+<div id="rvok" hidden><h2>Thanks!</h2><p class="rvsub">We've received your request. Keep watching our channel for new videos.</p></div>
+</div>`;
+  document.body.appendChild(d);
+  const q = id => d.querySelector('#' + id);
+  const close = () => d.close ? d.close() : d.removeAttribute('open');
+  d.querySelector('.qx').addEventListener('click', close);
+  d.addEventListener('click', e => { if (e.target === d) close(); });
+  btns.forEach(b => b.addEventListener('click', () => {
+    q('rvmain').hidden = false; q('rvok').hidden = true; q('rverr').textContent = '';
+    if (d.showModal) d.showModal(); else d.setAttribute('open', '');
+    track('video_request_open');
+  }));
+  q('rvform').addEventListener('submit', async e => {
+    e.preventDefault();
+    const name = q('rvname').value.trim(), phone = q('rvphone').value.replace(/[^\d+]/g, ''), proj = q('rvproj').value.trim();
+    if (phone.replace(/\D/g, '').length < 10) { q('rverr').textContent = 'Enter a valid mobile number.'; q('rvphone').focus(); return; }
+    const btn = q('rvform').querySelector('button'); btn.disabled = true; btn.textContent = 'Sending…';
+    try {
+      const send = fetch(RV_ENDPOINT, { keepalive: true, method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify({ _subject: 'New video request', _template: 'table', _captcha: 'false', name: name || '(not given)', phone, project: proj || '(not given)', page: location.href, time: new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }) }) })
+        .then(async r => { const x = await r.json().catch(() => ({})); if (!r.ok || String(x.success) === 'false') throw new Error('send'); return 'ok'; });
+      const res = await Promise.race([send, new Promise(ok => setTimeout(() => ok('slow'), 1000))]);
+      if (res === 'slow') send.catch(() => {});
+      q('rvmain').hidden = true; q('rvok').hidden = false; q('rvform').reset();
+      track('video_request', { project: proj.slice(0, 90) });
+    } catch (err) {
+      q('rverr').textContent = "Couldn't send. Please try again or WhatsApp us.";
+    } finally { btn.disabled = false; btn.textContent = 'Send request'; }
+  });
+})();

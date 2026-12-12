@@ -371,3 +371,8 @@ html[data-theme=light] #services .card{background:#fff}
 html[data-theme=light] :is(#content,#services,.wsec) .kick{background:#FFF3CC;border-color:#F1D27A;color:#7A4E00}
 html[data-theme=light] :is(#content,#services,.wsec) .kick::before{background:#E0A800}
 #content .h2,#services .h2,.wsec .h2{font-size:clamp(30px,3.4vw,42px)}
+.rvsub{color:var(--mute);margin:0 44px 18px 0;font-size:15px}.qf .opt{all:unset;font-style:normal;opacity:.7}
+.qf textarea{width:100%;padding:12px 14px;border-radius:10px;border:1px solid #3a4048;background:var(--bg);color:var(--ink);font:16px Inter,sans-serif;resize:vertical;margin-bottom:12px}
+.qf textarea:focus{outline:2px solid var(--y);outline-offset:1px;border-color:transparent}
+#rvform input{margin-bottom:12px}
+html[data-theme=light] .qf textarea{border-color:#D3CDBF;background:#fff;color:#121417}
