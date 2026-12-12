@@ -322,3 +322,13 @@ html[data-theme=light] .hub .core img{filter:brightness(0)}
 @media(max-width:520px){.fsoc .fph{flex-basis:100%;margin-left:0;padding-left:0;border-left:0;min-height:0;margin-top:6px}}
 .hero .wrap p{max-width:68ch}
 @media(max-width:520px){.hero .badge{font-size:12.5px;gap:6px;padding:5px 12px 5px 7px;white-space:nowrap;max-width:100%}.hero .badge svg{width:16px;height:16px}}
+/* service cards: rows line up across each row of cards */
+@supports (grid-template-rows:subgrid){
+.sgrid{row-gap:16px}
+.sgrid>.card{display:grid;grid-row:span 6;grid-template-rows:subgrid;row-gap:12px;align-content:start}
+.sgrid>.card>ul{grid-row:span 2;grid-template-rows:subgrid;row-gap:8px;align-content:start}
+.sgrid>.card>ul>li{align-self:start}
+.sgrid>.card.help>div:not(.foot2){grid-row:span 2}
+.sgrid>.card>.foot2{align-self:end}
+.sgrid>.card>p{align-self:stretch}
+}
