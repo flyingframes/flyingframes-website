@@ -2,7 +2,7 @@
 
 VIEWS = [
     dict(slug='view-1', title='Towers rising, from above', place='Hyderabad',
-         image='assets/360/view-1.jpg?v=2', image_small='assets/360/view-1-4k.jpg', thumb='assets/360/view-1-thumb.jpg'),
+         image='assets/360/view-1.pano', image_small='assets/360/view-1-4k.pano', thumb='assets/360/view-1-thumb.jpg'),
 ]
 
 V360_CSS = '''<style>
@@ -57,11 +57,14 @@ async function open(slug, push) {
   document.getElementById('v3t').textContent = v.title;
   document.getElementById('v3p').textContent = v.place;
   box.hidden = false; document.documentElement.classList.add('v3open');
-  hint.style.opacity = 1; setTimeout(() => hint.style.opacity = 0, 3500);
   if (push) try { history.replaceState(null, '', '#' + slug); } catch (e) {}
-  await loadLib();
+  hint.textContent = 'Loading full-resolution view…'; hint.style.opacity = 1;
+  const src = (MAXTEX >= 8192 && v.image_small) || !v.image_small ? v.image : v.image_small;
+  const [, blob] = await Promise.all([loadLib(), fetch(src).then(r => r.blob())]);
+  const url = URL.createObjectURL(new Blob([blob], { type: 'image/jpeg' }));
+  hint.textContent = 'Drag to look around'; setTimeout(() => hint.style.opacity = 0, 3500);
   if (viewer) { viewer.destroy(); viewer = null; }
-  viewer = pannellum.viewer('v3pano', { type: 'equirectangular', panorama: (MAXTEX >= 8192 && v.image_small) || !v.image_small ? v.image : v.image_small, autoLoad: true, autoRotate: -2, autoRotateInactivityDelay: 4000, hfov: innerWidth < innerHeight ? 65 : 110, minHfov: 60, maxHfov: 120, pitch: -8, showZoomCtrl: true, showFullscreenCtrl: false, compass: false, keyboardZoom: true, mouseZoom: true });
+  viewer = pannellum.viewer('v3pano', { type: 'equirectangular', panorama: url, autoLoad: true, autoRotate: -2, autoRotateInactivityDelay: 4000, hfov: innerWidth < innerHeight ? 65 : 110, minHfov: 60, maxHfov: 120, pitch: -8, showZoomCtrl: true, showFullscreenCtrl: false, compass: false, keyboardZoom: true, mouseZoom: true });
   if (typeof track === 'function') track('view_360', { view: slug });
 }
 function close() {
