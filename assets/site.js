@@ -6,7 +6,21 @@ window.FF_YT_KEY = 'AIzaSyDyNHyQyz3AsQ8FMThDeL8lgNMOihDwRaY';
 /* Callback requests are emailed to Flying Frames via FormSubmit (first live submission sends a one-time activation email). */
 const FORM_ENDPOINT = 'https://formsubmit.co/ajax/1a6d4156d6aa1c7b1f8c5a95147db2c1';
 /* Google Analytics events (only fire when the GA tag is on the page) */
-function track(name, params) { try { if (window.gtag) window.gtag('event', name, params || {}); } catch (e) {} }
+/* Own website stats (flyingframes.in/stats): page views and clicks, sent to /api/hit.php. Skipped on the owner's devices. */
+const FF_ME = (() => { try { return localStorage.getItem('ff-me') === '1' || /(^|; )ff_me=1/.test(document.cookie); } catch (e) { return false; } })();
+function hit(k, n, x) {
+  if (FF_ME || location.protocol !== 'https:') return;
+  try {
+    const q = new URLSearchParams(location.search);
+    const b = JSON.stringify({ k, n: n || '', x: (x || '').slice(0, 120), p: location.pathname, r: k === 'pv' ? document.referrer : '', u: q.get('utm_source') || '' });
+    if (!(navigator.sendBeacon && navigator.sendBeacon('/api/hit.php', new Blob([b], { type: 'text/plain' })))) fetch('/api/hit.php', { method: 'POST', body: b, keepalive: true });
+  } catch (e) {}
+}
+hit('pv', '', document.title);
+function track(name, params) {
+  try { if (window.gtag) window.gtag('event', name, params || {}); } catch (e) {}
+  if (name !== 'theme_switch') { const p = params || {}; hit('ev', name, String(p.network || p.service || p.project || p.method || '')); }
+}
 const wa = t => 'https://wa.me/' + WA + '?text=' + encodeURIComponent(t);
 window.ffWa = wa;
 document.querySelectorAll('[data-wa]:not([data-quote])').forEach(a => { a.href = wa(a.dataset.wa); });

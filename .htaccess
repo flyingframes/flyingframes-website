@@ -17,6 +17,7 @@ RewriteRule ^(wp-admin|wp-login\.php|wp-content|feed|category|tag|author)(/.*)?$
 RewriteRule ^index\.php$ / [L,R=301]
 # Short link that opens the Request a video form
 RewriteRule ^request-video$ /content#request-video [NE,L,R=302]
+RewriteRule ^stats$ /api/stats.php [L,QSA]
 
 # Clean URLs: /about.html -> /about and /index.html -> /
 RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
