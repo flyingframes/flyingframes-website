@@ -22,12 +22,12 @@ AB_CSS = """<style>
 .st:hover .sti{transform:scale(1.08)}
 .sti svg{width:22px;height:22px}
 .sti.yt{background:var(--yt)}.sti.ig{background:linear-gradient(45deg,#f9a825,#e1306c 50%,#833ab4)}
-.st b{display:block;font:800 clamp(26px,2.6vw,34px)/1.1 Montserrat,sans-serif;color:#fff}
+.st b{display:block;font:800 clamp(24px,2.2vw,30px)/1.1 Montserrat,sans-serif;color:#fff}
 .st b span{font:inherit;color:inherit}
 .st small{display:block;margin-top:4px;color:var(--mute);font-size:14px;white-space:nowrap}
 .wf{margin-top:clamp(56px,8vw,96px)}
 .wfh{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 24px}
-.wfh h2{margin:0;font-size:clamp(26px,3vw,36px)}.wfh h2 span{color:var(--y)}
+.wfh h2{margin:0;font-size:clamp(24px,2.6vw,30px)}.wfh h2 span{color:var(--y)}
 .wfg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:24px}
 .wfc{display:flex;flex-direction:column;align-items:flex-start;gap:16px;padding:22px 20px;border:1px solid var(--line);border-radius:18px;background:var(--panel);transition:border-color .25s,transform .25s,background .25s}
 .wfc:hover{border-color:rgba(255,199,44,.55);transform:translateY(-3px);background:linear-gradient(160deg,rgba(255,199,44,.08),var(--panel) 60%)}

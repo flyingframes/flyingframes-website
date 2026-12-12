@@ -34,6 +34,7 @@ LD = {
  'sameAs': ['https://www.youtube.com/@flyingframeshyd', 'https://www.instagram.com/flyingframeshyd', 'https://x.com/flyingframeshyd'],
 }
 
+OG_IMG = {'blog-' + _p['slug'] + '.html': _p['image'] for _p in POSTS if _p.get('image')}
 def _seo_page(fn, title, desc):
     p = ROOT / fn
     h = p.read_text()
@@ -44,7 +45,7 @@ def _seo_page(fn, title, desc):
     extra = (f'<link rel="canonical" href="{url}">\n<meta name="theme-color" content="#0b0d10">\n'
              f'<meta property="og:type" content="website">\n<meta property="og:site_name" content="Flying Frames">\n'
              f'<meta property="og:title" content="{t}">\n<meta property="og:description" content="{d}">\n'
-             f'<meta property="og:url" content="{url}">\n<meta property="og:image" content="{SITE}/assets/og.png">\n'
+             f'<meta property="og:url" content="{url}">\n<meta property="og:image" content="{SITE}/{OG_IMG.get(fn, "assets/og.png")}">\n'
              f'<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
              f'<meta name="twitter:card" content="summary_large_image">\n<link rel="apple-touch-icon" href="assets/favicon.png">\n')
     if fn == 'index.html':

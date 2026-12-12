@@ -297,7 +297,7 @@ OPT_CSS = """<style>
 .chooser{position:sticky;top:96px}
 .chooser .pr{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;padding-bottom:18px;margin-bottom:18px;border-bottom:1px solid var(--line);color:var(--mute);font-size:14px}
 .chooser .pr b{color:var(--y);font:800 28px Montserrat,sans-serif}.chooser .pr small{font-size:14px}
-.sh{display:flex;align-items:center;gap:16px}.sh .ic{width:56px;height:56px;border-radius:14px}.sh .ic svg{width:28px;height:28px}.sh h1{margin:0;font-size:clamp(30px,3.6vw,46px);line-height:1.1}
+.sh{display:flex;align-items:center;gap:16px}.sh .ic{width:56px;height:56px;border-radius:14px}.sh .ic svg{width:28px;height:28px}.sh h1{margin:0;font-size:clamp(28px,3vw,38px);line-height:1.1}
 .svc .lead{margin:0}
 .sh{margin-top:20px;flex-wrap:wrap}
 .soonb{font:700 12px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:6px 12px;border-radius:99px;background:rgba(255,199,44,.12);color:var(--y);border:1px solid rgba(255,199,44,.4)}

@@ -273,7 +273,7 @@ def build_content():
 
 SP_CSS = """<style>
 .sp{max-width:980px;margin:0 auto;text-align:center}
-.sp h1{font-size:clamp(34px,5vw,58px);font-weight:800}
+.sp h1{font-size:clamp(30px,4.2vw,48px);font-weight:800}
 .sp h1 span{color:var(--y)}
 .sp .lead{margin:14px auto 0}
 .plats{display:flex;justify-content:center;gap:10px;margin-top:22px}

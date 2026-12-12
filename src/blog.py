@@ -12,7 +12,7 @@ CAT_TINT = {'News': '#221a2a', 'Real Estate': '#16222a', 'Featured Projects': '#
 # Each post: slug, cat, date, read, title, excerpt, body [(tag, text)], optional video (YouTube ID) and facts [(label, value)].
 # 'sample': True marks placeholder posts used only to preview the design.
 POSTS = [
- dict(slug='apple-kukatpally-first-apple-store-hyderabad', cat='News', date='12 Dec 2026', read='2 min',
+ dict(slug='apple-kukatpally-first-apple-store-hyderabad', cat='News', date='12 Dec 2026', read='2 min', image='assets/blog/apple-kukatpally-first-apple-store-hyderabad.jpg',
   title='Apple Kukatpally: Hyderabad gets its first Apple Store',
   excerpt="Apple's seventh store in India is now open at Lake Shore-Y Junction Mall in Kukatpally, its first in Hyderabad.",
   body=[('p', "Hyderabad now has an official Apple Store. Apple Kukatpally opened to customers on Thursday, 10 December 2026, at 5 pm, inside Lake Shore-Y Junction Mall in Kukatpally."),
@@ -27,7 +27,7 @@ POSTS = [
         ('h2', 'Why it matters for the area'),
         ('p', "Until now, people in Hyderabad had to travel to another city to visit an Apple Store. The new store adds another big-brand draw to the Kukatpally and KPHB stretch, which is already one of the busiest retail and residential areas in the west of the city. Hyderabad is also home to Apple's research and development team and its retail customer care operations."),
         ('src', 'Sources: Apple announcement, as reported by Business Today, Deccan Herald and Digit.')]),
- dict(slug='my-home-sayuk-tellapur-project-overview', cat='Featured Projects', date='12 Dec 2026', read='2 min',
+ dict(slug='my-home-sayuk-tellapur-project-overview', cat='Featured Projects', date='12 Dec 2026', read='2 min', image='assets/blog/my-home-sayuk-tellapur-project-overview.jpg',
   title='My Home Sayuk, Tellapur: project overview',
   excerpt='12 towers, G+39 floors and 3,780 homes on 25.37 acres along the Gopanpally to Tellapur road.',
   facts=[('Location', 'Tellapur'), ('Land area', '25.37 acres'), ('Towers', '12'), ('Floors', 'G+39'), ('Units', '3,780'), ('Configurations', '2, 2.5, 3 BHK')],
@@ -97,7 +97,7 @@ BLOG_CSS = '''<style>
 @media(max-width:900px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.feat{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:560px){.pgrid{grid-template-columns:minmax(0,1fr)}}
 .art2{max-width:720px;margin:0 auto}
-.art2 h1{font-size:clamp(30px,4.2vw,46px);font-weight:800;margin:6px 0 10px}
+.art2 h1{font-size:clamp(28px,3.4vw,38px);font-weight:800;margin:6px 0 10px}
 .art2 .cover{margin:24px 0 28px}
 .art2 .cover svg{width:72px;height:72px}
 .art2 p{font-size:17px;line-height:1.75;color:#dcdfe3;margin:0 0 18px}
