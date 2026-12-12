@@ -1,0 +1,51 @@
+<style>
+.hero{position:relative;min-height:min(84svh,740px);display:grid;align-items:center;overflow:hidden;background:#0b0d10}
+.hero>svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{position:relative;width:100%;padding-block:clamp(56px,9vh,96px) clamp(170px,26vh,250px)}
+.hero h1{font-size:clamp(36px,5.4vw,64px);font-weight:800;max-width:13ch}
+.hero h1 span{color:var(--y)}
+.hero p{color:#d9dce1;font-size:clamp(16px,1.5vw,19px);max-width:50ch;margin:20px 0 30px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.hcta{align-items:center;gap:20px}
+.hsoc{display:flex;align-items:center;gap:10px;padding-left:20px;border-left:1px solid rgba(255,255,255,.18)}
+.hsoc span{font-size:14px;color:#c9ccd1;margin-right:4px}
+.hs{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);transition:background .2s,border-color .2s,color .2s}
+.hs svg{width:20px;height:20px}
+.hs.yt{color:#ff2a36}.hs.ig{color:#f0679a}.hs.x{color:#fff}
+.hs.yt:hover{background:var(--yt);border-color:var(--yt);color:#fff}.hs.ig:hover{background:linear-gradient(45deg,#f9a825,#e1306c 50%,#833ab4);border-color:transparent;color:#fff}.hs.x:hover{background:#fff;color:#000}
+.hs.yt:hover svg path{fill:var(--yt)}
+.soc{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;text-decoration:none;transition:transform .2s}
+.soc:hover{transform:translateY(-2px)}
+.soc svg{width:22px;height:22px}
+.badge{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:#d9dce1;margin-bottom:22px;padding:6px 14px 6px 8px;border:1px solid rgba(255,255,255,.14);border-radius:99px;background:rgba(11,13,16,.5)}
+.badge svg{color:var(--y);width:18px;height:18px}
+@media(max-width:700px){.hero .wrap{padding-bottom:210px}.hsoc{padding-left:0;border-left:0}}
+</style>
+<section class="hero" id="top" aria-label="Introduction">
+<!-- Showreel goes here later: <video src="assets/showreel.mp4" autoplay muted loop playsinline style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video> -->
+<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b0d10"/><stop offset=".45" stop-color="#121822"/><stop offset=".74" stop-color="#2a2418"/><stop offset=".86" stop-color="#4a3512"/><stop offset="1" stop-color="#0b0d10"/></linearGradient>
+<radialGradient id="sun" cx=".62" cy=".86" r=".45"><stop offset="0" stop-color="#ffc72c" stop-opacity=".55"/><stop offset=".35" stop-color="#ff9f1c" stop-opacity=".18"/><stop offset="1" stop-color="#ff9f1c" stop-opacity="0"/></radialGradient>
+<linearGradient id="near" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#151920"/><stop offset="1" stop-color="#0b0d10"/></linearGradient>
+</defs>
+<rect width="1600" height="900" fill="url(#sky)"/>
+<rect width="1600" height="900" fill="url(#sun)"/>
+<g id="far" fill="#232a35"></g>
+<g id="mid" fill="#181d25"></g>
+<g id="near" fill="url(#near)"></g>
+<g id="lights" fill="#ffc72c"></g>
+<rect y="860" width="1600" height="40" fill="#0b0d10"/>
+</svg>
+<div class="wrap">
+<span class="badge"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>DGCA-licensed drone pilot · Hyderabad</span>
+<h1>Hyderabad, seen <span>from above</span></h1>
+<p>Construction progress updates, promotional videos, property tours and aerial footage for builders, businesses and homeowners.</p>
+<div class="cta hcta"><a class="btn b-y" href="services.html" data-soon>Explore all services</a>
+<div class="hsoc" aria-label="Follow Flying Frames">
+<a class="soc" style="background:var(--yt)" href="https://www.youtube.com/@flyingframeshyd" aria-label="YouTube"><svg viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="#fff"/><path d="M10 9v6l5-3z" fill="#e1000f"/></svg></a>
+<a class="soc" style="background:linear-gradient(45deg,#f9a825,#e1306c 50%,#833ab4)" href="https://www.instagram.com/flyingframeshyd" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="#fff" stroke="none"/></svg></a>
+<a class="soc" style="background:#000;border:1px solid #3a3f47" href="https://x.com/flyingframeshyd" aria-label="X"><svg viewBox="0 0 24 24" fill="#fff"><path d="M17.8 3h3.1l-6.8 7.8L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg></a>
+</div></div>
+</div>
+</section>

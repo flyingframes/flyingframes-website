@@ -1,0 +1,7 @@
+dist/
+/*.html
+/sitemap.xml
+/robots.txt
+/.htaccess
+__pycache__/
+*.zip
