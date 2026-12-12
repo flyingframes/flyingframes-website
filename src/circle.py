@@ -28,6 +28,7 @@ CIRCLE_CSS = '''<style>
 .bf .lab{color:var(--y)}.bft{display:flex;flex-wrap:wrap;gap:8px}.bft span{padding:6px 14px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:#e6e8eb;font-size:14px}
 .lab{font:700 12px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
 .why2{margin:4px 0 4px;padding:14px 16px;border-radius:12px;background:rgba(255,199,44,.08);border:1px solid rgba(255,199,44,.3)}.why2 .lab{color:var(--y)}.wl2{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:9px}.wl2 li{display:flex;gap:10px;align-items:center;color:#fff;font-weight:600;font-size:15px}.wi2{color:var(--y);display:grid}.wi2 svg{width:20px;height:20px}
+.wl3 li{align-items:flex-start;font-weight:400;color:#d4d7dc;line-height:1.45}.wl3 li b{color:#fff;font-weight:700}.wl3 .wi2{margin-top:1px}
 .why2 p{margin:6px 0 0;color:#e6e8eb;font-size:15px}
 .why2+.row{border-top:0}
 .detail .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
@@ -62,10 +63,13 @@ def build_services():
         x, y = 39 * math.cos(ang), 39 * math.sin(ang)
         nodes += f'<button class="node" type="button" data-id="{s["slug"]}" aria-pressed="false" style="--px:{x:.1f}%;--py:{y:.1f}%"><span class="dot"><svg class="i" viewBox="0 0 24 24">{ICON[s["icon"]]}</svg></span><b>{esc(SHORT[s["slug"]])}</b></button>'
         chips = ''.join(f'<span>{esc(n)}</span>' for n, _, _ in s['options'])
-        why = (f'<div class="why2"><span class="lab">Why with us</span><ul class="wl2">' + ''.join(f'<li><span class="wi2">{why_svg(k)}</span>{esc(h)}</li>' for h, d, k in why_items(s["adv"])) + '</ul></div>') if s.get("adv") else ''
+        if s.get("cadv"):
+            why = '<div class="why2"><span class="lab">Why with us</span><ul class="wl2 wl3">' + ''.join(f'<li><span class="wi2">{why_svg(k)}</span><span><b>{esc(h)}</b> – {esc(d)}</span></li>' for h, d, k in s["cadv"]) + '</ul></div>'
+        else:
+            why = (f'<div class="why2"><span class="lab">Why with us</span><ul class="wl2">' + ''.join(f'<li><span class="wi2">{why_svg(k)}</span>{esc(h)}</li>' for h, d, k in why_items(s["adv"])) + '</ul></div>') if s.get("adv") else ''
         cards += f'''<article class="detail" id="d-{s["slug"]}" hidden>
 <div class="dh">{ic(s)}<h2>{esc(s["name"])}</h2></div>
-<p class="desc">{rich(s["intro"])}</p>
+<p class="desc">{rich(s.get("cintro", s["intro"]))}</p>
 <div class="row bf"><span class="lab">Best for</span><div class="bft">{''.join(f'<span>{esc(w)}</span>' for w in s["who"])}</div></div>
 {why}
 <div class="row bf"><span class="lab">Options</span><div class="ochips bft">{chips}</div></div>
