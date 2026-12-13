@@ -58,7 +58,7 @@ dlg.innerHTML = `<div class="qbox">
 <div id="qmain">
 <form class="qf" id="qform" novalidate>
 <label for="qname">Name <i>(optional)</i></label><input id="qname" name="name" autocomplete="name" placeholder="Your name">
-<label for="qphone">Mobile number</label><div class="qtel"><span>+91</span><input id="qphone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Your mobile number" required aria-required="true"></div>
+<label for="qphone">Mobile number</label><input id="qphone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Your mobile number" required aria-required="true">
 <p class="err" id="qerr" role="alert"></p>
 <button class="btn b-y" type="submit">Request a callback</button>
 <p class="qpriv">By requesting a callback you agree to our <a href="/privacy">Privacy Policy</a>.</p>
@@ -90,7 +90,7 @@ dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
 ['qname', 'qphone'].forEach(id => $(id).addEventListener('input', () => { $('qerr').textContent = ''; }));
 $('qform').addEventListener('submit', async e => {
   e.preventDefault();
-  const name = $('qname').value.trim(), raw = $('qphone').value.replace(/[^\d+]/g, ''), phone = /^\d{10}$/.test(raw) ? '+91' + raw : raw;
+  const name = $('qname').value.trim(), phone = $('qphone').value.replace(/[^\d+]/g, '');
   const digits = phone.replace(/\D/g, '');
   if (digits.length < 10) { $('qerr').textContent = 'Enter a valid mobile number.'; $('qphone').focus(); return; }
   const btn = $('qform').querySelector('button'); btn.disabled = true; btn.textContent = 'Sending…';
@@ -146,7 +146,7 @@ document.addEventListener('click', e => {
 <div id="rvmain"><h2 id="rvt">Request a video on YouTube</h2><p class="rvsub">Tell us a project, area or idea you'd like to see in our next video.</p>
 <form class="qf" id="rvform" novalidate>
 <label for="rvname">Name <i>(optional)</i></label><input id="rvname" autocomplete="name" placeholder="Your name">
-<label for="rvphone">Mobile number</label><div class="qtel"><span>+91</span><input id="rvphone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Your mobile number" required></div>
+<label for="rvphone">Mobile number</label><input id="rvphone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Your mobile number" required>
 <label for="rvproj">Which project or area should we cover?</label><textarea id="rvproj" rows="3" placeholder="e.g. My Home Apas, Kokapet or Neopolis"></textarea>
 <p class="err" id="rverr" role="alert"></p>
 <button class="btn b-y" type="submit">Submit request</button>
