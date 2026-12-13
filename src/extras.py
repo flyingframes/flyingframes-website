@@ -34,7 +34,7 @@ EXTRA_CSS = '''<style>
 .xf .btn{grid-column:1/-1;min-height:54px;justify-content:center;font-size:17px;border:0;cursor:pointer}
 .xok{text-align:center;padding:16px 0 6px}.xok[hidden]{display:none}
 .xok .okic{width:64px;height:64px;margin:0 auto 16px;border-radius:50%;display:grid;place-items:center;background:var(--yf,#ffc72c);color:#111;box-shadow:0 0 0 10px rgba(255,199,44,.18)}
-.xok .okic svg{width:30px;height:30px}.xok h2{margin:0 0 8px;font-size:24px}.xok p{color:var(--mute);margin:0 0 18px}
+.xok .okic svg{width:30px;height:30px}.xok h2{margin:0 0 8px;font-size:24px}.xok p{color:var(--mute);margin:0 0 10px}
 .xok button{background:none;border:0;color:var(--y);font:600 15px Inter,sans-serif;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
 html[data-theme=light] .xf input,html[data-theme=light] .xf select{border-color:#D3CDBF;background-color:#fff;color:#121417}
 @media(max-width:620px){.xf{grid-template-columns:minmax(0,1fr)}.seg{display:flex}.seg button{flex:1;padding:0 10px}}
@@ -128,7 +128,7 @@ def build_buysell():
             + '<div class="unit pre"><label for="s_price">Expected price</label><input id="s_price" name="s_price" type="text" placeholder="e.g. 1.6 Cr"><b>₹</b></div>'
             + '<p class="err" role="alert"></p><button class="btn b-y" type="submit">Submit</button>'
             + '<a class="bswa" href="#" target="_blank" rel="noopener" data-bswa="sell"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.2 5.1 5.1 0 0 0 1 2.7 11.6 11.6 0 0 0 4.5 3.9c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3z"/></svg>Chat on WhatsApp</a></form>')
-    ok = lambda k: f'<div class="xok" id="ok{k}" hidden><div class="okic">{TICK_SVG}</div><h2>Request received!</h2><p>We\'ve got your details and will get in touch soon.</p><button type="button" data-again="{k}">Submit another</button></div>'
+    ok = lambda k: f'<div class="xok" id="ok{k}" hidden><div class="okic">{TICK_SVG}</div><h2>Request received!</h2><p>We\'ve got your details and will get in touch soon.</p></div>'
     body = f'''<section class="phead bsh" style="padding-block:clamp(32px,5vw,64px)">
 <div class="wrap xwrap">
 <span class="badge2"><i></i>Buy &amp; Sell</span>
