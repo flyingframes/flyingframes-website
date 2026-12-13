@@ -24,10 +24,12 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
       $cfg['from'] = filter_var($from, FILTER_VALIDATE_EMAIL) ? $from : '';
       $cfg['hour'] = max(0, min(23, (int)($_POST['hour'] ?? 8)));
       $cfg['on'] = !empty($_POST['on']);
+      $pw = (string)($_POST['pass'] ?? '');
+      if ($pw !== '') $cfg['pass'] = $pw;
       $msg = ff_save_settings($cfg) ? 'Settings saved.' : 'Could not save settings.';
       if ($to !== '' && !$cfg['to']) $msg = 'That report email address does not look right.';
     } elseif (isset($_POST['test'])) {
-      $msg = ff_send_report([date('Y-m-d')], 'Test: today so far, ' . date('D j M Y')) ? 'Test email sent. Check your inbox (and spam folder) in a minute.' : 'Could not send. Save a valid report email first.';
+      $e = ''; $msg = ff_send_report([date('Y-m-d')], 'Test: today so far, ' . date('D j M Y'), $e) ? 'Test email sent. Check your inbox (and spam folder) in a minute.' : 'Not sent: ' . $e;
     }
   }
 }
@@ -57,7 +59,7 @@ body{margin:0;background:#f1f1ef;font-family:Arial,sans-serif;color:#111}
 .box{max-width:620px;margin:14px auto 30px;padding:20px 22px;background:#fff;border-radius:14px;font-size:14px}
 .box h3{margin:0 0 12px;font-size:15px}
 .box label{display:block;margin:10px 0 4px;color:#555;font-size:13px}
-.box input[type=email],.box select{width:100%;box-sizing:border-box;padding:10px;border:1px solid #ccc;border-radius:8px;font-size:14px}
+.box input[type=email],.box input[type=password],.box select{width:100%;box-sizing:border-box;padding:10px;border:1px solid #ccc;border-radius:8px;font-size:14px}
 .box .row{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
 .box button{padding:10px 16px;border:0;border-radius:8px;background:#111;color:#fff;font-weight:700;cursor:pointer}
 .box button.alt{background:#FFC72C;color:#111}
@@ -71,6 +73,8 @@ body{margin:0;background:#f1f1ef;font-family:Arial,sans-serif;color:#111}
   <h3>Daily email</h3>
   <label>Send the report to</label><input type="email" name="to" value="<?= ff_esc($cfg['to']) ?>" placeholder="you@example.com">
   <label>Send from (a mailbox on flyingframes.in)</label><input type="email" name="from" value="<?= ff_esc($cfg['from']) ?>" placeholder="name@flyingframes.in">
+  <label>Password of that mailbox <span style="color:#999">(saved privately on your server, never shown)</span></label><input type="password" name="pass" autocomplete="new-password" placeholder="<?= !empty($cfg['pass']) ? 'Saved. Leave blank to keep it' : 'Mailbox password' ?>">
+
   <label>Time (India time)</label><select name="hour"><?php for ($h = 0; $h < 24; $h++) echo '<option value="' . $h . '"' . ($h == $cfg['hour'] ? ' selected' : '') . '>' . date('g A', mktime($h, 0, 0)) . '</option>'; ?></select>
   <label><input type="checkbox" name="on" value="1" <?= !empty($cfg['on']) ? 'checked' : '' ?>> Send the email every day</label>
   <div class="row"><button name="save" value="1">Save</button><button class="alt" name="test" value="1">Send test email</button></div>

@@ -194,14 +194,34 @@ function ff_report_html($dates, $label, $withLink = true) {
   return $h;
 }
 
-function ff_send_report($dates, $label) {
+// Send through the flyingframes.in mailbox over SMTP (signed, trusted by Gmail). Falls back to PHP mail() if no mailbox password is saved.
+function ff_smtp_send($from, $pass, $to, $subject, $html, &$err) {
+  $err = '';
+  $fp = @stream_socket_client('ssl://smtp.hostinger.com:465', $no, $str, 20);
+  if (!$fp) { $err = "Could not connect to the mail server ($str)."; return false; }
+  stream_set_timeout($fp, 20);
+  $read = function () use ($fp) { $d = ''; while (($l = fgets($fp, 515)) !== false) { $d .= $l; if (strlen($l) < 4 || $l[3] === ' ') break; } return $d; };
+  $cmd = function ($c, $ok) use ($fp, $read, &$err) { if ($c !== null) fwrite($fp, $c . "\r\n"); $r = $read(); if ((int)substr($r, 0, 3) !== $ok) { $err = trim($r) ?: 'No reply from the mail server.'; return false; } return true; };
+  $msg = "From: Flying Frames Stats <$from>\r\nTo: <$to>\r\nSubject: =?UTF-8?B?" . base64_encode($subject) . "?=\r\nDate: " . date('r') . "\r\nMessage-ID: <" . bin2hex(random_bytes(8)) . "@flyingframes.in>\r\nMIME-Version: 1.0\r\nContent-Type: text/html; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n" . chunk_split(base64_encode($html));
+  $ok = $cmd(null, 220) && $cmd('EHLO flyingframes.in', 250) && $cmd('AUTH LOGIN', 334) && $cmd(base64_encode($from), 334) && $cmd(base64_encode($pass), 235)
+     && $cmd("MAIL FROM:<$from>", 250) && $cmd("RCPT TO:<$to>", 250) && $cmd('DATA', 354) && $cmd($msg . "\r\n.", 250);
+  @fwrite($fp, "QUIT\r\n"); fclose($fp);
+  if (!$ok && strpos($err, '535') === 0) $err = 'The mailbox password was not accepted. Check it and save again.';
+  return $ok;
+}
+
+function ff_send_report($dates, $label, &$err = null) {
+  $err = '';
   $cfg = ff_settings();
-  if (!filter_var($cfg['to'], FILTER_VALIDATE_EMAIL)) return false;
+  if (!filter_var($cfg['to'], FILTER_VALIDATE_EMAIL)) { $err = 'Save a valid report email first.'; return false; }
   $from = filter_var($cfg['from'], FILTER_VALIDATE_EMAIL) ? $cfg['from'] : '';
   $html = '<!DOCTYPE html><html><body style="margin:0;padding:12px 0;background:#f1f1ef">' . ff_report_html($dates, $label) . '</body></html>';
   $s = ff_summary($dates);
   $subject = 'Flying Frames stats · ' . $label . ' · ' . $s['visitors'] . ' visitors';
+  if ($from && !empty($cfg['pass'])) return ff_smtp_send($from, $cfg['pass'], $cfg['to'], $subject, $html, $err);
   $headers = "MIME-Version: 1.0\r\nContent-Type: text/html; charset=UTF-8\r\n";
   if ($from) $headers .= "From: Flying Frames Stats <$from>\r\nReply-To: $from\r\n";
-  return @mail($cfg['to'], '=?UTF-8?B?' . base64_encode($subject) . '?=', $html, $headers, $from ? '-f' . $from : '');
+  $ok = @mail($cfg['to'], '=?UTF-8?B?' . base64_encode($subject) . '?=', $html, $headers, $from ? '-f' . $from : '');
+  if (!$ok) $err = 'The server could not send the email. Add the mailbox password and try again.';
+  return $ok;
 }
