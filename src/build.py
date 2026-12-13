@@ -166,7 +166,7 @@ def head(title, desc, page_css=''):
 '''
 
 def header(active=''):
-    items = [('content.html', 'Videos'), ('index.html#services', 'Services'), ('buy-sell.html', 'Buy & Sell'), ('blog.html', 'Blog'), ('about.html', 'About Us')]
+    items = [('content.html', 'Videos'), ('services.html', 'Services'), ('buy-sell.html', 'Buy & Sell'), ('blog.html', 'Blog'), ('about.html', 'About Us')]
     nav = '\n'.join(link(h, t, extra=' aria-current="page"' if t == active else '') for h, t in items)
     mmlinks = '\n'.join(link(h, t + '<span aria-hidden="true">›</span>', extra=' aria-current="page"' if t == active else '') for h, t in items)
     return f'''<header class="top">
@@ -210,7 +210,7 @@ FOOTER_SOC = '''<a class="hs yt" href="https://www.youtube.com/@flyingframeshyd"
 <a class="hs" style="color:var(--wa)" href="https://whatsapp.com/channel/0029VakyPqkHltYDFI9psZ0o" aria-label="WhatsApp channel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20l1.3-4A8 8 0 1 1 8.2 19z"/></svg></a>'''
 
 def footer(page_js=''):
-    links = ''.join(link(h, t) for h, t in [('index.html#services', 'Services'), ('buy-sell.html', 'Buy & Sell'), ('content.html', 'Videos'), ('blog.html', 'Blog'), ('about.html', 'About Us'), ('sponsor.html', 'Sponsor a video'), ('stock-aerial-footage.html', 'Stock footage'), ('privacy.html', 'Privacy Policy')])
+    links = ''.join(link(h, t) for h, t in [('services.html', 'Services'), ('buy-sell.html', 'Buy & Sell'), ('content.html', 'Videos'), ('blog.html', 'Blog'), ('about.html', 'About Us'), ('sponsor.html', 'Sponsor a video'), ('stock-aerial-footage.html', 'Stock footage'), ('privacy.html', 'Privacy Policy')])
     return f'''<footer class="foot">
 <div class="wrap">
 <div class="fco"><small>© 2026 Flying Frames, Hyderabad</small></div>
