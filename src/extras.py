@@ -1,7 +1,7 @@
 # Buy / Sell page (lead forms) and Polls page (ongoing + past polls, results in %). Loaded by build.py.
 # Both start as hidden pages (noindex, not in the menu or sitemap) until approved.
 
-HIDDEN_PAGES = {'buy-sell.html', 'polls.html'}
+HIDDEN_PAGES = {'polls.html'}
 
 # Polls: status 'ongoing' takes votes; 'past' shows final results only. Add new polls at the top.
 POLLS = [
@@ -69,30 +69,72 @@ def _sel(name, label, opts, full=False):
 def _inp(name, label, ph='', typ='text', full=False, extra=''):
     return f'<div class="{"full" if full else ""}"><label for="{name}">{label}</label><input id="{name}" name="{name}" type="{typ}" placeholder="{esc(ph)}" {extra}></div>'
 
+def _chips(name, label, opts, full=True):
+    c = ''.join(f'<label class="chip"><input type="radio" name="{name}" value="{esc(x)}"><span>{esc(x)}</span></label>' for x in opts)
+    return f'<fieldset class="{"full" if full else ""}"><legend>{label}</legend><div class="chips">{c}</div></fieldset>'
+
+BS_CSS = """<style>
+.bsh .badge2{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border:1px solid var(--line);border-radius:99px;font:700 12px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--y);margin:0 0 16px}
+.bsh .badge2 i{width:6px;height:6px;border-radius:50%;background:var(--yf,#ffc72c)}
+.seg.big{display:flex;width:100%;max-width:440px}
+.seg.big button{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:52px}
+.seg.big svg{width:19px;height:19px}
+.xf fieldset{border:0;margin:0;padding:0;min-width:0}
+.xf legend{padding:0;font-size:14px;color:var(--mute);margin:0 0 9px}
+.xf .sec{grid-column:1/-1;display:flex;align-items:center;gap:12px;margin:6px 0 -2px;font:700 12px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.xf .sec:after{content:"";flex:1;height:1px;background:var(--line)}
+.xf .sec:first-child{margin-top:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative;margin:0!important;cursor:pointer}
+.chip input{position:absolute;opacity:0;pointer-events:none}
+.chip span{display:inline-flex;align-items:center;min-height:42px;padding:0 15px;border:1.5px solid #3a4048;border-radius:99px;background:var(--bg);color:var(--ink);font:500 15px Inter,sans-serif;transition:border-color .15s,background .15s}
+.chip:hover span{border-color:var(--y)}
+.chip input:checked+span{background:var(--yf,#ffc72c);border-color:var(--yf,#ffc72c);color:#111;font-weight:700}
+.chip input:focus-visible+span{outline:2px solid var(--y);outline-offset:2px}
+.xf .unit{position:relative}.xf .unit input{padding-right:58px}
+.xf .unit b{position:absolute;right:14px;bottom:15px;font:500 14px Inter,sans-serif;color:var(--mute);pointer-events:none}
+.xf .unit.pre input{padding-left:32px;padding-right:14px}.xf .unit.pre b{left:14px;right:auto}
+.xf .bswa{grid-column:1/-1;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:50px;margin-top:-4px;border:1.5px solid #25D366;border-radius:12px;color:var(--ink);font:600 16px Inter,sans-serif;text-decoration:none;transition:background .15s}
+.xf .bswa:hover{background:rgba(37,211,102,.1)}
+.xf .bswa svg{width:20px;height:20px;color:#25D366}
+html[data-theme=light] .xf .bswa{color:#121417;background:#fff}
+@media(max-width:620px){.chips{gap:7px}.chip span{min-height:40px;padding:0 13px;font-size:14px}}
+html[data-theme=light] .chip span{border-color:#D3CDBF;background:#fff;color:#121417}
+html[data-theme=light] .chip input:checked+span{background:#FFC72C;border-color:#FFC72C;color:#111}
+</style>"""
+
+ICON_BUY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>'
+ICON_SELL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>'
+
 def build_buysell():
-    types = ['Flat / apartment', 'Villa / independent house', 'Plot / land', 'Commercial']
-    buy = ('<form class="xf" id="fbuy" novalidate data-kind="Buyer">'
-           + _inp('b_name', 'Name', 'Your name', extra='autocomplete="name"')
-           + _inp('b_phone', 'Mobile number', 'Your mobile number', 'tel', extra='inputmode="tel" autocomplete="tel"')
-           + _inp('b_area', 'Preferred area(s)', 'e.g. Kokapet, Tellapur', full=True)
-           + _sel('b_type', 'Property type', types)
-           + _sel('b_budget', 'Budget', ['Under ₹50 L', '₹50 L – ₹1 Cr', '₹1 Cr – ₹2 Cr', '₹2 Cr – ₹5 Cr', 'Above ₹5 Cr'])
-           + _sel('b_when', 'When are you planning to buy?', ['Within 3 months', '3–6 months', '6–12 months', 'Just exploring'], full=True)
-           + '<p class="err" role="alert"></p><button class="btn b-y" type="submit">Submit</button></form>')
-    sell = ('<form class="xf" id="fsell" novalidate data-kind="Seller">'
-            + _inp('s_name', 'Name', 'Your name', extra='autocomplete="name"')
-            + _inp('s_phone', 'Mobile number', 'Your mobile number', 'tel', extra='inputmode="tel" autocomplete="tel"')
-            + _inp('s_loc', 'Property location', 'e.g. Narsingi, Hyderabad', full=True)
-            + _sel('s_type', 'Property type', types)
-            + _inp('s_size', 'Size', 'e.g. 1,850 sft or 200 sq yd')
-            + _inp('s_price', 'Expected price <i>(optional)</i>', 'e.g. ₹1.2 Cr', full=True)
-            + '<p class="err" role="alert"></p><button class="btn b-y" type="submit">Submit</button></form>')
+    types = ['Flat', 'Villa', 'Plot', 'Commercial']
+    you = lambda p: ('<div class="sec">Your details</div>'
+                     + _inp(p + '_name', 'Name', 'Your name', extra='autocomplete="name"')
+                     + _inp(p + '_phone', 'Mobile number', 'Your mobile number', 'tel', extra='inputmode="tel" autocomplete="tel"'))
+    buy = ('<form class="xf" id="fbuy" novalidate data-kind="Buyer">' + you('b')
+           + '<div class="sec">What you\'re looking for</div>'
+           + _inp('b_project', 'Preferred project', 'e.g. My Home Apas')
+           + _inp('b_area', 'Preferred area', 'e.g. Kokapet')
+           + _chips('b_type', 'Property type', types)
+           + _chips('b_budget', 'Budget', ['Under ₹1 Cr', '₹1 – 1.5 Cr', '₹1.5 – 2.5 Cr', '₹2.5 – 4 Cr', '₹4 – 6 Cr', 'Above ₹6 Cr'])
+           + _chips('b_poss', 'Possession', ['0–3 months', '3 months – 1 year', '1–3 years', '3+ years'])
+           + '<p class="err" role="alert"></p><button class="btn b-y" type="submit">Submit</button>'
+           + '<a class="bswa" href="#" target="_blank" rel="noopener" data-bswa="buy"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.2 5.1 5.1 0 0 0 1 2.7 11.6 11.6 0 0 0 4.5 3.9c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3z"/></svg>Chat on WhatsApp</a></form>')
+    sell = ('<form class="xf" id="fsell" novalidate data-kind="Seller">' + you('s')
+            + '<div class="sec">Your property</div>'
+            + _inp('s_prop', 'Property name', 'Project or community name', full=True)
+            + _chips('s_type', 'Property type', types)
+            + '<div class="unit"><label for="s_size">Size</label><input id="s_size" name="s_size" type="text" inputmode="numeric" placeholder="e.g. 1850"><b>sq ft</b></div>'
+            + '<div class="unit pre"><label for="s_price">Expected price</label><input id="s_price" name="s_price" type="text" placeholder="e.g. 1.6 Cr"><b>₹</b></div>'
+            + '<p class="err" role="alert"></p><button class="btn b-y" type="submit">Submit</button>'
+            + '<a class="bswa" href="#" target="_blank" rel="noopener" data-bswa="sell"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.2 5.1 5.1 0 0 0 1 2.7 11.6 11.6 0 0 0 4.5 3.9c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3z"/></svg>Chat on WhatsApp</a></form>')
     ok = lambda k: f'<div class="xok" id="ok{k}" hidden><div class="okic">{TICK_SVG}</div><h2>Request received!</h2><p>We\'ve got your details and will get in touch soon.</p><button type="button" data-again="{k}">Submit another</button></div>'
-    body = f'''<section class="phead" style="padding-block:clamp(32px,5vw,64px)">
+    body = f'''<section class="phead bsh" style="padding-block:clamp(32px,5vw,64px)">
 <div class="wrap xwrap">
+<span class="badge2"><i></i>Buy &amp; Sell</span>
 <h1>Buy or sell property</h1>
-<p class="lead">Share what you're looking for and we'll get in touch.</p>
-<div class="seg" role="tablist" aria-label="Buy or sell"><button type="button" role="tab" aria-selected="true" data-tab="buy">I want to buy</button><button type="button" role="tab" aria-selected="false" data-tab="sell">I want to sell</button></div>
+<p class="lead">Share a few details and we'll call you back.</p>
+<div class="seg big" role="tablist" aria-label="Buy or sell"><button type="button" role="tab" aria-selected="true" data-tab="buy">{ICON_BUY}I want to buy</button><button type="button" role="tab" aria-selected="false" data-tab="sell">{ICON_SELL}I want to sell</button></div>
 <div class="xcard" id="pbuy">{buy}{ok('buy')}</div>
 <div class="xcard" id="psell" hidden>{sell}{ok('sell')}</div>
 </div>
@@ -105,15 +147,17 @@ const tabs = document.querySelectorAll('[data-tab]');
 const show = t => { tabs.forEach(b => b.setAttribute('aria-selected', b.dataset.tab === t)); document.getElementById('pbuy').hidden = t !== 'buy'; document.getElementById('psell').hidden = t !== 'sell'; };
 tabs.forEach(b => b.addEventListener('click', () => { show(b.dataset.tab); try { history.replaceState(null, '', '#' + b.dataset.tab); } catch (e) {} }));
 if (location.hash === '#sell') show('sell');
-const LABELS = { b_name: 'Name', b_phone: 'Mobile', b_area: 'Preferred areas', b_type: 'Property type', b_budget: 'Budget', b_when: 'Timeline', s_name: 'Name', s_phone: 'Mobile', s_loc: 'Location', s_type: 'Property type', s_size: 'Size', s_price: 'Expected price' };
+const LABELS = { b_name: 'Name', b_phone: 'Mobile', b_project: 'Preferred project', b_area: 'Preferred area', b_type: 'Property type', b_budget: 'Budget', b_poss: 'Possession',
+  s_name: 'Name', s_phone: 'Mobile', s_prop: 'Property name', s_type: 'Property type', s_size: 'Size (sq ft)', s_price: 'Expected price (Rs)' };
 document.querySelectorAll('form.xf').forEach(f => f.addEventListener('submit', async e => {
   e.preventDefault();
   const kind = f.dataset.kind, err = f.querySelector('.err'), btn = f.querySelector('button[type=submit]');
-  const phone = f.querySelector('input[type=tel]').value.replace(/[^\\d+]/g, '');
-  if (phone.replace(/\\D/g, '').length < 10) { err.textContent = 'Enter a valid mobile number.'; f.querySelector('input[type=tel]').focus(); return; }
+  const tel = f.querySelector('input[type=tel]'), phone = tel.value.replace(/[^\\d+]/g, '');
+  if (phone.replace(/\\D/g, '').length < 10) { err.textContent = 'Enter a valid mobile number.'; tel.focus(); return; }
   err.textContent = ''; btn.disabled = true; btn.textContent = 'Sending…';
   const data = { _subject: 'New ' + kind.toLowerCase() + ' lead', _template: 'table', _captcha: 'false', type: kind };
-  f.querySelectorAll('input,select').forEach(x => { data[LABELS[x.name] || x.name] = x.value.trim() || '(not given)'; });
+  const fd = new FormData(f);
+  Object.keys(LABELS).filter(k => k[0] === (kind === 'Buyer' ? 'b' : 's')).forEach(k => { data[LABELS[k]] = String(fd.get(k) || '').trim() || '(not given)'; });
   data.Mobile = phone; data.page = location.href; data.time = new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' });
   try {
     const send = fetch(EP, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data) })
@@ -126,11 +170,22 @@ document.querySelectorAll('form.xf').forEach(f => f.addEventListener('submit', a
   } catch (x) { err.textContent = "Couldn't send. Please try again or WhatsApp us."; }
   finally { btn.disabled = false; btn.textContent = 'Submit'; }
 }));
+const WAMSG = { buy: "Hi Flying Frames, I'm looking to buy a property in Hyderabad.", sell: "Hi Flying Frames, I'd like to sell my property in Hyderabad." };
+document.querySelectorAll('[data-bswa]').forEach(a => {
+  const f = a.closest('form'), k = a.dataset.bswa;
+  const upd = () => {
+    const fd = new FormData(f), lines = [];
+    Object.keys(LABELS).filter(n => n[0] === k[0] && !/_(name|phone)$/.test(n)).forEach(n => { const v = String(fd.get(n) || '').trim(); if (v) lines.push(LABELS[n].replace(' (Rs)', '') + ': ' + v); });
+    a.href = window.ffWa ? window.ffWa(WAMSG[k] + (lines.length ? '\\n\\n' + lines.join('\\n') : '')) : '#';
+  };
+  upd(); f.addEventListener('input', upd); f.addEventListener('change', upd);
+  a.addEventListener('click', () => { upd(); if (typeof track === 'function') track('whatsapp_click', { service: k + '_form' }); });
+});
 document.querySelectorAll('[data-again]').forEach(b => b.addEventListener('click', () => { const k = b.dataset.again; document.getElementById('ok' + k).hidden = true; document.getElementById('f' + k).hidden = false; }));
 }
 </script>'''
-    page = _noindex(head('Buy or sell property | Flying Frames', 'Share your property requirement to buy or sell in Hyderabad and Flying Frames will get in touch.', EXTRA_CSS))
-    page += header() + body + footer(js)
+    page = head('Buy or sell property | Flying Frames', 'Share your property requirement to buy or sell in Hyderabad and Flying Frames will get in touch.', EXTRA_CSS + BS_CSS)
+    page += header('Buy & Sell') + body + footer(js)
     (ROOT / 'buy-sell.html').write_text(page)
 
 def build_polls():

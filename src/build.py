@@ -166,7 +166,7 @@ def head(title, desc, page_css=''):
 '''
 
 def header(active=''):
-    items = [('content.html', 'Videos'), ('index.html#services', 'Services'), ('blog.html', 'Blog'), ('about.html', 'About Us')]
+    items = [('content.html', 'Videos'), ('index.html#services', 'Services'), ('buy-sell.html', 'Buy & Sell'), ('blog.html', 'Blog'), ('about.html', 'About Us')]
     nav = '\n'.join(link(h, t, extra=' aria-current="page"' if t == active else '') for h, t in items)
     mmlinks = '\n'.join(link(h, t + '<span aria-hidden="true">›</span>', extra=' aria-current="page"' if t == active else '') for h, t in items)
     return f'''<header class="top">
@@ -210,7 +210,7 @@ FOOTER_SOC = '''<a class="hs yt" href="https://www.youtube.com/@flyingframeshyd"
 <a class="hs" style="color:var(--wa)" href="https://whatsapp.com/channel/0029VakyPqkHltYDFI9psZ0o" aria-label="WhatsApp channel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20l1.3-4A8 8 0 1 1 8.2 19z"/></svg></a>'''
 
 def footer(page_js=''):
-    links = ''.join(link(h, t) for h, t in [('index.html#services', 'Services'), ('content.html', 'Videos'), ('blog.html', 'Blog'), ('about.html', 'About Us'), ('sponsor.html', 'Sponsor a video'), ('stock-aerial-footage.html', 'Stock footage'), ('privacy.html', 'Privacy Policy')])
+    links = ''.join(link(h, t) for h, t in [('index.html#services', 'Services'), ('buy-sell.html', 'Buy & Sell'), ('content.html', 'Videos'), ('blog.html', 'Blog'), ('about.html', 'About Us'), ('sponsor.html', 'Sponsor a video'), ('stock-aerial-footage.html', 'Stock footage'), ('privacy.html', 'Privacy Policy')])
     return f'''<footer class="foot">
 <div class="wrap">
 <div class="fco"><small>© 2026 Flying Frames, Hyderabad</small></div>
@@ -266,9 +266,21 @@ def build_home():
 </div>
 </section>
 '''
+    buysell = f'''<section class="band" id="buysell">
+<div class="wrap">
+<p class="kick">Buy &amp; Sell</p>
+<h2 class="h2">Buying or selling a property <span style="color:var(--y)">in Hyderabad?</span></h2>
+<p class="lead">Share your details with us and we'll get in touch with the right options.</p>
+<div class="bsg">
+<a class="bsc" href="buy-sell.html#buy"><span class="bsi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></span><span class="bst"><h3>Looking to buy</h3><p>Share your preferred area, budget and possession.</p></span><span class="bsa">{ARROW}</span></a>
+<a class="bsc" href="buy-sell.html#sell"><span class="bsi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></span><span class="bst"><h3>Looking to sell</h3><p>Share your property name, size and expected price.</p></span><span class="bsa">{ARROW}</span></a>
+</div>
+</div>
+</section>
+'''
     page = head('Flying Frames home', "Homepage for Flying Frames, a Hyderabad drone videography studio. Visitors see five aerial video services with starting prices, why to choose the studio and links to its YouTube, Instagram and X, then reach the studio by WhatsApp, phone or email. Dark cinematic design with a dusk skyline hero and yellow accents. A business website or landing page.")
     page = page.replace('</head>', VID_CSS + '\n</head>', 1)
-    page += header() + hero + '\n' + content + '\n' + services + why + '\n' + MODAL_HTML + '\n' + contact() + footer(f'<script>\n{{\n{sky}\n}}\n</script>' + HOME_VJS.replace('__CH__', UPLOADS[2:]))
+    page += header() + hero + '\n' + content + '\n' + services + buysell + why + '\n' + MODAL_HTML + '\n' + contact() + footer(f'<script>\n{{\n{sky}\n}}\n</script>' + HOME_VJS.replace('__CH__', UPLOADS[2:]))
     (ROOT / 'index.html').write_text(page)
 
 def build_services():
