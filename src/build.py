@@ -249,7 +249,7 @@ def home_cards():
 <h3>Not sure what you need?</h3>
 <p>Share a few details about your project and we'll recommend the right option.</p>
 <div style="flex:1"></div>
-<div class="foot2"><span style="color:#fff;font-size:14px;font-weight:700">Connect on WhatsApp</span><a class="btn b-wa" style="min-height:44px" data-quote="Help choosing a service" data-wa="Hi Flying Frames, I visited your website and have a query." href="#">Ask us</a></div>
+<div class="foot2"><span></span><a class="btn b-y" style="min-height:44px" data-quote="Help choosing a service" data-wa="Hi Flying Frames, I visited your website and have a query." href="#">Ask us</a></div>
 </article>'''
 
 def build_home():
@@ -298,7 +298,7 @@ def build_services():
 <h3>Options</h3>
 <div class="olist">{opts}</div>
 {price_html(s)}
-<div class="acts">{link(s["slug"] + '.html', 'View details ' + ARROW, 'more')}<a class="btn b-wa" style="min-height:44px" data-wa="Hello Flying Frames, I'd like a quote for {esc(s["name"])}. Please share the details." href="#">Get a quote</a></div>
+<div class="acts">{link(s["slug"] + '.html', 'View details ' + ARROW, 'more')}<a class="btn b-y" style="min-height:44px" data-quote="{esc(s["name"])}" data-wa="Hello Flying Frames, I'd like a quote for {esc(s["name"])}. Please share the details." href="#">Get a quote</a></div>
 </div>
 </article>
 '''
@@ -312,7 +312,7 @@ def build_services():
 <section class="band">
 <div class="wrap">
 {rows}
-<div class="helper2 box" style="margin-top:16px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;border-style:dashed;background:transparent"><div><h2 style="margin:0 0 4px">Need something else?</h2><p style="margin:0;color:var(--mute)">Events, campuses, hotels and more. Tell us what you have in mind.</p></div><a class="btn b-wa" data-wa="Hi Flying Frames, I visited your website and have a query." href="#">Ask on WhatsApp</a></div>
+<div class="helper2 box" style="margin-top:16px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;border-style:dashed;background:transparent"><div><h2 style="margin:0 0 4px">Need something else?</h2><p style="margin:0;color:var(--mute)">Events, campuses, hotels and more. Tell us what you have in mind.</p></div><a class="btn b-y" data-quote="Something else" data-wa="Hi Flying Frames, I visited your website and have a query." href="#">Ask us</a></div>
 </div>
 </section>
 '''
@@ -441,7 +441,7 @@ addEventListener('resize', upd);
 <p class="hint">{esc(s["hint"]) if s.get("hint") else ("Launching soon. Pick one and we'll let you know." if s.get("soon") else "Pick one and we'll send a quote for it.")}</p>
 {opts}
 </fieldset>
-<div class="gorow"><a class="btn b-wa go" id="go" href="#contact" data-quote="{name}">{WA_ICON}<span id="goLabel">Get a quote for {esc(first)}</span></a><a class="cbi" href="tel:+916204722241" aria-label="Call +91 62047 22241" title="Call +91 62047 22241"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a></div>
+<div class="gorow"><a class="btn b-y go" id="go" href="#contact" data-quote="{name}"><span id="goLabel">Get a quote for {esc(first)}</span></a><a class="cbi" href="tel:+916204722241" aria-label="Call +91 62047 22241" title="Call +91 62047 22241"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a></div>
 </form>'''
     body = f'''<section class="phead" style="padding-block:clamp(28px,4vw,56px)">
 <div class="wrap">
@@ -462,7 +462,7 @@ addEventListener('resize', upd);
     desc = f"Flying Frames {s['name']} service page: {plain(s['intro'])} Lists what you get and lets the visitor pick an option, then ask for a quote for it on WhatsApp, or call or email. Simple dark design with yellow accents."
     page = head(f"{s['name']} | Flying Frames", desc, OPT_CSS)
     if s.get('soon_cta'):
-        endcta = f'''<section class="reach scta" id="contact"><div class="wrap"><h2>{esc(s["soon_cta"][0])}</h2><p>{esc(s["soon_cta"][1])}</p><div class="sctab"><a class="btn b-y" href="#" data-wa="Hi Flying Frames, please notify me when {name} is available.">Get Notified</a><a class="cbi" href="tel:+916204722241" aria-label="Call +91 62047 22241" title="Call +91 62047 22241"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a></div></div></section>'''
+        endcta = ''  # stock footage (coming soon): no end section
     else:
      endcta = (f'''<section class="reach scta" id="contact"><div class="wrap"><h2>{esc(s["cta"][0])}</h2><p>{esc(s["cta"][1])}</p><div class="sctab"><a class="btn b-y" href="#" data-quote="{name}" data-wa="Hi Flying Frames, I visited your website and would like a quote for {name}.">Get a Quote</a><a class="cbi" href="tel:+916204722241" aria-label="Call +91 62047 22241" title="Call +91 62047 22241"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a></div></div></section>''') if s.get("cta") else contact(f"Hi Flying Frames, I visited your website and have a query.", q="Have a question?", a="Let's talk.")
     page += header('Services') + body + endcta + footer('' if s.get('soon_box') else js)

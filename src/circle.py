@@ -72,7 +72,7 @@ def build_services():
 <p class="desc">{rich(s.get("cintro", s["intro"]))}</p>
 <div class="row bf"><span class="lab">Best for</span><div class="bft">{''.join(f'<span>{esc(w)}</span>' for w in s["who"])}</div></div>
 {'<div class="row bf"><span class="lab">Status</span><div class="bft"><span class="soonb">Coming soon</span></div></div>' if s.get("soon_box") else f'<div class="row bf"><span class="lab">Options</span><div class="ochips bft">{chips}</div></div>'}
-<div class="acts">{link(s["slug"] + ".html", "View details " + ARROW, "more")}<a class="btn b-wa" style="min-height:44px" {"" if s.get("soon") else f'data-quote="{esc(s["name"])}"'} data-wa="{('Hi Flying Frames, please notify me when ' + esc(s['name']) + ' is available.') if s.get('soon') else ("Hello Flying Frames, I'd like a quote for " + esc(s['name']) + '. Please share the details.')}" href="#">{'Get notified' if s.get('soon') else 'Get a quote'}</a></div>
+<div class="acts">{link(s["slug"] + ".html", "View details " + ARROW, "more")}<a class="btn {"b-wa" if s.get("soon") else "b-y"}" style="min-height:44px" {"" if s.get("soon") else f'data-quote="{esc(s["name"])}"'} data-wa="{('Hi Flying Frames, please notify me when ' + esc(s['name']) + ' is available.') if s.get('soon') else ("Hello Flying Frames, I'd like a quote for " + esc(s['name']) + '. Please share the details.')}" href="#">{'Get notified' if s.get('soon') else 'Get a quote'}</a></div>
 </article>'''
     body = f'''<section class="phead" style="padding-block:clamp(32px,4vw,52px)">
 <div class="wrap">
