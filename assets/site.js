@@ -48,25 +48,25 @@ if (menu && mm) {
 }
 
 /* Quote panel: Get Quote on WhatsApp, or a two-field callback request */
-const WA_SVG = '<svg class="i" viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8.2 19z"/><path d="M9 9.5c.4 2 1.9 3.8 4 4.5l1.2-1.2 2 1-.4 1.6c-3.4.4-7.4-3.3-7.1-6.8L10.4 8l1 2z"/></svg>';
+const WA_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.2 5.1 5.1 0 0 0 1 2.7 11.6 11.6 0 0 0 4.5 3.9c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3z"/></svg>';
 const dlg = document.createElement('dialog');
 dlg.className = 'qd';
 dlg.setAttribute('aria-labelledby', 'qt');
 dlg.innerHTML = `<div class="qbox">
 <button class="qx" type="button" aria-label="Close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-<h2 id="qt">Get a quote</h2><p class="qs" id="qsub"></p>
+<h2 id="qt">Get a quote</h2><p class="qs"><span id="qsub"></span></p>
 <div id="qmain">
-<div id="qwa"></div>
-<div class="qor">or</div>
 <form class="qf" id="qform" novalidate>
-<label for="qname">Your name</label><input id="qname" name="name" autocomplete="name">
-<label for="qphone">Phone number</label><input id="qphone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required aria-required="true">
+<label for="qname">Name <i>(optional)</i></label><input id="qname" name="name" autocomplete="name" placeholder="Your name">
+<label for="qphone">Mobile number</label><div class="qtel"><span>+91</span><input id="qphone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Your mobile number" required aria-required="true"></div>
 <p class="err" id="qerr" role="alert"></p>
 <button class="btn b-y" type="submit">Request a callback</button>
 <p class="qpriv">By requesting a callback you agree to our <a href="privacy.html">Privacy Policy</a>.</p>
 </form>
+<div class="qor"><span>or</span></div>
+<div id="qwa"></div>
 </div>
-<div class="qok" id="qok" hidden><div class="tick"><svg class="i" viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></div><h2 style="margin:0">Thank you</h2><p>We'll call you back shortly.</p></div>
+<div class="qok" id="qok" hidden><div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></div><h2>Thank you!</h2><p>We'll call you back shortly.</p></div>
 </div>`;
 document.body.appendChild(dlg);
 const $ = id => dlg.querySelector('#' + id);
@@ -76,7 +76,7 @@ function openQuote(t) {
   link = wa(t.dataset.wa || ('Hello Flying Frames, I\'d like a quote for ' + subject + '. Please share the details.'));
   $('qsub').textContent = subject;
   $('qmain').hidden = false; $('qok').hidden = true; $('qerr').textContent = '';
-  $('qwa').innerHTML = `<a class="btn b-wa qwa" href="${link}" target="_blank" rel="noopener">${WA_SVG}Get Quote on WhatsApp</a>`;
+  $('qwa').innerHTML = `<a class="btn qwa" href="${link}" target="_blank" rel="noopener">${WA_SVG}Get quote on WhatsApp</a>`;
   if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
   track('quote_open', { service: subject });
 }
@@ -90,9 +90,9 @@ dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
 ['qname', 'qphone'].forEach(id => $(id).addEventListener('input', () => { $('qerr').textContent = ''; }));
 $('qform').addEventListener('submit', async e => {
   e.preventDefault();
-  const name = $('qname').value.trim(), phone = $('qphone').value.replace(/[^\d+]/g, '');
+  const name = $('qname').value.trim(), raw = $('qphone').value.replace(/[^\d+]/g, ''), phone = /^\d{10}$/.test(raw) ? '+91' + raw : raw;
   const digits = phone.replace(/\D/g, '');
-  if (digits.length < 10) { $('qerr').textContent = 'Enter a valid phone number.'; $('qphone').focus(); return; }
+  if (digits.length < 10) { $('qerr').textContent = 'Enter a valid mobile number.'; $('qphone').focus(); return; }
   const btn = $('qform').querySelector('button'); btn.disabled = true; btn.textContent = 'Sending…';
   try {
     if (FORM_ENDPOINT) {
@@ -145,8 +145,8 @@ document.addEventListener('click', e => {
 <button class="qx" type="button" aria-label="Close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 <div id="rvmain"><h2 id="rvt">Request a video on YouTube</h2><p class="rvsub">Tell us a project, area or idea you'd like to see in our next video.</p>
 <form class="qf" id="rvform" novalidate>
-<label for="rvname">Name</label><input id="rvname" autocomplete="name" placeholder="Your name">
-<label for="rvphone">Mobile number</label><input id="rvphone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Your mobile number" required>
+<label for="rvname">Name <i>(optional)</i></label><input id="rvname" autocomplete="name" placeholder="Your name">
+<label for="rvphone">Mobile number</label><div class="qtel"><span>+91</span><input id="rvphone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Your mobile number" required></div>
 <label for="rvproj">Which project or area should we cover?</label><textarea id="rvproj" rows="3" placeholder="e.g. My Home Apas, Kokapet or Neopolis"></textarea>
 <p class="err" id="rverr" role="alert"></p>
 <button class="btn b-y" type="submit">Submit request</button>
