@@ -461,3 +461,5 @@ html[data-theme=light] .qtel span{border-color:#E4DFD3;color:#6B7078}
 .rvsub{text-align:center;margin:0 20px 24px!important}
 #qok h2,#rvok h2{margin:0 0 4px!important}
 @media(max-width:560px){.qbox h2{font-size:25px;margin-top:6px}}
+.qbox .qs span{color:#FFD45C!important}
+html[data-theme=light] .qbox .qs span{color:#A86F00!important}
