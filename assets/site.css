@@ -454,3 +454,10 @@ html[data-theme=light] .qtel span{border-color:#E4DFD3;color:#6B7078}
 }
 @keyframes qup{from{transform:translateY(48px);opacity:.4}to{transform:none;opacity:1}}
 @media(prefers-reduced-motion:reduce){.qd[open]{animation:none}}
+/* Pop-up header: centred title, plain service line below */
+.qbox h2{font-size:26px;text-align:center;margin:4px 44px 6px}
+.qbox .qs{text-align:center;margin:0 20px 24px}
+.qbox .qs span{display:inline;padding:0;border:0;border-radius:0;background:none!important;color:var(--mute)!important;font:400 15px/1.45 Inter,sans-serif}
+.rvsub{text-align:center;margin:0 20px 24px!important}
+#qok h2,#rvok h2{margin:0 0 4px!important}
+@media(max-width:560px){.qbox h2{font-size:25px;margin-top:6px}}
