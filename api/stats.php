@@ -24,12 +24,16 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
       $cfg['from'] = filter_var($from, FILTER_VALIDATE_EMAIL) ? $from : '';
       $cfg['hour'] = max(0, min(23, (int)($_POST['hour'] ?? 8)));
       $cfg['on'] = !empty($_POST['on']);
+      $cfg['freq'] = !empty($_POST['hourly']) ? 'hourly' : 'daily';
       $pw = (string)($_POST['pass'] ?? '');
       if ($pw !== '') $cfg['pass'] = $pw;
       $msg = ff_save_settings($cfg) ? 'Settings saved.' : 'Could not save settings.';
       if ($to !== '' && !$cfg['to']) $msg = 'That report email address does not look right.';
     } elseif (isset($_POST['test'])) {
-      $e = ''; $msg = ff_send_report([date('Y-m-d')], 'Test: today so far, ' . date('D j M Y'), $e) ? 'Test email sent. Check your inbox (and spam folder) in a minute.' : 'Not sent: ' . $e;
+      $e1 = $e2 = ''; $y = date('Y-m-d', strtotime('-1 day'));
+      $a = ff_send_report([$y], 'Yesterday, ' . date('D j M Y', strtotime($y)), $e1);
+      $b = ff_send_hourly(strtotime(date('Y-m-d H:00:00')) - 3600, $e2);
+      $msg = 'Daily report: ' . ($a ? 'sent' : 'not sent (' . $e1 . ')') . ' · Hourly report: ' . ($b ? 'sent' : 'not sent (' . $e2 . ')') . '. Check your inbox and spam folder in a minute.';
     }
   }
 }
@@ -73,11 +77,12 @@ body{margin:0;background:#f1f1ef;font-family:Arial,sans-serif;color:#111}
   <h3>Daily email</h3>
   <label>Send the report to</label><input type="email" name="to" value="<?= ff_esc($cfg['to']) ?>" placeholder="you@example.com">
   <label>Send from (a mailbox on flyingframes.in)</label><input type="email" name="from" value="<?= ff_esc($cfg['from']) ?>" placeholder="name@flyingframes.in">
-  <label>Password of that mailbox <span style="color:#999">(saved privately on your server, never shown)</span></label><input type="password" name="pass" autocomplete="new-password" placeholder="<?= !empty($cfg['pass']) ? 'Saved. Leave blank to keep it' : 'Mailbox password' ?>">
+  <label>Password of that mailbox <span style="color:#999">(optional: for a nicer email layout. Saved privately, never shown)</span></label><input type="password" name="pass" autocomplete="new-password" placeholder="<?= !empty($cfg['pass']) ? 'Saved. Leave blank to keep it' : 'Mailbox password' ?>">
 
-  <label>Time (India time)</label><select name="hour"><?php for ($h = 0; $h < 24; $h++) echo '<option value="' . $h . '"' . ($h == $cfg['hour'] ? ' selected' : '') . '>' . date('g A', mktime($h, 0, 0)) . '</option>'; ?></select>
-  <label><input type="checkbox" name="on" value="1" <?= !empty($cfg['on']) ? 'checked' : '' ?>> Send the email every day</label>
-  <div class="row"><button name="save" value="1">Save</button><button class="alt" name="test" value="1">Send test email</button></div>
+  <label>Daily report time (India time) · covers the previous day</label><select name="hour"><?php for ($h = 0; $h < 24; $h++) echo '<option value="' . $h . '"' . ($h == $cfg['hour'] ? ' selected' : '') . '>' . date('g A', mktime($h, 0, 0)) . '</option>'; ?></select>
+  <label><input type="checkbox" name="on" value="1" <?= !empty($cfg['on']) ? 'checked' : '' ?>> Send the daily report</label>
+  <label><input type="checkbox" name="hourly" value="1" <?= ($cfg['freq'] ?? '') === 'hourly' ? 'checked' : '' ?>> Also send the hourly report (last 1 hour only)</label>
+  <div class="row"><button name="save" value="1">Save</button><button class="alt" name="test" value="1">Send test emails</button></div>
   <p class="note">This device is now excluded from the stats. Open your private stats link once on each phone, laptop and browser you use.<br>Your location here shows as: <?= ff_esc($myPlace) ?>.</p>
 </form>
 </body></html>

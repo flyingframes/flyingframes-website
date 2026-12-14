@@ -24,7 +24,7 @@ function ff_dir() {
 
 function ff_settings() {
   $s = json_decode(@file_get_contents(ff_dir() . '/settings.json'), true);
-  return array_merge(['to' => '', 'from' => '', 'hour' => 8, 'on' => true], is_array($s) ? $s : []);
+  return array_merge(['to' => '', 'from' => '', 'hour' => 8, 'on' => true, 'freq' => 'daily'], is_array($s) ? $s : []);
 }
 function ff_save_settings($s) { return @file_put_contents(ff_dir() . '/settings.json', json_encode($s), LOCK_EX) !== false; }
 
@@ -102,9 +102,10 @@ function ff_place($g) {
 }
 
 // Summarise one or more days (array of Y-m-d dates).
-function ff_summary($dates) {
+function ff_summary($dates, $t0 = null, $t1 = null) {
   $vis = []; $pv = 0; $pages = []; $src = []; $dev = []; $geo = []; $ev = []; $social = [];
   foreach ($dates as $d) foreach (ff_read($d) as $r) {
+    if ($t0 !== null && (($r['t'] ?? 0) < $t0 || ($r['t'] ?? 0) >= $t1)) continue;
     $vid = $d . ':' . ($r['v'] ?? '');
     if (($r['k'] ?? '') === 'pv') {
       $pv++;
@@ -194,7 +195,33 @@ function ff_report_html($dates, $label, $withLink = true) {
   return $h;
 }
 
-// Send through the flyingframes.in mailbox over SMTP (signed, trusted by Gmail). Falls back to PHP mail() if no mailbox password is saved.
+// Plain list of numbers for one period, used by the no-password (form service) email.
+function ff_fields($s, $prefix = '') {
+  $sum = function ($keys) use ($s) { $n = 0; foreach ($keys as $k) $n += $s['events'][$k] ?? 0; return $n; };
+  $top = function ($arr, $n = 5) { $o = []; foreach (array_slice($arr, 0, $n, true) as $k => $v) $o[] = "$k: $v"; return $o ? implode(' · ', $o) : '–'; };
+  return [
+    $prefix . 'Visitors' => $s['visitors'], $prefix . 'Page views' => $s['views'],
+    $prefix . 'WhatsApp + Call clicks' => $sum(['whatsapp_click', 'call_click']), $prefix . 'Form requests' => $sum(['generate_lead', 'video_request']),
+    $prefix . 'Top pages' => $top($s['pages']), $prefix . 'Came from' => $top($s['sources']), $prefix . 'Location' => $top($s['places']), $prefix . 'Device' => $top($s['devices'], 3),
+  ];
+}
+
+// No-password route: the same form service that already delivers website enquiries to your inbox.
+const FF_FORM_ENDPOINT = 'https://formsubmit.co/ajax/1a6d4156d6aa1c7b1f8c5a95147db2c1';
+function ff_form_send($subject, $fields, &$err) {
+  $data = array_merge(['_subject' => $subject, '_template' => 'table', '_captcha' => 'false'], $fields, ['Full stats' => 'https://flyingframes.in/stats']);
+  $ctx = stream_context_create(['http' => ['method' => 'POST', 'timeout' => 25, 'ignore_errors' => true,
+    'header' => "Content-Type: application/json\r\nAccept: application/json\r\nOrigin: https://flyingframes.in\r\nReferer: https://flyingframes.in/stats\r\nUser-Agent: Mozilla/5.0 (FlyingFramesStats)\r\n",
+    'content' => json_encode($data)]]);
+  $res = @file_get_contents(FF_FORM_ENDPOINT, false, $ctx);
+  if ($res === false) { $err = 'The form service did not answer in time. The email may still arrive.'; return false; }
+  $j = json_decode($res, true);
+  if (is_array($j) && (string)($j['success'] ?? '') === 'true') return true;
+  $err = 'Form service said: ' . substr(strip_tags(is_array($j) ? ($j['message'] ?? $res) : $res), 0, 200);
+  return false;
+}
+
+// Send through the flyingframes.in mailbox over SMTP (needs the mailbox password saved on the stats page).
 function ff_smtp_send($from, $pass, $to, $subject, $html, &$err) {
   $err = '';
   $fp = @stream_socket_client('ssl://smtp.hostinger.com:465', $no, $str, 20);
@@ -210,18 +237,34 @@ function ff_smtp_send($from, $pass, $to, $subject, $html, &$err) {
   return $ok;
 }
 
-function ff_send_report($dates, $label, &$err = null) {
-  $err = '';
-  $cfg = ff_settings();
-  if (!filter_var($cfg['to'], FILTER_VALIDATE_EMAIL)) { $err = 'Save a valid report email first.'; return false; }
+function ff_deliver($subject, $html, $fields, &$err) {
+  $cfg = ff_settings(); $err = '';
   $from = filter_var($cfg['from'], FILTER_VALIDATE_EMAIL) ? $cfg['from'] : '';
-  $html = '<!DOCTYPE html><html><body style="margin:0;padding:12px 0;background:#f1f1ef">' . ff_report_html($dates, $label) . '</body></html>';
+  if ($from && !empty($cfg['pass']) && filter_var($cfg['to'], FILTER_VALIDATE_EMAIL))
+    return ff_smtp_send($from, $cfg['pass'], $cfg['to'], $subject, '<!DOCTYPE html><html><body style="margin:0;padding:12px 0;background:#f1f1ef">' . $html . '</body></html>', $err);
+  return ff_form_send($subject, $fields, $err);
+}
+
+// Daily (or any multi-day) report.
+function ff_send_report($dates, $label, &$err = null) {
   $s = ff_summary($dates);
-  $subject = 'Flying Frames stats · ' . $label . ' · ' . $s['visitors'] . ' visitors';
-  if ($from && !empty($cfg['pass'])) return ff_smtp_send($from, $cfg['pass'], $cfg['to'], $subject, $html, $err);
-  $headers = "MIME-Version: 1.0\r\nContent-Type: text/html; charset=UTF-8\r\n";
-  if ($from) $headers .= "From: Flying Frames Stats <$from>\r\nReply-To: $from\r\n";
-  $ok = @mail($cfg['to'], '=?UTF-8?B?' . base64_encode($subject) . '?=', $html, $headers, $from ? '-f' . $from : '');
-  if (!$ok) $err = 'The server could not send the email. Add the mailbox password and try again.';
-  return $ok;
+  return ff_deliver('Daily report for www.flyingframes.in', ff_report_html($dates, $label), ['Period' => $label] + ff_fields($s), $err);
+}
+
+// Hourly report: the hour that just ended, plus today so far.
+function ff_hour_html($s, $today, $label) {
+  $sum = function ($x, $keys) { $n = 0; foreach ($keys as $k) $n += $x['events'][$k] ?? 0; return $n; };
+  $card = function ($t, $v) { return '<td width="25%" style="padding:12px 10px;background:#f6f6f4;border-radius:10px"><div style="font:12px Arial,sans-serif;color:#6b7078">' . $t . '</div><div style="font:800 24px Arial,sans-serif;color:#111;margin-top:4px">' . (int)$v . '</div></td>'; };
+  $h = '<div style="max-width:620px;margin:0 auto;padding:22px;background:#fff;font-family:Arial,sans-serif;color:#111;border-radius:14px">';
+  $h .= '<div style="font:700 12px Arial,sans-serif;color:#b8860b;letter-spacing:.06em;text-transform:uppercase">Flying Frames · Hourly stats</div><h2 style="font:800 21px Arial,sans-serif;margin:6px 0 14px">Last hour: ' . ff_esc($label) . '</h2>';
+  $h .= '<table role="presentation" width="100%" cellpadding="0" cellspacing="6" style="border-collapse:separate;margin:0 -6px"><tr>' . $card('Visitors', $s['visitors']) . $card('Page views', $s['views']) . $card('WhatsApp + Call', $sum($s, ['whatsapp_click', 'call_click'])) . $card('Form requests', $sum($s, ['generate_lead', 'video_request'])) . '</tr></table>';
+  if ($s['views']) { $h .= ff_table('Pages', $s['pages'], $s['views'], 6) . ff_table('Came from', $s['sources'], $s['visitors'], 5) . ff_table('Location (approximate)', $s['places'], $s['visitors'], 5); }
+  return $h . '<p style="margin:22px 0 0;font:14px Arial,sans-serif"><a href="https://flyingframes.in/stats" style="color:#b8860b;font-weight:700">Open full stats</a></p></div>';
+}
+function ff_send_hourly($t0, &$err = null) {
+  $t1 = $t0 + 3600; $d = date('Y-m-d', $t0);
+  $s = ff_summary([$d], $t0, $t1); $today = null;
+  $label = date('g A', $t0) . ' – ' . date('g A', $t1) . ', ' . date('D j M', $t0);
+  $fields = ['Hour' => $label] + ff_fields($s);
+  return ff_deliver('Hourly report for www.flyingframes.in', ff_hour_html($s, $today, $label), $fields, $err);
 }
