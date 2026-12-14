@@ -214,7 +214,7 @@ function ff_form_send($subject, $fields, &$err) {
     'header' => "Content-Type: application/json\r\nAccept: application/json\r\nOrigin: https://flyingframes.in\r\nReferer: https://flyingframes.in/stats\r\nUser-Agent: Mozilla/5.0 (FlyingFramesStats)\r\n",
     'content' => json_encode($data)]]);
   $res = @file_get_contents(FF_FORM_ENDPOINT, false, $ctx);
-  if ($res === false) { $err = 'The form service did not answer in time. The email may still arrive.'; return false; }
+  if ($res === false) { $err = 'The form service answered slowly; the email usually still arrives.'; return true; } // slow but normally delivered: count as sent so it is not sent twice
   $j = json_decode($res, true);
   if (is_array($j) && (string)($j['success'] ?? '') === 'true') return true;
   $err = 'Form service said: ' . substr(strip_tags(is_array($j) ? ($j['message'] ?? $res) : $res), 0, 200);
