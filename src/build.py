@@ -476,7 +476,6 @@ exec((SRC / 'about.py').read_text())  # About Us
 exec((SRC / 'privacy.py').read_text())  # Privacy Policy
 exec((SRC / 'views360.py').read_text())  # 360° Views page
 exec((SRC / 'extras.py').read_text())  # Buy/Sell and Polls pages
-exec((SRC / 'packages.py').read_text())  # Project promotion packages
 BUILT |= {'blog-' + p['slug'] + '.html' for p in POSTS}
 build_home()
 build_services()
@@ -492,4 +491,5 @@ build_404()
 for s in SERVICES:
     build_service(s)
 print('built', sorted(BUILT))
+exec((SRC / 'packages.py').read_text())  # Project promotion packages (also adds them to the Promotional Videos page)
 exec((SRC / 'seo.py').read_text())  # SEO tags, sitemap, robots
