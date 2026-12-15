@@ -65,7 +65,9 @@ html[data-theme=light] .pk .tag{color:#9A6400}
 .pkb h3{margin:0 0 12px;font:800 18px Montserrat,sans-serif;color:var(--y)}
 .pkb ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
 .pkb li{display:flex;gap:9px;font-size:15px}.pkb li svg{flex:none;width:18px;height:18px;margin-top:2px;color:var(--y)}
-.pkt-w{margin-top:44px}
+.pkt-w{margin-top:clamp(64px,8vw,96px)}
+.pksec .lead,.pkh .lead{margin:0}
+.pkg4{margin-top:22px}
 .pkt-w h2{margin:0 0 16px;font:800 clamp(22px,2.6vw,28px) Montserrat,sans-serif}
 .pkt-s{overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
 .pkt{width:100%;border-collapse:collapse;min-width:560px;font-size:15px}
@@ -75,7 +77,8 @@ html[data-theme=light] .pk .tag{color:#9A6400}
 .pkt tbody tr:last-child td{border-bottom:0}
 .pkt .y{color:var(--y);font-weight:800}.pkt .n{color:var(--mute);opacity:.6}
 .pkcta{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;margin:44px auto 0}
-.pkcta p{margin:0;color:var(--mute);font-size:14.5px;max-width:560px}
+.pkcta p{margin:0;color:var(--mute);font-size:14.5px}
+@media(min-width:760px){.pkcta p{white-space:nowrap}}
 .pkcta .sctab{display:flex;gap:10px;align-items:center}
 .pkcta .sel{font:600 15px Inter,sans-serif;color:var(--ink)}.pkcta .sel b{color:var(--y)}
 #pkGo[aria-disabled=true]{opacity:.45;pointer-events:none;filter:grayscale(.4)}
@@ -126,15 +129,16 @@ def pkg_section(comparison_open=True):
     call = '<a class="cbi" href="tel:+916204722241" aria-label="Call +91 62047 22241" title="Call +91 62047 22241"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a>'
     return (f'<div class="pkg4" role="radiogroup" aria-label="Choose a package">{cards}</div>'
             f'<div class="pkx">{box("Common Inclusions – All Packages", PKG_COMMON)}{box("Add-on Services (Optional)", PKG_EXTRA)}</div>'
-            f'{table}'
             f'<div class="pkcta"><p><sup>*</sup> Pricing can vary depending on the project and requirements. Connect with us for the final quote.</p>'
             f'<span class="sel" id="pkSel">Select a package above to continue</span>'
-            f'<div class="sctab"><a class="btn b-y" id="pkGo" href="#" aria-disabled="true" tabindex="-1">Get Final Quote</a>{call}</div></div>')
+            f'<div class="sctab"><a class="btn b-y" id="pkGo" href="#" aria-disabled="true" tabindex="-1">Get Final Quote</a>{call}</div></div>'
+            f'{table}')
 
 def build_packages():
     body = f'''<section class="phead pkh"><div class="wrap">
 <p class="kick">Packages</p>
 <h1>Real Estate Project <span style="color:var(--y)">Promotion Packages</span></h1>
+<p class="lead">Choose from the options below.</p>
 {pkg_section(True)}
 </div></section>
 '''
@@ -142,12 +146,12 @@ def build_packages():
     page += header() + body + footer(PKG_JS)
     (ROOT / 'packages.html').write_text(page)
     # Also show the packages on the Promotional Videos page, above its closing call-to-action.
-    pv = ROOT / 'promotional-videos.html'
+    pv = ROOT / 'promotion.html'
     h = pv.read_text()
     sec = f'''<section class="band pksec" id="packages"><div class="wrap">
 <p class="kick">Packages</p>
-<h2 class="h2">Real Estate Project <span style="color:var(--y)">Promotion Packages</span></h2>
-{pkg_section(False)}
+<h2 class="h2">Choose from the <span style="color:var(--y)">options below</span></h2>
+{pkg_section(True)}
 </div></section>
 '''
     anchor = '<section class="reach scta" id="contact">'

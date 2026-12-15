@@ -23,7 +23,7 @@ WA_ICON = '<svg class="i" viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8.2
 PHONE_ICON = '<svg class="i" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>'
 
 SERVICES = [
- dict(slug='construction-progress-updates', name='Construction Progress Updates', card_name='Construction Updates', icon='crane', price='₹20,000',
+ dict(slug='construction-progress-updates', name='Construction Progress Updates', card_name='Construction Updates', icon='crane', price='₹15,000',
   cintro="Regular aerial updates that capture your project's progress at every stage. Share them with buyers, investors and your team, and get your project featured on our channels.",
   short='Regular aerial updates of your project\'s real progress.',
   points=['Monthly, quarterly or half-yearly', 'Shared on our channels for wider reach'],
@@ -42,7 +42,7 @@ SERVICES = [
            ('Half-yearly', 'An update every 6 months.', None)],
   steps=['Share project and frequency', 'Site check', 'First visit and viewpoints fixed', 'Visits on schedule', 'Update delivered every visit'],
   faq=[]),
- dict(slug='promotional-videos', name='Promotional Videos', icon='film', price='₹15,000',
+ dict(slug='promotion', name='Promotional Videos', icon='film', price='₹20,000', packages=True, opt_label='Package Options',
   cintro='Videos for project launches, walkthroughs, advertisements and social media, combining aerial and ground footage. Edited and delivered ready to use across your marketing platforms.',
   cadv=[('More than aerials', 'Combine drone shots, ground footage and creative editing.', 'play'), ('Made for marketing', 'Videos suited for launches, promotions and advertising.', 'spark'), ('Flexible content', 'Create different videos and formats for multiple platforms.', 'grid')],
   short='Videos for project launches, walkthroughs, advertisements and social media.',
@@ -57,9 +57,8 @@ SERVICES = [
   who=['Builders and developers', 'Channel partners (CPs)', 'Businesses and brands'],
   inc_title="How it helps you",
   includes=['More enquiries: a premium video makes people call', 'The full picture: project, location and surroundings in one view', 'Use it everywhere: ads, YouTube, Instagram and WhatsApp'],
-  opt_art={'Single Video': 1, 'Video Package': 3},
-  options=[('Single Video', 'One-time shoot and one professionally edited video.', 'One-time'),
-           ('Video Package', 'Multiple videos or projects at a better package price.', 'Best value')],
+  opt_art={},
+  options=[('Basic', 'Show the Project', ''), ('Essential', 'Explain the Project', ''), ('Premium', 'Showcase the Project', ''), ('Signature', 'Promote the Project', '')],
   steps=['Share project details', 'Plan the shots', 'Shoot day', 'Edit and review', 'Delivery'],
   faq=[("What's the difference between a single video and a package?", 'A single video covers one project once. A package bundles several videos, across projects or months, planned together and priced lower per video.'),
        ('Can you add our logo, project details and contact number?', 'Yes. Titles, logo and details can be added to the edit.'),
@@ -426,7 +425,9 @@ addEventListener('resize', upd);
     else:
         incblk = f'<div class="blk"><span class="lab">{esc(s.get("inc_title", "What you get"))}</span><ul class="{covcls}">{tiles}</ul>{survey}</div>'
     why = (f'<div class="why"><span class="lab">Why with us</span><ul class="wl">' + ''.join(f'<li><span class="wi">{why_svg(k)}</span><span><b>{esc(h)}</b>{f"<small>{esc(d)}</small>" if d else ""}</span></li>' for h, d, k in why_items(s['adv'])) + '</ul></div>') if s.get('adv') else ''
-    if s.get('soon_box'):
+    if s.get('packages'):
+        chooser = ''; incblk = ''; js = ''
+    elif s.get('soon_box'):
         chooser = f'''<div class="chooser soonbox">
 <div class="pr"><span>Starting from</span><b>{s.get("price", PRICE)}</b>{f'<small>{esc(per.strip())}</small>' if per else ''}</div>
 <h3 class="sbh">{esc(s["soon_box"][0])}</h3>
@@ -447,7 +448,7 @@ addEventListener('resize', upd);
 <div class="wrap">
 <a class="back" href="services.html">← All services</a>
 <div class="sh">{ic(s)}<h1>{name}</h1>{'<span class="soonb">Coming soon</span>' if s.get("soon") else ""}</div>
-<div class="svc">
+<div class="svc{" one" if s.get("packages") else ""}">
 <div>
 <p class="lead desc1">{rich(s["intro"])}</p>
 <div class="blk bf"><span class="lab">Best for</span><div class="tags">{tags}</div></div>
