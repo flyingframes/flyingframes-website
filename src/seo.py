@@ -89,8 +89,6 @@ RewriteRule ^index\\.php$ / [L,R=301]
 # Short link that opens the Request a video form
 RewriteRule ^request-video$ /content#request-video [NE,L,R=302]
 RewriteRule ^stats$ /api/stats.php [L,QSA]
-# Short link straight to the promotion packages
-RewriteRule ^packages(\\.html)?$ /promotion [L,R=301]
 
 # Clean URLs: /about.html -> /about and /index.html -> /
 RewriteCond %{THE_REQUEST} \\s/+index\\.html[\\s?] [NC]
