@@ -21,7 +21,7 @@ RewriteRule ^stats$ /api/stats.php [L,QSA]
 # Promotional Videos moved to a shorter address
 RewriteRule ^promotional-videos(\.html)?$ /promotion [L,R=301]
 # Short link straight to the promotion packages
-RewriteRule ^packages(\.html)?$ /promotion#packages [NE,L,R=301]
+RewriteRule ^packages(\.html)?$ /commercials [L,R=301]
 
 # Clean URLs: /about.html -> /about and /index.html -> /
 RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
