@@ -66,7 +66,7 @@ for fn in ['404.html']:
         if 'noindex' not in h:
             f.write_text(h.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta name="robots" content="noindex">', 1))
 
-order = ['index.html', 'services.html'] + [s['slug'] + '.html' for s in SERVICES] + ['content.html', 'blog.html'] + ['blog-' + _p['slug'] + '.html' for _p in POSTS] + ['buy-sell.html', 'packages.html', 'sponsor.html', 'about.html', 'privacy.html']
+order = ['index.html', 'services.html'] + [s['slug'] + '.html' for s in SERVICES] + ['content.html', 'blog.html'] + ['blog-' + _p['slug'] + '.html' for _p in POSTS] + ['buy-sell.html', 'sponsor.html', 'about.html', 'privacy.html']
 urls = ''.join(f"<url><loc>{SITE}{'/' if f == 'index.html' else '/' + f}</loc><lastmod>2026-12-12</lastmod></url>\n" for f in order)
 (ROOT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + '</urlset>\n')
 (ROOT / 'robots.txt').write_text(f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')
@@ -92,6 +92,8 @@ RewriteRule ^request-video$ /content#request-video [NE,L,R=302]
 RewriteRule ^stats$ /api/stats.php [L,QSA]
 # Promotional Videos moved to a shorter address
 RewriteRule ^promotional-videos(\\.html)?$ /promotion [L,R=301]
+# Short link straight to the promotion packages
+RewriteRule ^packages(\\.html)?$ /promotion#packages [NE,L,R=301]
 
 # Clean URLs: /about.html -> /about and /index.html -> /
 RewriteCond %{THE_REQUEST} \\s/+index\\.html[\\s?] [NC]

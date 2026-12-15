@@ -6,7 +6,7 @@ python3 src/build.py
 rm -rf dist && mkdir dist
 cp -r assets index.html services.html content.html sponsor.html about.html privacy.html 404.html \
   construction-progress-updates.html promotion.html property-tours.html land-and-plot-videos.html \
-  stock-aerial-footage.html 360-views.html buy-sell.html packages.html blog*.html sitemap.xml robots.txt .htaccess dist/
+  stock-aerial-footage.html 360-views.html buy-sell.html blog*.html sitemap.xml robots.txt .htaccess dist/
 # own website stats (tracker, private /stats page, daily email script, location data)
 mkdir -p dist/api && cp api/_stats_lib.php api/hit.php api/stats.php api/stats-report.php dist/api/ && cp -r api/geo dist/api/
 sed -i '/<meta name="claude:search"/d' dist/*.html
