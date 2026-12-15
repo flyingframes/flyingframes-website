@@ -18,6 +18,7 @@ SEO = {
    'Flying Frames is a Hyderabad drone videography and aerial content platform, started in 2023 by a DGCA-licensed drone pilot. 17K+ YouTube subscribers and 26K+ Instagram followers.'),
  'privacy.html': ('Privacy Policy | Flying Frames', 'How Flying Frames collects, uses and protects your information.'),
 }
+SEO['packages.html'] = ('Real Estate Project Promotion Packages | Flying Frames', 'Drone video promotion packages for real estate projects in Hyderabad: Basic, Essential, Premium and Signature.')
 SEO['buy-sell.html'] = ('Buy or Sell Property in Hyderabad | Flying Frames', 'Looking to buy or sell a property in Hyderabad? Share your requirement or property details with Flying Frames and we will get in touch.')
 SEO['blog.html'] = ('Blog | Flying Frames', 'News, real estate and featured projects from Hyderabad, by Flying Frames.')
 for _p in POSTS:
@@ -65,7 +66,7 @@ for fn in ['404.html']:
         if 'noindex' not in h:
             f.write_text(h.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta name="robots" content="noindex">', 1))
 
-order = ['index.html', 'services.html'] + [s['slug'] + '.html' for s in SERVICES] + ['content.html', 'blog.html'] + ['blog-' + _p['slug'] + '.html' for _p in POSTS] + ['buy-sell.html', 'sponsor.html', 'about.html', 'privacy.html']
+order = ['index.html', 'services.html'] + [s['slug'] + '.html' for s in SERVICES] + ['content.html', 'blog.html'] + ['blog-' + _p['slug'] + '.html' for _p in POSTS] + ['buy-sell.html', 'packages.html', 'sponsor.html', 'about.html', 'privacy.html']
 urls = ''.join(f"<url><loc>{SITE}{'/' if f == 'index.html' else '/' + f}</loc><lastmod>2026-12-12</lastmod></url>\n" for f in order)
 (ROOT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + '</urlset>\n')
 (ROOT / 'robots.txt').write_text(f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')
