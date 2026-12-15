@@ -530,3 +530,6 @@ html[data-theme=light] .qbox .qs span{color:#A86F00!important}
 html[data-theme=light] .qpick .qpkb{color:#8A5A00;border-color:#E0A800}
 
 .qd.book .qbox h2{margin-bottom:32px}
+
+/* Phones: Book a Shoot as a small underlined text link in the top bar */
+@media(max-width:760px){html body .top .wrap>a.b-y[data-book]{display:inline-flex!important;align-items:center;margin-left:auto;margin-right:2px;min-height:44px;padding:0 8px;background:none!important;box-shadow:none!important;border:0!important;border-radius:0;color:#FFC72C!important;font:500 13px Inter,sans-serif;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3.5px;white-space:nowrap}html[data-theme=light] body .top .wrap>a.b-y[data-book]{color:#9A6400!important}html body .top .wrap>.tsw{margin-left:0!important}}
