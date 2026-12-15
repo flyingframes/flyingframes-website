@@ -464,6 +464,8 @@ addEventListener('resize', upd);
     page = head(f"{s['name']} | Flying Frames", desc, OPT_CSS)
     if s.get('soon_cta'):
         endcta = ''  # stock footage (coming soon): no end section
+    elif s.get('packages'):
+        endcta = contact("Hi Flying Frames, I visited your website and have a query about promotional videos.", q="Have a question?", a="Let's talk.")
     else:
      endcta = (f'''<section class="reach scta" id="contact"><div class="wrap"><h2>{esc(s["cta"][0])}</h2><p>{esc(s["cta"][1])}</p><div class="sctab"><a class="btn b-y" href="#" data-quote="{name}" data-wa="Hi Flying Frames, I visited your website and would like a quote for {name}.">Get a Quote</a><a class="cbi" href="tel:+916204722241" aria-label="Call +91 62047 22241" title="Call +91 62047 22241"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a></div></div></section>''') if s.get("cta") else contact(f"Hi Flying Frames, I visited your website and have a query.", q="Have a question?", a="Let's talk.")
     page += header('Services') + body + endcta + footer('' if s.get('soon_box') else js)

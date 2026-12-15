@@ -154,7 +154,7 @@ def build_packages():
 {pkg_section(True)}
 </div></section>
 '''
-    anchor = '<section class="reach scta" id="contact">'
+    anchor = '<section class="reach" id="contact"'
     assert anchor in h and 'id="packages"' not in h
     h = h.replace(anchor, sec + anchor, 1).replace('</head>', EXTRA_CSS + PKG_CSS + '</head>', 1).replace('</body>', PKG_JS + '</body>', 1)
     pv.write_text(h)
