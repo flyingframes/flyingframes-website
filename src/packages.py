@@ -32,6 +32,9 @@ PKG_TABLE = [
 ]
 
 PKG_CSS = '''<style>
+.pkwide>.wrap{max-width:1520px;width:100%;padding-inline:clamp(16px,2.5vw,40px)}
+.pkwide .pkg4{gap:18px}.pkwide .pk{padding:26px}
+.pkwide .pk li li{font-size:14.5px}
 .pkh{padding-block:clamp(30px,5vw,60px) 10px}
 .pkh .kick{margin-bottom:12px}
 .pkh h1{margin:0 0 10px}
@@ -46,7 +49,7 @@ PKG_CSS = '''<style>
 .pk:has(input:checked) .rd svg{opacity:1}
 html[data-theme=light] .pk .tag{color:#9A6400}
 .pk:has(input:focus-visible){outline:2px solid var(--y);outline-offset:3px}
-.pk h2{margin:0 34px 4px 0;font:800 24px Montserrat,sans-serif;text-transform:uppercase;letter-spacing:.02em}
+.pk h2{margin:0 34px 6px 0;font:800 30px Montserrat,sans-serif;text-transform:uppercase;letter-spacing:.02em}
 .pk .tag{margin:0 0 14px;color:var(--y);font:700 16px/1.3 Montserrat,sans-serif}
 .pk .pr{margin:0 0 16px;padding-bottom:14px;border-bottom:1px solid var(--line)}
 .pk .pr small{display:block;color:var(--mute);font-size:13px}
@@ -91,7 +94,7 @@ html[data-theme=light] .pk .plus{background:#FFF6DA;color:#8A5A00}
 html[data-theme=light] .pk .rd{border-color:#C9C3B6}
 html[data-theme=light] .pkt thead th{background:#FFF9E8}
 @media(max-width:1100px){.pkg4{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:640px){.pkg4,.pkx{grid-template-columns:1fr}.pk{padding:18px}.pk h2{font-size:21px}.pkt{min-width:0;font-size:13.5px}.pkt th,.pkt td{padding:9px 4px}.pkt th:first-child,.pkt td:first-child{padding-left:12px}.pkt thead th{font-size:10px;letter-spacing:0}}
+@media(max-width:640px){.pkg4,.pkx{grid-template-columns:1fr}.pk{padding:18px}.pk h2{font-size:26px}.pkt{min-width:0;font-size:13.5px}.pkt th,.pkt td{padding:9px 4px}.pkt th:first-child,.pkt td:first-child{padding-left:12px}.pkt thead th{font-size:10px;letter-spacing:0}}
 </style>'''
 
 
@@ -168,20 +171,15 @@ def build_packages():
     # swap the quote button for a WhatsApp button
     i = sec.index('<span class="sel" id="pkSel">'); j = sec.index('</div></div>', i) + len('</div></div>')
     sec = sec[:i] + f'<span class="sel" id="pkSel"></span><div class="sctab"><a class="comwa" id="comWa" href="#" target="_blank" rel="noopener">{wa_svg}Chat on WhatsApp</a></div></div>' + sec[j:]
-    body = f'''<div class="wrap comh"><a href="https://flyingframes.in/" aria-label="Flying Frames"><img src="assets/logo-white.png" alt="Flying Frames" width="89" height="44"></a><a class="site" href="https://flyingframes.in/">flyingframes.in</a></div>
-<section class="phead pkh"><div class="wrap">
+    body = f'''<section class="phead pkh pkwide"><div class="wrap">
 <h1>Paid <span style="color:var(--y)">Promotion Packages</span></h1>
 {sec}
 </div></section>
-<footer class="comf"><div class="wrap">© 2026 Flying Frames, Hyderabad · <a href="tel:+916204722241">+91 62047 22241</a> · <a href="https://flyingframes.in/">flyingframes.in</a></div></footer>
-<script src="assets/site.js"></script>
-{COM_JS}
-</body>
-</html>
 '''
     page = head('Paid Promotion Packages | Flying Frames', 'Flying Frames paid promotion packages: Basic, Essential, Premium and Signature.', EXTRA_CSS + PKG_CSS + COM_CSS)
     page = page.replace('<body>', '<body class="com">', 1).replace('<meta name="description"', '<meta name="robots" content="noindex">\n<meta name="description"', 1)
-    (ROOT / 'commercials.html').write_text(page + body)
+    page += header() + body + footer(COM_JS)
+    (ROOT / 'commercials.html').write_text(page)
     # Also show the packages on the Promotional Videos page, above its closing call-to-action.
     pv = ROOT / 'promotion.html'
     h = pv.read_text()
