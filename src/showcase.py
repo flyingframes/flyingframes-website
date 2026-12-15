@@ -28,7 +28,7 @@ ART = {
 <g class="dr"><circle r="6" fill="#ffc72c"/><path d="M-14-8h8M6-8h8M-14 8h8M6 8h8" stroke="#fff" stroke-width="2"/></g>
 <rect x="40" y="268" width="400" height="6" rx="3" fill="#1f242b"/><rect class="bar" x="40" y="268" width="400" height="6" rx="3" fill="#ffc72c"/>
 </svg>''',
- 'promotion': f'''<svg viewBox="0 0 480 300" class="art" aria-hidden="true">
+ 'promotional-videos': f'''<svg viewBox="0 0 480 300" class="art" aria-hidden="true">
 <g fill="#252b34">{_skyline()}</g>
 <line x1="0" y1="250" x2="480" y2="250" stroke="#3a4048" stroke-width="2"/>
 <g class="vf"><rect width="170" height="110" fill="#ffc72c" fill-opacity=".06"/><path d="M0 22V0h22M148 0h22v22M170 88v22h-22M22 110H0V88" stroke="#ffc72c" stroke-width="4" fill="none"/><circle class="rec" cx="20" cy="20" r="5" fill="#e1000f"/><text x="32" y="25" fill="#fff" font-size="13" font-family="Inter,sans-serif" font-weight="600">REC</text></g>

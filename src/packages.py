@@ -179,9 +179,9 @@ def build_packages():
     page = head('Paid Promotion Packages | Flying Frames', 'Flying Frames paid promotion packages: Basic, Essential, Premium and Signature.', EXTRA_CSS + PKG_CSS + COM_CSS)
     page = page.replace('<body>', '<body class="com">', 1).replace('<meta name="description"', '<meta name="robots" content="noindex">\n<meta name="description"', 1)
     page += header() + body + footer(COM_JS)
-    (ROOT / 'commercials.html').write_text(page)
+    (ROOT / 'promotion.html').write_text(page)  # share page: flyingframes.in/promotion
     # Also show the packages on the Promotional Videos page, above its closing call-to-action.
-    pv = ROOT / 'promotion.html'
+    pv = ROOT / 'promotional-videos.html'
     h = pv.read_text()
     sec = f'''<section class="band pksec" id="packages"><div class="wrap">
 <p class="kick">Packages</p>

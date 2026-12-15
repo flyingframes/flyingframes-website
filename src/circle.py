@@ -2,7 +2,7 @@
 
 SHORT = {
  'construction-progress-updates': 'Construction Updates',
- 'promotion': 'Promotional Videos',
+ 'promotional-videos': 'Promotional Videos',
  'property-tours': 'Property Tours',
  'land-and-plot-videos': 'Land & Plots',
  'stock-aerial-footage': 'Stock Footage',

@@ -56,7 +56,7 @@ dlg.innerHTML = `<div class="qbox">
 <button class="qx" type="button" aria-label="Close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 <h2 id="qt">Get a quote</h2><p class="qs"><span id="qsub"></span></p>
 <div id="qmain">
-<div id="qpick" class="qpick" hidden><a class="btn qpkb" href="promotion#packages">Choose from existing packages <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><div class="qor"><span>or</span></div></div>
+<div id="qpick" class="qpick" hidden><a class="btn qpkb" href="promotional-videos#packages">Choose from existing packages <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><div class="qor"><span>or</span></div></div>
 <form class="qf" id="qform" novalidate>
 <label for="qname">Name <i>(optional)</i></label><input id="qname" name="name" autocomplete="name" placeholder="Your name">
 <label for="qphone">Mobile number</label><input id="qphone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Your mobile number" required aria-required="true">

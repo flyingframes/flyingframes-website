@@ -8,7 +8,7 @@ import html, pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / 'src'
 PRICE = '₹10,000'
-BUILT = {'360-views.html', 'buy-sell.html', 'commercials.html', 'index.html', 'services.html', 'content.html', 'sponsor.html', 'about.html', 'privacy.html', 'blog.html'}  # pages that exist; links to others show "coming next"
+BUILT = {'360-views.html', 'buy-sell.html', 'index.html', 'services.html', 'content.html', 'sponsor.html', 'about.html', 'privacy.html', 'blog.html'}  # pages that exist; links to others show "coming next"
 
 ICON = {
  'crane': '<path d="M4 21V8h4v13M2 21h20M8 6h12l-3 3M8 4v4M17 9v5"/><rect x="15" y="14" width="4" height="3"/>',
@@ -42,7 +42,7 @@ SERVICES = [
            ('Half-yearly', 'An update every 6 months.', None)],
   steps=['Share project and frequency', 'Site check', 'First visit and viewpoints fixed', 'Visits on schedule', 'Update delivered every visit'],
   faq=[]),
- dict(slug='promotion', name='Promotional Videos', icon='film', price='₹20,000', packages=True, opt_label='Package Options',
+ dict(slug='promotional-videos', name='Promotional Videos', icon='film', price='₹20,000', packages=True, opt_label='Package Options',
   cintro='Videos for project launches, walkthroughs, advertisements and social media, combining aerial and ground footage. Edited and delivered ready to use across your marketing platforms.',
   cadv=[('More than aerials', 'Combine drone shots, ground footage and creative editing.', 'play'), ('Made for marketing', 'Videos suited for launches, promotions and advertising.', 'spark'), ('Flexible content', 'Create different videos and formats for multiple platforms.', 'grid')],
   short='Videos for project launches, walkthroughs, advertisements and social media.',
