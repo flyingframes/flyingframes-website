@@ -56,6 +56,7 @@ dlg.innerHTML = `<div class="qbox">
 <button class="qx" type="button" aria-label="Close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 <h2 id="qt">Get a quote</h2><p class="qs"><span id="qsub"></span></p>
 <div id="qmain">
+<div id="qpick" class="qpick" hidden><a class="btn qpkb" href="packages">Choose from existing packages <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><div class="qor"><span>or</span></div></div>
 <form class="qf" id="qform" novalidate>
 <label for="qname">Name <i>(optional)</i></label><input id="qname" name="name" autocomplete="name" placeholder="Your name">
 <label for="qphone">Mobile number</label><input id="qphone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Your mobile number" required aria-required="true">
@@ -71,10 +72,17 @@ dlg.innerHTML = `<div class="qbox">
 document.body.appendChild(dlg);
 const $ = id => dlg.querySelector('#' + id);
 let subject = '', link = '';
+function setSubject(s, waText) {
+  subject = s;
+  link = wa(waText || ('Hello Flying Frames, I\'d like a quote for ' + subject + '. Please share the details.'));
+  $('qwa').innerHTML = `<a class="btn qwa" href="${link}" target="_blank" rel="noopener">${WA_SVG}Get quote on WhatsApp</a>`;
+}
 function openQuote(t) {
-  subject = t.dataset.quote || 'Drone shoot';
-  link = wa(t.dataset.wa || ('Hello Flying Frames, I\'d like a quote for ' + subject + '. Please share the details.'));
-  $('qsub').textContent = subject;
+  const book = t.hasAttribute('data-book');
+  $('qpick').hidden = !book; dlg.classList.toggle('book', book); $('qt').textContent = book ? 'Book a shoot' : 'Get a quote';
+  subject = book ? 'Drone shoot' : (t.dataset.quote || 'Drone shoot');
+  link = wa(book ? 'Hi Flying Frames, I\'d like to book a drone shoot.' : (t.dataset.wa || ('Hello Flying Frames, I\'d like a quote for ' + subject + '. Please share the details.')));
+  $('qsub').textContent = book ? '' : subject; $('qsub').parentElement.hidden = book;
   $('qmain').hidden = false; $('qok').hidden = true; $('qerr').textContent = '';
   $('qwa').innerHTML = `<a class="btn qwa" href="${link}" target="_blank" rel="noopener">${WA_SVG}Get quote on WhatsApp</a>`;
   if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
