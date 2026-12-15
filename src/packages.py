@@ -170,7 +170,7 @@ def build_packages():
     sec = sec[:i] + f'<span class="sel" id="pkSel"></span><div class="sctab"><a class="comwa" id="comWa" href="#" target="_blank" rel="noopener">{wa_svg}Chat on WhatsApp</a></div></div>' + sec[j:]
     body = f'''<div class="wrap comh"><a href="https://flyingframes.in/" aria-label="Flying Frames"><img src="assets/logo-white.png" alt="Flying Frames" width="89" height="44"></a><a class="site" href="https://flyingframes.in/">flyingframes.in</a></div>
 <section class="phead pkh"><div class="wrap">
-<h1>Real Estate Project <span style="color:var(--y)">Promotion Packages</span></h1>
+<h1>Paid <span style="color:var(--y)">Promotion Packages</span></h1>
 {sec}
 </div></section>
 <footer class="comf"><div class="wrap">© 2026 Flying Frames, Hyderabad · <a href="tel:+916204722241">+91 62047 22241</a> · <a href="https://flyingframes.in/">flyingframes.in</a></div></footer>
@@ -179,7 +179,7 @@ def build_packages():
 </body>
 </html>
 '''
-    page = head('Promotion Packages | Flying Frames', 'Flying Frames real estate project promotion packages: Basic, Essential, Premium and Signature.', EXTRA_CSS + PKG_CSS + COM_CSS)
+    page = head('Paid Promotion Packages | Flying Frames', 'Flying Frames paid promotion packages: Basic, Essential, Premium and Signature.', EXTRA_CSS + PKG_CSS + COM_CSS)
     page = page.replace('<body>', '<body class="com">', 1).replace('<meta name="description"', '<meta name="robots" content="noindex">\n<meta name="description"', 1)
     (ROOT / 'commercials.html').write_text(page + body)
     # Also show the packages on the Promotional Videos page, above its closing call-to-action.
