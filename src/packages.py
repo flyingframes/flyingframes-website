@@ -61,8 +61,8 @@ html[data-theme=light] .pk .tag{color:#9A6400}
 .pk li li{color:var(--mute);font-size:14px;line-height:1.45;position:relative;padding-left:12px}
 .pk li li:before{content:"";position:absolute;left:0;top:.65em;width:4px;height:4px;border-radius:50%;background:currentColor;opacity:.6}
 .pkx{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
-.pkb{padding:22px;border:1px solid rgba(255,199,44,.32);border-radius:18px;background:linear-gradient(135deg,rgba(255,199,44,.07),var(--panel) 60%)}
-.pkb h3{margin:0 0 12px;font:800 18px Montserrat,sans-serif;color:var(--y)}
+.pkb{padding:22px;border:1px solid rgba(255,199,44,.45);border-radius:18px;background:var(--panel)}
+.pkb h3{margin:0 0 12px;font:800 18px Montserrat,sans-serif;color:var(--ink)}
 .pkb ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
 .pkb li{display:flex;gap:9px;font-size:15px}.pkb li svg{flex:none;width:18px;height:18px;margin-top:2px;color:var(--y)}
 .pkt-w{margin-top:clamp(64px,8vw,96px)}
@@ -85,8 +85,8 @@ html[data-theme=light] .pk .tag{color:#9A6400}
 .pkcmp{margin-top:40px}.pkcmp>summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:8px;font:700 16px Inter,sans-serif;color:var(--y)}.pkcmp>summary::-webkit-details-marker{display:none}.pkcmp>summary:after{content:'+';font-size:20px;line-height:1}.pkcmp[open]>summary:after{content:'–'}.pkcmp .pkt-w{margin-top:16px}
 .pksec{padding-block:clamp(40px,6vw,72px)}.pksec .h2{margin:0 0 8px}
 html[data-theme=light] .pk,html[data-theme=light] .pkt-s{background:#fff}
-html[data-theme=light] .pkb{background:linear-gradient(135deg,#FFF8E3,#fff 60%);border-color:#F3DC97}
-html[data-theme=light] .pkb h3{color:#8A5A00}
+html[data-theme=light] .pkb{background:#fff;border-color:#EBC75A}
+html[data-theme=light] .pkb h3{color:#121417}
 html[data-theme=light] .pk .plus{background:#FFF6DA;color:#8A5A00}
 html[data-theme=light] .pk .rd{border-color:#C9C3B6}
 html[data-theme=light] .pkt thead th{background:#FFF9E8}
@@ -134,17 +134,54 @@ def pkg_section(comparison_open=True):
             f'<div class="sctab"><a class="btn b-y" id="pkGo" href="#" aria-disabled="true" tabindex="-1">Get Final Quote</a>{call}</div></div>'
             f'{table}')
 
+COM_CSS = """<style>
+body.com{min-height:100vh}
+.comh{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:26px}
+.comh img{height:40px;width:auto}
+html[data-theme=light] .comh img{filter:brightness(0)}
+.comh a.site{color:var(--mute);font-size:14px;text-decoration:none}.comh a.site:hover{color:var(--y)}
+.com .pkh{padding-top:clamp(22px,4vw,44px)}
+.comwa{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;border-radius:12px;background:#25D366;color:#06210f;font:700 16px Inter,sans-serif;text-decoration:none}
+.comwa:hover{background:#3ee07a}.comwa svg{width:22px;height:22px}
+.comf{padding:34px 0 40px;text-align:center;color:var(--mute);font-size:14px}.comf a{color:inherit}
+</style>"""
+COM_JS = """<script>
+{
+const a = document.getElementById('comWa'), sel = document.getElementById('pkSel');
+const wa = x => 'https://wa.me/916204722241?text=' + encodeURIComponent(x);
+const base = "Hi Flying Frames, I'd like to know more about your project promotion packages.";
+const upd = () => {
+  const r = document.querySelector('input[name=pkg]:checked');
+  const n = r ? r.value : '';
+  a.href = wa(n ? "Hi Flying Frames, I'm interested in the " + n + " project promotion package. Please share the details." : base);
+  sel.innerHTML = n ? 'Selected: <b>' + n + '</b>' : 'Select a package, then chat with us on WhatsApp';
+};
+document.querySelectorAll('input[name=pkg]').forEach(r => r.addEventListener('change', upd));
+upd();
+}
+</script>"""
+
 def build_packages():
-    body = f'''<section class="phead pkh"><div class="wrap">
-<p class="kick">Packages</p>
+    # Share page for builders: only the packages and a WhatsApp button (no site menu). Not listed for search.
+    wa_svg = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.2 5.1 5.1 0 0 0 1 2.7 11.6 11.6 0 0 0 4.5 3.9c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3z"/></svg>'
+    sec = pkg_section(True)
+    # swap the quote button for a WhatsApp button
+    i = sec.index('<span class="sel" id="pkSel">'); j = sec.index('</div></div>', i) + len('</div></div>')
+    sec = sec[:i] + f'<span class="sel" id="pkSel"></span><div class="sctab"><a class="comwa" id="comWa" href="#" target="_blank" rel="noopener">{wa_svg}Chat on WhatsApp</a></div></div>' + sec[j:]
+    body = f'''<div class="wrap comh"><a href="https://flyingframes.in/" aria-label="Flying Frames"><img src="assets/logo-white.png" alt="Flying Frames" width="89" height="44"></a><a class="site" href="https://flyingframes.in/">flyingframes.in</a></div>
+<section class="phead pkh"><div class="wrap">
 <h1>Real Estate Project <span style="color:var(--y)">Promotion Packages</span></h1>
-<p class="lead">Choose from the options below.</p>
-{pkg_section(True)}
+{sec}
 </div></section>
+<footer class="comf"><div class="wrap">© 2026 Flying Frames, Hyderabad · <a href="tel:+916204722241">+91 62047 22241</a> · <a href="https://flyingframes.in/">flyingframes.in</a></div></footer>
+<script src="assets/site.js"></script>
+{COM_JS}
+</body>
+</html>
 '''
-    page = head('Real Estate Project Promotion Packages | Flying Frames', 'Drone video promotion packages for real estate projects in Hyderabad: Basic, Essential, Premium and Signature.', EXTRA_CSS + PKG_CSS)
-    page += header() + body + footer(PKG_JS)
-    (ROOT / 'packages.html').write_text(page)
+    page = head('Promotion Packages | Flying Frames', 'Flying Frames real estate project promotion packages: Basic, Essential, Premium and Signature.', EXTRA_CSS + PKG_CSS + COM_CSS)
+    page = page.replace('<body>', '<body class="com">', 1).replace('<meta name="description"', '<meta name="robots" content="noindex">\n<meta name="description"', 1)
+    (ROOT / 'commercials.html').write_text(page + body)
     # Also show the packages on the Promotional Videos page, above its closing call-to-action.
     pv = ROOT / 'promotion.html'
     h = pv.read_text()

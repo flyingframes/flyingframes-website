@@ -528,3 +528,5 @@ html[data-theme=light] .qbox .qs span{color:#A86F00!important}
 .qpick .qpkb:hover{background:rgba(255,199,44,.1)}
 .qpick .qor{margin:18px 0}
 html[data-theme=light] .qpick .qpkb{color:#8A5A00;border-color:#E0A800}
+
+.qd.book .qbox h2{margin-bottom:32px}

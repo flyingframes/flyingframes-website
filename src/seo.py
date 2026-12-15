@@ -18,7 +18,6 @@ SEO = {
    'Flying Frames is a Hyderabad drone videography and aerial content platform, started in 2023 by a DGCA-licensed drone pilot. 17K+ YouTube subscribers and 26K+ Instagram followers.'),
  'privacy.html': ('Privacy Policy | Flying Frames', 'How Flying Frames collects, uses and protects your information.'),
 }
-SEO['packages.html'] = ('Real Estate Project Promotion Packages | Flying Frames', 'Drone video promotion packages for real estate projects in Hyderabad: Basic, Essential, Premium and Signature.')
 SEO['buy-sell.html'] = ('Buy or Sell Property in Hyderabad | Flying Frames', 'Looking to buy or sell a property in Hyderabad? Share your requirement or property details with Flying Frames and we will get in touch.')
 SEO['blog.html'] = ('Blog | Flying Frames', 'News, real estate and featured projects from Hyderabad, by Flying Frames.')
 for _p in POSTS:
@@ -93,7 +92,7 @@ RewriteRule ^stats$ /api/stats.php [L,QSA]
 # Promotional Videos moved to a shorter address
 RewriteRule ^promotional-videos(\\.html)?$ /promotion [L,R=301]
 # Short link straight to the promotion packages
-RewriteRule ^packages(\\.html)?$ /promotion#packages [NE,L,R=301]
+RewriteRule ^packages(\\.html)?$ /commercials [L,R=301]
 
 # Clean URLs: /about.html -> /about and /index.html -> /
 RewriteCond %{THE_REQUEST} \\s/+index\\.html[\\s?] [NC]
