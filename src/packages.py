@@ -177,7 +177,14 @@ def build_packages():
 {sec}
 </div></section>
 '''
-    page = head('Paid Promotion Packages | Flying Frames', 'Flying Frames paid promotion packages: Basic, Essential, Premium and Signature.', EXTRA_CSS + PKG_CSS + COM_CSS)
+    og = ('<meta property="og:type" content="website">\n<meta property="og:site_name" content="Flying Frames">\n'
+          '<meta property="og:title" content="Paid Promotion Packages | Flying Frames">\n'
+          '<meta property="og:description" content="Drone video and reel promotion packages: Basic, Essential, Premium and Signature.">\n'
+          '<meta property="og:url" content="https://flyingframes.in/promotion">\n'
+          '<meta property="og:image" content="https://flyingframes.in/assets/og-promotion.jpg">\n'
+          '<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
+          '<meta name="twitter:card" content="summary_large_image">\n')
+    page = head('Paid Promotion Packages | Flying Frames', 'Drone video and reel promotion packages: Basic, Essential, Premium and Signature.', EXTRA_CSS + PKG_CSS + COM_CSS).replace('</head>', og + '</head>', 1)
     page = page.replace('<body>', '<body class="com">', 1).replace('<meta name="description"', '<meta name="robots" content="noindex">\n<meta name="description"', 1)
     page += header() + body + footer(COM_JS)
     (ROOT / 'promotion.html').write_text(page)  # share page: flyingframes.in/promotion
