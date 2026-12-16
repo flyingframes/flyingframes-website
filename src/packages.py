@@ -15,6 +15,7 @@ PKGS = [
         ('Animated Location Map', ['Project location', 'Connectivity and nearby landmarks']),
         ('Animated Master Plan & Floor Plan', []),
         ('Instagram Reel Collaboration', []),
+        ('YouTube Collaboration', []),
     ]),
     ('50,000', 'Signature', 'Promote the Project', 'Premium', [
         ('One Additional Long-form Video', ['Model flat tour or another project-specific video']),
@@ -27,7 +28,7 @@ PKG_EXTRA = ['Construction Progress Updates: Monthly / Quarterly / Half-yearly',
 PKG_TABLE = [
     ('Project drone shoot', 1), ('Overview video (no VO)', 1), ('Project reel (no VO)', 1),
     ('Full walkthrough with VO', 2), ('Additional voiceover reel', 2),
-    ('Animated location map', 3), ('Animated master/floor plan', 3), ('Instagram collaboration', 3),
+    ('Animated location map', 3), ('Animated master/floor plan', 3), ('Instagram collaboration', 3), ('YouTube collaboration', 3),
     ('Additional long-form video', 4), ('Additional promotional reel', 4), ('Instagram paid advertising', 4),
 ]
 
